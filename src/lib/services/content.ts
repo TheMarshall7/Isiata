@@ -3,7 +3,6 @@ import { CONTACT_INQUIRY_EMAIL } from '@/lib/contact/offerings'
 const mailto = (subject: string) => `mailto:${CONTACT_INQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}`
 
 export const SERVICES_HREF = '/services'
-export const MUSIC_HREF = '/services/music'
 export const BUSINESS_HREF = '/services/business'
 export const SYSTEM_HREF = '/services/business/artist-business-system'
 
@@ -199,62 +198,6 @@ export const COHORT = {
   cta: 'Join the January cohort',
   href: mailto('Cohort (January)'),
 }
-
-/** Landing page: which door fits which artist. */
-export const ROUTE_PICKER = [
-  {
-    id: 'day-job',
-    situation: "I'm working a day job and want my music to sound right",
-    offer: 'Finish My Track or the Cohort',
-    why: 'The lowest cost way to get a finished song, or to build the system yourself with help.',
-    links: [
-      { label: 'Finish My Track', href: `${MUSIC_HREF}#finish-my-track` },
-      { label: 'Cohort', href: `${BUSINESS_HREF}#cohort` },
-    ],
-  },
-  {
-    id: 'ready',
-    situation: "I'm ready to release a song",
-    offer: 'Release-Ready or Signature Single',
-    why: 'One song taken all the way to release. Signature adds the brand, content and sample pack around it.',
-    links: [
-      { label: 'Release-Ready Single', href: `${MUSIC_HREF}#release-ready` },
-      { label: 'Signature Single', href: `${MUSIC_HREF}#signature-single` },
-    ],
-  },
-  {
-    id: 'selling',
-    situation: "I already sell something, but there's no system behind it",
-    offer: 'Business Starter, then the full System',
-    why: 'Brand, a one-product store and email capture in 3 weeks. The $5,000 is credited if you upgrade.',
-    links: [
-      { label: 'Business Starter', href: `${BUSINESS_HREF}#business-starter` },
-      { label: 'Artist Business System', href: SYSTEM_HREF },
-    ],
-  },
-  {
-    id: 'audience',
-    situation: 'I have an audience or real income already',
-    offer: 'The Artist Business System',
-    why: 'The full backend built for you in 30 days, with a done-for-you launch month.',
-    links: [{ label: 'See the system', href: SYSTEM_HREF }],
-  },
-  {
-    id: 'unsure',
-    situation: "I'm not sure yet",
-    offer: 'The Paid Teardown',
-    why: 'One hour, a written 90-day roadmap, and the $300 comes off whatever you book next.',
-    links: [{ label: TEARDOWN.label, href: TEARDOWN.href }],
-  },
-]
-
-/** How payments carry forward into bigger builds. */
-export const UPGRADE_PATH = [
-  { step: 'Single', detail: 'Get the song finished and released.', price: 'from $400' },
-  { step: 'Brand and Lookbook', detail: 'Add the identity and press kit.', price: '$2,500' },
-  { step: 'Business Starter', detail: 'Store, email and one product live.', price: '$5,000' },
-  { step: 'Artist Business System', detail: 'The full backend, built for you.', price: 'Apply' },
-]
 
 export const SERVICE_TERMS = {
   all: [

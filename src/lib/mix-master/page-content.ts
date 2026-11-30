@@ -70,43 +70,39 @@ export const MIX_MASTER_EXAMPLES: MixMasterExample[] = [
   },
 ]
 
-export const MUSIC_COPY = {
-  listen: {
-    title: 'Hear the difference',
-    body: 'Real songs from real artists. Press play and drag the divider. While the playhead is in the white you hear what they sent; the moment it crosses into the gold, it switches to what they got back. Both stay in sync, so you hear exactly what changed. Headphones recommended.',
+/**
+ * Mastering before/after pairs, same shape as above with service: 'Master'.
+ * Cut them with scripts/prepare-ab-clip.mjs. Empty shows "coming soon".
+ */
+export const MASTERING_EXAMPLES: MixMasterExample[] = [
+  {
+    id: 'master-beautiful-nightmare',
+    song: 'My Beautiful Nightmare',
+    artist: 'Moqemae',
+    image: '',
+    socials: [],
+    service: 'Master',
+    before: '/audio/mastering/beautiful-nightmare-before.mp3',
+    after: '/audio/mastering/beautiful-nightmare-after.mp3',
+    beforeLabel: 'The mix',
+    afterLabel: 'The master',
+    story: 'The finished mix, then the master. Same moment of the song, so you hear only what mastering changed.',
+    work: ['Final master from the mix'],
+    stats: ['presence', 'air'],
   },
-  changes: [
-    { icon: 'solar:tuning-2-linear', title: 'Balance', body: 'Every part gets its own space. Nothing fights the vocal, nothing gets lost.' },
-    { icon: 'solar:soundwave-linear', title: 'Clarity', body: 'Mud comes out of the low mids. Detail and air come back into the top.' },
-    { icon: 'solar:widget-linear', title: 'Width', body: 'The mix opens past the speakers instead of sitting in one flat line in the middle.' },
-    { icon: 'solar:volume-loud-linear', title: 'Loudness', body: 'Competitive level for streaming, with the punch and dynamics still intact.' },
-  ],
-  process: [
-    { title: 'Send it', body: 'Email your song or stems with one or two reference tracks you love.' },
-    { title: 'Notes', body: 'We agree on the vibe, the goal and any problem spots before we start.' },
-    { title: 'First pass', body: 'You get the first version within the timeline for your tier.' },
-    { title: 'Revise & release', body: 'Two revision rounds per song, then final files ready to upload.' },
-  ],
-  faq: [
-    {
-      question: 'Which one do I need?',
-      answer:
-        'If the song is close and just needs finishing, Finish My Track. If you want one song taken all the way to release, Release-Ready. Want the brand, content and sample pack around it too? Signature Single. Multiple songs as one project, the EP or Album Build.',
-    },
-    {
-      question: 'How should I send my files?',
-      answer:
-        'WAV files at the session sample rate, all starting at the same point, with no effects printed on unless they are part of the sound. A Google Drive or Dropbox link is perfect.',
-    },
-    {
-      question: 'Can I send a two-track beat with vocals on top?',
-      answer:
-        'Yes. Send the beat as one file and the vocals as separate tracks. Separated beat stems give the best result, but a two-track beat works.',
-    },
-    {
-      question: 'How do payments work?',
-      answer:
-        'Finish My Track and Release-Ready are paid up front. Signature Single and the EP split into a start and a delivery payment. Albums are paid 50 / 25 / 25. Deposits are non-refundable.',
-    },
-  ],
-}
+  {
+    id: 'master-space-cadet',
+    song: 'Space Cadet',
+    artist: 'Jag Hulligan',
+    image: '',
+    socials: [],
+    service: 'Master',
+    before: '/audio/mastering/space-cadet-before.mp3',
+    after: '/audio/mastering/space-cadet-after.mp3',
+    beforeLabel: 'The mix',
+    afterLabel: 'The master',
+    story: 'The finished mix, then the master. Same moment of the song, so you hear only what mastering changed.',
+    work: ['Final master from the mix'],
+    stats: [],
+  },
+]

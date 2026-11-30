@@ -2,11 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-export type FocusBand = 'full' | 'low' | 'vocal' | 'air'
+export type FocusBand = 'full' | 'low' | 'body' | 'vocal' | 'air'
 
 export const FOCUS_BANDS: Record<FocusBand, { label: string; hint: string; hp: number; lp: number }> = {
   full: { label: 'Full song', hint: 'Everything', hp: 10, lp: 22000 },
   low: { label: 'Low end', hint: 'Kick, 808, bass', hp: 20, lp: 160 },
+  body: { label: 'Body', hint: 'Warmth and weight', hp: 160, lp: 600 },
   vocal: { label: 'Vocal', hint: 'Voice and lyrics', hp: 250, lp: 4500 },
   air: { label: 'Air', hint: 'Shine and detail', hp: 7000, lp: 22000 },
 }

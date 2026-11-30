@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { MixMasterExample, TransformationStat } from '@/lib/mix-master/page-content'
 import { cn } from '@/lib/utils'
+import { SoundWheel } from './SoundWheel'
 import { FOCUS_BANDS, sideAt, useAbEngine, type ClipStats, type FocusBand } from './useAbEngine'
 
 const NOISE_BG = `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`
@@ -145,7 +146,11 @@ function ArtistPicker({
   onPick: (i: number) => void
 }) {
   return (
-    <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2" role="tablist" aria-label="Choose a song">
+    <div
+      className={cn('mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2', examples.length > 2 && 'lg:grid-cols-3')}
+      role="tablist"
+      aria-label="Choose a song"
+    >
       {examples.map((ex, i) => {
         const active = i === index
         return (
@@ -365,7 +370,7 @@ function Spectrum({
   ]
 
   return (
-    <div className="relative overflow-hidden rounded-lg border border-white/10 bg-black/70 p-4 md:p-5">
+    <div className="relative flex min-w-0 flex-col overflow-hidden rounded-lg border border-white/10 bg-black/70 p-4 md:p-5">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-[10px] uppercase tracking-widest text-zinc-500">Live frequency picture</p>
@@ -384,7 +389,7 @@ function Spectrum({
           )}
         </div>
       </div>
-      <div className="relative h-40 md:h-52">
+      <div className="relative min-h-[10rem] flex-1 md:min-h-[13rem]">
         <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
         {!hasDrawn || !playing ? (
           !hasDrawn && (
@@ -569,7 +574,8 @@ export function TransformationStudio({ examples }: { examples: MixMasterExample[
   const pending = !example.after
 
   const [divider, setDivider] = useState(50)
-  const [matchVolume, setMatchVolume] = useState(true)
+  // Loudness is the point of a master, so masters play at their real levels.
+  const [matchVolume, setMatchVolume] = useState(examples[0].service !== 'Master')
   const [focus, setFocus] = useState<FocusBand>('full')
   const [blind, setBlind] = useState<Blind | null>(null)
   const [score, setScore] = useState({ right: 0, total: 0 })
@@ -593,6 +599,7 @@ export function TransformationStudio({ examples }: { examples: MixMasterExample[
     setFocus('full')
     setBlind(null)
     setScore({ right: 0, total: 0 })
+    setMatchVolume(examples[i].service !== 'Master')
   }
 
   const setFromClientX = useCallback((clientX: number) => {
@@ -766,7 +773,7 @@ export function TransformationStudio({ examples }: { examples: MixMasterExample[
               </div>
 
               {/* Tools */}
-              <div className="mt-5 grid grid-cols-1 gap-4 border-t border-white/[0.06] pt-5 md:grid-cols-2">
+              <div className="mt-5 border-t border-white/[0.06] pt-5">
                 <div>
                   <p className="mb-2 text-[10px] uppercase tracking-widest text-zinc-600">Flip</p>
                   <div className="flex flex-wrap items-center gap-2">
@@ -819,113 +826,93 @@ export function TransformationStudio({ examples }: { examples: MixMasterExample[
                         : `Off: raw levels. The after is ${Math.abs(levelGapDb).toFixed(1)} dB ${levelGapDb >= 0 ? 'louder' : 'quieter'} than the before.`}
                   </p>
                 </div>
-
-                <div>
-                  <p className="mb-2 text-[10px] uppercase tracking-widest text-zinc-600">Focus your ears</p>
-                  <div className="flex flex-wrap gap-2">
-                    {(Object.keys(FOCUS_BANDS) as FocusBand[]).map((key) => (
-                      <button
-                        key={key}
-                        type="button"
-                        onClick={() => setFocus(key)}
-                        aria-pressed={focus === key}
-                        title={FOCUS_BANDS[key].hint}
-                        className={cn(
-                          'rounded-full border px-3 py-1.5 text-[10px] uppercase tracking-widest transition-colors',
-                          focus === key
-                            ? 'border-[#d8aa67]/75 bg-[#b7792a]/15 text-[#f0dfc8]'
-                            : 'border-white/10 text-zinc-500 hover:border-white/25 hover:text-zinc-300'
-                        )}
-                      >
-                        {FOCUS_BANDS[key].label}
-                      </button>
-                    ))}
-                  </div>
-                  <p className="mt-2 text-[11px] leading-relaxed text-zinc-600">
-                    {focus === 'full'
-                      ? 'Solo one part of the spectrum, then flip before and after.'
-                      : `Soloing ${FOCUS_BANDS[focus].hint.toLowerCase()} (${FOCUS_BANDS[focus].hp}–${FOCUS_BANDS[focus].lp >= 20000 ? '20k' : FOCUS_BANDS[focus].lp} Hz).`}
-                  </p>
-                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Spectrum + blind test */}
-      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
+      {/* Sound wheel + spectrum */}
+      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[340px_minmax(0,1fr)]">
+        <SoundWheel
+          focus={focus}
+          onPick={(band) => {
+            setFocus(band)
+            if (!playing && status === 'ready') play()
+          }}
+        />
         <Spectrum analysers={analysers} playing={playing} focus={focus} showAfter={!pending} matchVolume={matchVolume && !pending} />
+      </div>
 
-        <div className="relative flex flex-col overflow-hidden rounded-lg border border-[#d8aa67]/25 bg-gradient-to-b from-[#d8aa67]/[0.08] via-black/40 to-transparent p-5">
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#d8aa67]/55 to-transparent" />
-          <div className="mb-3 flex items-center justify-between">
-            <p className="font-spaced text-[10px] uppercase tracking-[0.28em] text-[#d8c3a4]">Blind test</p>
-            {score.total > 0 && (
-              <span className="rounded-full border border-[#d8aa67]/40 bg-[#d8aa67]/10 px-2.5 py-0.5 text-[10px] tabular-nums text-[#f0dfc8]">
-                {score.right} / {score.total}
-              </span>
-            )}
-          </div>
-          <p className="mb-1 font-display text-xl uppercase tracking-normal text-[#f3ede3]">Can you tell?</p>
-          <p className="mb-5 text-xs font-light leading-relaxed text-[#b8a890]/85">
-            We play one version at random. You call it. Most people get it right every time.
-          </p>
-
-          {pending ? (
-            <p className="mt-auto text-[11px] text-zinc-600">Unlocks when the final mix lands.</p>
-          ) : !blind ? (
-            <button type="button" onClick={startBlindRound} disabled={status !== 'ready'} className="btn-primary mt-auto w-full disabled:opacity-40">
-              {score.total ? 'Next round' : 'Start blind test'}
-              <iconify-icon icon="solar:eye-closed-linear" width="16" height="16" />
-            </button>
-          ) : !blind.picked ? (
-            <div className="mt-auto grid grid-cols-2 gap-2">
-              <button type="button" onClick={() => guess('before')} className="btn-secondary w-full !px-3">
-                Rough
-              </button>
-              <button type="button" onClick={() => guess('after')} className="btn-primary w-full !px-3">
-                Finished
-              </button>
-            </div>
-          ) : (
-            <div className="mt-auto space-y-3">
-              <p
-                className={cn(
-                  'flex items-center gap-2 text-sm',
-                  blind.picked === blind.answer ? 'text-green-200' : 'text-amber-200'
-                )}
-              >
-                <iconify-icon
-                  icon={blind.picked === blind.answer ? 'solar:check-circle-linear' : 'solar:refresh-circle-linear'}
-                  width="18"
-                  height="18"
-                />
-                {blind.picked === blind.answer ? 'Called it.' : 'Not this time.'} That was the{' '}
-                {blind.answer === 'after' ? 'finished record' : 'rough'}.
-              </p>
-              <div className="grid grid-cols-2 gap-2">
-                <button type="button" onClick={startBlindRound} className="btn-primary w-full !px-3">
-                  Again
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setDivider(blind.answer === 'after' ? 0 : 100)
-                    setBlind(null)
-                  }}
-                  className="btn-secondary w-full !px-3"
-                >
-                  Done
-                </button>
-              </div>
-            </div>
+      {/* Blind test */}
+      <div className="relative mt-4 flex flex-col items-center overflow-hidden text-center rounded-lg border border-[#d8aa67]/25 bg-gradient-to-b from-[#d8aa67]/[0.08] via-black/40 to-transparent p-5">
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#d8aa67]/55 to-transparent" />
+        <div className="mb-3 flex items-center justify-center gap-3">
+          <p className="font-spaced text-[10px] uppercase tracking-[0.28em] text-[#d8c3a4]">Blind test</p>
+          {score.total > 0 && (
+            <span className="rounded-full border border-[#d8aa67]/40 bg-[#d8aa67]/10 px-2.5 py-0.5 text-[10px] tabular-nums text-[#f0dfc8]">
+              {score.right} / {score.total}
+            </span>
           )}
         </div>
+        <p className="mb-1 font-display text-xl uppercase tracking-normal text-[#f3ede3]">Can you tell?</p>
+        <p className="mb-5 text-xs font-light leading-relaxed text-[#b8a890]/85">
+          We play one version at random. You call it. Most people get it right every time.
+        </p>
+
+        {pending ? (
+          <p className="mt-auto text-[11px] text-zinc-600">Unlocks when the final mix lands.</p>
+        ) : !blind ? (
+          <button type="button" onClick={startBlindRound} disabled={status !== 'ready'} className="btn-primary mt-auto w-full max-w-sm disabled:opacity-40">
+            {score.total ? 'Next round' : 'Start blind test'}
+            <iconify-icon icon="solar:eye-closed-linear" width="16" height="16" />
+          </button>
+        ) : !blind.picked ? (
+          <div className="mt-auto grid w-full max-w-sm grid-cols-2 gap-2">
+            <button type="button" onClick={() => guess('before')} className="btn-secondary w-full !px-3">
+              {example.service === 'Master' ? 'Mix' : 'Rough'}
+            </button>
+            <button type="button" onClick={() => guess('after')} className="btn-primary w-full !px-3">
+              {example.service === 'Master' ? 'Master' : 'Finished'}
+            </button>
+          </div>
+        ) : (
+          <div className="mt-auto w-full max-w-sm space-y-3">
+            <p
+              className={cn(
+                'flex items-center justify-center gap-2 text-sm',
+                blind.picked === blind.answer ? 'text-green-200' : 'text-amber-200'
+              )}
+            >
+              <iconify-icon
+                icon={blind.picked === blind.answer ? 'solar:check-circle-linear' : 'solar:refresh-circle-linear'}
+                width="18"
+                height="18"
+              />
+              {blind.picked === blind.answer ? 'Called it.' : 'Not this time.'} That was the{' '}
+              {example.service === 'Master' ? (blind.answer === 'after' ? 'master' : 'mix') : blind.answer === 'after' ? 'finished record' : 'rough'}.
+            </p>
+            <div className="grid grid-cols-2 gap-2">
+              <button type="button" onClick={startBlindRound} className="btn-primary w-full !px-3">
+                Again
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setDivider(blind.answer === 'after' ? 0 : 100)
+                  setBlind(null)
+                }}
+                className="btn-secondary w-full !px-3"
+              >
+                Done
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Measured difference */}
-      <div ref={statsRef} className="mt-4">
+      <div ref={statsRef} className={cn('mt-4', !example.stats.length && 'hidden')}>
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
           <p className="text-[10px] uppercase tracking-widest text-zinc-500">Measured from these exact clips</p>
           <p className="text-[10px] text-zinc-600">Calculated in your browser from the audio you just heard.</p>

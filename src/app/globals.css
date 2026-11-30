@@ -3244,3 +3244,32 @@
     transition: none;
   }
 }
+
+/* World Building page */
+@keyframes world-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-world-in {
+  animation: world-in 0.6s ease-out;
+}
+/* Slow flow for the liquid gold layers */
+@keyframes liquid-flow {
+  from { transform: scale(1.06) translate3d(-1.2%, -0.8%, 0) rotate(-0.6deg); }
+  to { transform: scale(1.18) translate3d(1.4%, 1.2%, 0) rotate(0.9deg); }
+}
+@keyframes liquid-glint {
+  0%, 100% { opacity: 0.12; }
+  50% { opacity: 0.5; }
+}
+.liquid-flow {
+  animation: liquid-flow 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.liquid-glint {
+  animation: liquid-flow 23s ease-in-out infinite alternate-reverse, liquid-glint 9s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-world-in, .liquid-flow, .liquid-glint { animation: none; }
+  .liquid-glint { opacity: 0.2; }
+}
