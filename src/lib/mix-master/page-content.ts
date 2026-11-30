@@ -37,7 +37,7 @@ export const MIX_MASTER_EXAMPLES: MixMasterExample[] = [
     service: 'Mix + Master',
     before: '/audio/mix-master/lionel-richie-before.mp3',
     after: '/audio/mix-master/lionel-richie-after.mp3',
-    beforeLabel: 'Early bounce',
+    beforeLabel: 'Mix 3',
     afterLabel: 'Final mix & master',
     story: 'An acoustic record that was drowning in its own low end. We cleared the mud, pulled the voice forward and let the guitars breathe.',
     work: [
