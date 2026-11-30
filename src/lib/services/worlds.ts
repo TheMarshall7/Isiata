@@ -19,6 +19,8 @@ export type WorldExample =
 
 export type SongJourney = {
   title: string
+  /** Square artist photo in /public. */
+  image: string
   /** True when every clip is the same moment of the song, so switching keeps the listener's place. */
   synced: boolean
   stages: { label: string; note: string; icon: string; src: string }[]
@@ -27,6 +29,7 @@ export type SongJourney = {
 export const SONG_JOURNEYS: SongJourney[] = [
   {
     title: 'My Beautiful Nightmare · Moqemae (chorus)',
+    image: '/worlds/artists/moqemae.webp',
     synced: true,
     stages: [
       {
@@ -51,6 +54,7 @@ export const SONG_JOURNEYS: SongJourney[] = [
   },
   {
     title: 'All For You · JOZY. (chorus)',
+    image: '/worlds/artists/jozy.webp',
     synced: false,
     stages: [
       {

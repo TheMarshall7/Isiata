@@ -46,7 +46,7 @@ function ArtistPhoto({ example, className }: { example: MixMasterExample; classN
     <img
       src={example.image}
       alt={example.artist}
-      className="absolute inset-0 h-full w-full object-cover grayscale transition-all duration-500 group-hover/photo:scale-[1.03] group-hover/photo:grayscale-0"
+      className="absolute inset-0 h-full w-full object-cover object-[center_25%] transition-transform duration-500 group-hover/photo:scale-[1.03]"
     />
   ) : (
     <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[radial-gradient(circle_at_30%_20%,rgba(216,170,103,0.18),transparent_60%)] text-center">

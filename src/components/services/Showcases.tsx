@@ -282,6 +282,7 @@ function Journey({ journey }: { journey: SongJourney }) {
 
   return (
     <div className="border border-[#d8aa67]/25 bg-black/70 p-5 text-center md:p-8">
+      <img src={journey.image} alt="" className="mx-auto mb-3 h-20 w-20 rounded-full border border-[#d8aa67]/50 object-cover" />
       <p className="mb-5 text-sm text-[#f0dfc8]">{journey.title}</p>
 
       <div

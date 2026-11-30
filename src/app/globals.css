@@ -3304,9 +3304,9 @@
 }
 .mystic-haze {
   background:
-    radial-gradient(ellipse 34% 40% at 18% 40%, rgba(216, 170, 103, 0.13), transparent 100%),
-    radial-gradient(ellipse 34% 40% at 82% 62%, rgba(183, 121, 42, 0.13), transparent 100%),
-    radial-gradient(ellipse 46% 46% at 50% 52%, rgba(240, 198, 129, 0.09), transparent 100%);
+    radial-gradient(ellipse 34% 40% at 18% 40%, rgba(216, 170, 103, 0.06), transparent 100%),
+    radial-gradient(ellipse 34% 40% at 82% 62%, rgba(183, 121, 42, 0.06), transparent 100%),
+    radial-gradient(ellipse 46% 46% at 50% 52%, rgba(240, 198, 129, 0.04), transparent 100%);
   animation: haze-breathe 14s ease-in-out infinite alternate;
 }
 @media (prefers-reduced-motion: reduce) {

@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react'
 import { TransformationStudio } from '@/components/mix-master/TransformationStudio'
 import { EmptySlot, FontShowcase, GalleryShowcase, JourneyShowcase } from '@/components/services/Showcases'
 import { SiteShowcase } from '@/components/services/SiteShowcase'
-import { GoldDust } from '@/components/services/GoldDust'
 import { WorldWheel } from '@/components/services/WorldWheel'
 import { CONTACT_INQUIRY_EMAIL } from '@/lib/contact/offerings'
 import { MASTERING_EXAMPLES, MIX_MASTER_EXAMPLES } from '@/lib/mix-master/page-content'
@@ -92,10 +91,10 @@ function WorldPanel({ world }: { world: World }) {
   const subject = encodeURIComponent(`My world: ${topic}`)
 
   return (
-    <div className="animate-world-in relative overflow-hidden rounded-lg border border-[#d8aa67]/25 bg-black">
+    <div className="animate-world-in relative overflow-hidden rounded-lg border border-[#d8aa67]/20">
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <img src={world.overlay} alt="" className="h-full w-full object-cover object-top opacity-35 mix-blend-screen" />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/50 to-black" />
+        <img src={world.overlay} alt="" className="h-full w-full object-cover object-top opacity-20 mix-blend-screen" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/25 to-black/40" />
       </div>
 
       <div className="relative p-5 sm:p-8 md:p-12">
@@ -214,12 +213,7 @@ export function WorldBuilder() {
 
   return (
     <div>
-      <div className="relative">
-        <GoldDust />
-        <div className="relative">
-          <WorldWheel active={active} onPick={pick} />
-        </div>
-      </div>
+      <WorldWheel active={active} onPick={pick} />
       <p className="mt-6 text-center text-[10px] uppercase tracking-[0.28em] text-zinc-500" aria-live="polite">
         {world ? `${world.name} selected` : 'Select Sound, Design or Business'}
       </p>
