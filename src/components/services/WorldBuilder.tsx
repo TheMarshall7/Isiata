@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { TransformationStudio } from '@/components/mix-master/TransformationStudio'
 import { EmptySlot, FontShowcase, GalleryShowcase, JourneyShowcase } from '@/components/services/Showcases'
 import { SiteShowcase } from '@/components/services/SiteShowcase'
+import { GoldDust } from '@/components/services/GoldDust'
 import { WorldWheel } from '@/components/services/WorldWheel'
 import { CONTACT_INQUIRY_EMAIL } from '@/lib/contact/offerings'
 import { MASTERING_EXAMPLES, MIX_MASTER_EXAMPLES } from '@/lib/mix-master/page-content'
@@ -213,7 +214,12 @@ export function WorldBuilder() {
 
   return (
     <div>
-      <WorldWheel active={active} onPick={pick} />
+      <div className="relative">
+        <GoldDust />
+        <div className="relative">
+          <WorldWheel active={active} onPick={pick} />
+        </div>
+      </div>
       <p className="mt-6 text-center text-[10px] uppercase tracking-[0.28em] text-zinc-500" aria-live="polite">
         {world ? `${world.name} selected` : 'Select Sound, Design or Business'}
       </p>

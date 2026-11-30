@@ -3273,3 +3273,43 @@
   .animate-world-in, .liquid-flow, .liquid-glint { animation: none; }
   .liquid-glint { opacity: 0.2; }
 }
+
+/* Gold dust around the world wheel */
+@keyframes mote-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(var(--mote-x), var(--mote-y), 0); }
+}
+@keyframes speck-twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.7); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+@keyframes haze-breathe {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+.gold-mote {
+  animation: mote-drift ease-in-out infinite alternate;
+}
+.gold-speck {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #fff3d1 0%, #f0c681 45%, rgba(183, 121, 42, 0) 75%);
+  box-shadow: 0 0 6px 1px rgba(240, 198, 129, 0.55);
+  animation: speck-twinkle ease-in-out infinite;
+}
+.gold-speck-bright {
+  box-shadow: 0 0 12px 3px rgba(246, 215, 156, 0.75);
+}
+.mystic-haze {
+  background:
+    radial-gradient(ellipse 34% 40% at 18% 40%, rgba(216, 170, 103, 0.13), transparent 100%),
+    radial-gradient(ellipse 34% 40% at 82% 62%, rgba(183, 121, 42, 0.13), transparent 100%),
+    radial-gradient(ellipse 46% 46% at 50% 52%, rgba(240, 198, 129, 0.09), transparent 100%);
+  animation: haze-breathe 14s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gold-mote, .gold-speck, .mystic-haze { animation: none; }
+  .gold-speck { opacity: 0.6; }
+}

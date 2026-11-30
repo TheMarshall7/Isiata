@@ -15,7 +15,7 @@ export default function ServicesPage() {
     <div className="bg-black">
       <WorldHero />
 
-      <section id="worlds" className="relative scroll-mt-24 py-16 md:py-24">
+      <section id="worlds" className="relative scroll-mt-24 overflow-x-clip py-16 md:py-24">
         <Container>
           <div className="mx-auto mb-10 max-w-2xl text-center">
             <h2 className="mb-4 font-display text-3xl uppercase tracking-normal text-[#f3ede3] md:text-5xl">Choose your world</h2>
