@@ -16,7 +16,7 @@ export function DrumBundleFeaturedSection() {
         <div className="grid items-center gap-12 lg:grid-cols-[1.04fr_0.96fr] lg:gap-16 xl:gap-20">
           <div
             style={{ '--d': 1 } as CSSProperties}
-            className="reveal-media relative flex min-h-[20rem] items-center justify-center overflow-hidden sm:min-h-[28rem] lg:min-h-0"
+            className="reveal-media relative flex min-h-[16rem] items-center justify-center overflow-hidden sm:min-h-[22rem] lg:min-h-0"
           >
             <div
               aria-hidden="true"
@@ -25,7 +25,7 @@ export function DrumBundleFeaturedSection() {
             <img
               src={DRUM_BUNDLE.image}
               alt={DRUM_BUNDLE.title}
-              className="reveal-media-img relative z-10 h-auto w-full max-w-[31rem] object-contain drop-shadow-[0_30px_38px_rgba(0,0,0,0.82)] xl:max-w-[35rem]"
+              className="reveal-media-img relative z-10 h-auto w-full max-w-[16rem] object-contain drop-shadow-[0_30px_38px_rgba(0,0,0,0.82)] sm:max-w-[22rem] xl:max-w-[25rem]"
             />
           </div>
 
