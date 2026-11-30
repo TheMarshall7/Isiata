@@ -3313,3 +3313,48 @@
   .gold-mote, .gold-speck, .mystic-haze { animation: none; }
   .gold-speck { opacity: 0.6; }
 }
+
+/* Home hero: name behind the head */
+@keyframes hero-zoom-in {
+  from { transform: scale(1.07); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes hero-name-rise {
+  from { transform: translateY(0.45em); opacity: 0; filter: blur(8px); }
+  to { transform: translateY(0); opacity: 1; filter: blur(0); }
+}
+@keyframes hero-name-shine {
+  0%, 55% { background-position: 120% 0; }
+  100% { background-position: -20% 0; }
+}
+.hero-zoom-in {
+  animation: hero-zoom-in 2.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+/* Cream lettering with a slow pass of gold light every few seconds */
+.hero-name {
+  color: transparent;
+  background-image: linear-gradient(105deg, #ece3d7 42%, #fff6dc 47%, #e2b873 51%, #ece3d7 58%);
+  background-size: 260% 100%;
+  background-position: 120% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation:
+    hero-name-rise 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.5s backwards,
+    hero-name-shine 9s ease-in-out 2.6s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-zoom-in, .hero-name { animation: none; }
+}
+/* Hero dust wanders on a winding path rather than a straight line */
+@keyframes hero-mote-wander {
+  0% { transform: translate3d(0, 0, 0); }
+  30% { transform: translate3d(calc(var(--mote-x) * 0.7), calc(var(--mote-y) * 0.2), 0); }
+  65% { transform: translate3d(calc(var(--mote-x) * -0.45), calc(var(--mote-y) * 0.65), 0); }
+  100% { transform: translate3d(var(--mote-x), var(--mote-y), 0); }
+}
+.gold-mote.hero-mote {
+  animation-name: hero-mote-wander;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gold-mote.hero-mote { animation: none; }
+}
