@@ -4,6 +4,8 @@ import { Section } from '@/components/ui/Section'
 import { Price } from '@/components/ui/Price'
 import { PluginNotifyButton } from '@/components/tools/PluginNotifyButton'
 import { PluginGallery } from '@/components/tools/PluginGallery'
+import { SamplePads } from '@/components/tools/SamplePads'
+import { PresetExplorer } from '@/components/tools/PresetExplorer'
 import { PLUGINS_HREF, PLUGIN_SHARED_FACTS, type PluginSpec } from '@/lib/tools/plugins'
 import {
   landingShotSrc,
@@ -231,11 +233,13 @@ export function InstrumentLanding({ plugin, content }: { plugin: PluginSpec; con
           <div className="glow-orb -left-24 -top-24 h-96 w-96 bg-orange-500/15" aria-hidden />
           <div className="relative grid min-w-0 grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
             <div className="relative z-10 min-w-0">
-              <div className="mb-5 flex flex-wrap items-center gap-3">
-                <span className="rounded-full border border-white/10 px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-zinc-600">
-                  {plugin.kind}
-                </span>
-              </div>
+              {content.hideKind ? null : (
+                <div className="mb-5 flex flex-wrap items-center gap-3">
+                  <span className="rounded-full border border-white/10 px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-zinc-600">
+                    {plugin.kind}
+                  </span>
+                </div>
+              )}
               <h1 className="mb-5 font-sans text-[2.4rem] font-normal uppercase leading-[1.02] tracking-normal text-gold sm:text-[3.25rem] lg:text-[3.75rem]">
                 {plugin.name}
               </h1>
@@ -260,9 +264,13 @@ export function InstrumentLanding({ plugin, content }: { plugin: PluginSpec; con
                   <iconify-icon icon="solar:play-circle-linear" width="18" height="18" />
                 </a>
               </div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">
-                {PLUGIN_SHARED_FACTS[0].body}
-              </p>
+              {content.platformNote ? (
+                <p className="text-xs tracking-wide text-zinc-600">{content.platformNote}</p>
+              ) : (
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">
+                  {PLUGIN_SHARED_FACTS[0].body}
+                </p>
+              )}
             </div>
             <div className="relative z-0 min-w-0">
               <Shot shot={content.heroShot} priority className="mx-auto w-full" sizes="(max-width: 1024px) 100vw, 55vw" />
@@ -298,18 +306,42 @@ export function InstrumentLanding({ plugin, content }: { plugin: PluginSpec; con
         <FeatureBlock key={f.eyebrow + f.title} f={f} />
       ))}
 
+      {content.samples ? (
+        <Section reveal>
+          <SectionHeading eyebrow="Included samples" title={content.samples.title} compact>
+            <p className="text-base">{content.samples.body}</p>
+          </SectionHeading>
+          <SamplePads items={content.samples.items} more={content.samples.more} />
+        </Section>
+      ) : null}
+
+      {content.presetBank ? (
+        <Section reveal>
+          <SectionHeading eyebrow="Factory library" title={content.presetBank.title} compact>
+            <p className="text-base">
+              {content.presetBank.groups.reduce((n, g) => n + g.names.length, 0)} sounds. Pick a category or search.
+            </p>
+          </SectionHeading>
+          <PresetExplorer groups={content.presetBank.groups} />
+        </Section>
+      ) : null}
+
       {plugin.gallery?.length ? <PluginGallery name={plugin.name} shots={plugin.gallery} /> : null}
 
       <Section reveal>
-        <SectionHeading eyebrow="Also inside" title="The small things that add up." />
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {content.extras.map((x) => (
-            <article key={x.title} className="border border-white/10 bg-white/[0.025] p-5">
-              <h3 className="mb-3 font-display text-lg uppercase tracking-normal text-gold">{x.title}</h3>
-              <p className="text-xs leading-relaxed text-zinc-500">{x.body}</p>
-            </article>
-          ))}
-        </div>
+        {content.extras.length ? (
+          <>
+            <SectionHeading eyebrow="Also inside" title="The small things that add up." />
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {content.extras.map((x) => (
+                <article key={x.title} className="border border-white/10 bg-white/[0.025] p-5">
+                  <h3 className="mb-3 font-display text-lg uppercase tracking-normal text-gold">{x.title}</h3>
+                  <p className="text-xs leading-relaxed text-zinc-500">{x.body}</p>
+                </article>
+              ))}
+            </div>
+          </>
+        ) : null}
         {plugin.whoFor ? (
           <div className="mt-6 border border-white/10 p-5 text-sm leading-relaxed text-zinc-300">
             <span className="font-semibold text-white">Who it is for:</span> {plugin.whoFor}

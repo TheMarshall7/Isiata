@@ -460,7 +460,7 @@
   }
 
   .artifact-navbar.is-scrolled::before {
-    opacity: 1;
+    opacity: 0.28;
   }
 
   .artifact-navbar-sheen {
@@ -486,7 +486,7 @@
   }
 
   .artifact-navbar.is-scrolled .artifact-navbar-sheen {
-    opacity: 1;
+    opacity: 0.18;
   }
 
   .artifact-nav-divider {

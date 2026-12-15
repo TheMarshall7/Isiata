@@ -1,5 +1,7 @@
 /** Landing-page content for the instrument detail pages (ISI Bass, Isynth 7). */
 
+import { ISI_BASS_PRESET_BANK } from './isi-bass-presets'
+
 export type LandingShot = {
   file: string
   /** Pixel size of the file */
@@ -40,6 +42,14 @@ export type InstrumentLanding = {
   videoBlurb: string
   problem: { title: string; body: string; emphasis: string; shot?: LandingShot }
   features: LandingFeature[]
+  /** Audio previews, one button each */
+  samples?: { title: string; body: string; items: { label: string; src: string }[]; more?: string }
+  /** Leave out the small category pill above the name */
+  hideKind?: boolean
+  /** Replaces the shared formats line under the buy button */
+  platformNote?: string
+  /** The full factory list, grouped */
+  presetBank?: { title: string; groups: { category: string; names: string[] }[] }
   /** Short grid of extra things worth knowing */
   extras: { title: string; body: string }[]
   closing: [string, string]
@@ -47,18 +57,20 @@ export type InstrumentLanding = {
 
 const root = '/Plugin Screenshots/Details'
 export const landingShotSrc = (file: string) =>
-  encodeURI(`${root}/${file}`) + (file.startsWith('bass-') ? '?v=2' : '')
+  encodeURI(`${root}/${file}`) + (file.startsWith('bass-') ? '?v=3' : '')
 
 export const INSTRUMENT_LANDINGS: Record<string, InstrumentLanding> = {
   'isi-bass': {
     slug: 'isi-bass',
-    hero: ['Key bass. Synth bass. 808.', 'Amp, cab and tone built in.', 'The whole low end. One window.'],
+    hideKind: true,
+    platformNote: 'Windows · Mac coming soon',
+    hero: ['Key bass. Synth bass. 808.', 'The whole low end. One window.'],
     heroShot: {
       file: 'bass-hero.png',
       width: 2360,
       height: 1712,
       cssWidth: 1180,
-      alt: 'ISI Bass main interface with keyboard, tone, character, amp and cabinet',
+      alt: 'ISI Bass main interface with keyboard, tone, character, amp, cabinet and player styles',
     },
     videoUrl: '',
     videoTitle: 'Hear the whole low end.',
@@ -66,170 +78,139 @@ export const INSTRUMENT_LANDINGS: Record<string, InstrumentLanding> = {
     videoBlurb: 'Key bass, bass synth, and 808. One take through the whole instrument.',
     problem: {
       title: 'The whole low end. One instrument.',
-      body: 'A key bass for the pocket. A synth for the round lows. An 808 for the slide. Then an amp, a cabinet, some compression and the key noise that makes it feel played. Most of the time that is a pile of separate tools.',
-      emphasis: 'ISI Bass puts all of it in one window: three engines, tone, drive, amp and cab, sidechain and a real keyboard bass feel.',
+      body: 'A key bass for the pocket. A synth for the round lows. An 808 for the slide. Then an amp, a cabinet, some compression, a way to get out of the kick\'s way and a check that it still reads on a phone. Most of the time that is a pile of separate tools.',
+      emphasis: 'ISI Bass puts all of it in one window.',
+    },
+    samples: {
+      title: 'The 16 ISIATA 808s.',
+      body: 'Sixteen 808 samples come with ISI Bass. Hear four of them here, dry, before any amp or effect.',
+      items: Array.from({ length: 4 }, (_, i) => ({ label: `808 ${i + 1}`, src: `/api/isi-bass/preview/${i + 1}` })),
+      more: '12 more inside the plugin',
+    },
+    presetBank: {
+      title: 'Every factory preset.',
+      groups: ISI_BASS_PRESET_BANK,
     },
     features: [
       {
-        eyebrow: 'Play it',
-        title: 'Feels like a real key bass.',
-        body: 'Mono by default with true legato, so a line keeps singing when you roll from one key to the next. Hold one note, play the next, let go of the first: the new note keeps ringing. Release the top key and it falls back to the one still held.',
-        chips: ['True mono legato', 'Glide', 'Pitch bend', 'Full width keyboard'],
-        shot: {
-          file: 'bass-keyboard.png',
-          width: 2600,
-          height: 544,
-          cssWidth: 1160,
-          alt: 'ISI Bass full width playable keyboard with volume and tone faders',
-        },
+        eyebrow: "Play it",
+        title: "Feels like a real key bass.",
+        body: "Mono by default with true legato, so a line keeps singing when you roll from one key to the next. Hold one note, play the next, let go of the first: the new note keeps ringing. Release the top key and it falls back to the one still held.",
+        chips: ["True mono legato", "Glide", "Pitch bend", "Full width keyboard", "Computer keyboard playing"],
+        shot: { file: 'bass-keyboard.png', width: 2312, height: 484, cssWidth: 1156, alt: "ISI Bass full width playable keyboard, model switches, volume and tone faders" },
         wide: true,
       },
       {
-        eyebrow: 'Three engines',
-        title: 'Key bass, synth or 808. One switch.',
-        body: 'Play the sampled key bass, switch to the dual oscillator synth, or flip to a dedicated 808 with its own decay, pitch drop, punch, drive and tone. Every engine runs through the same tone, amp and cabinet.',
+        eyebrow: "Three engines",
+        title: "Key bass, synth or 808. One switch.",
+        body: "Flip between the sample engine, the bass synth and a dedicated 808. Every engine runs through the same tone, character, amp and cabinet.",
         points: [
-          ['Sample', 'The key bass, with real key noise.'],
-          ['Synth', 'Round lows, plucks, Reese and drones.'],
-          ['808', 'Long, sliding sub hits for hip-hop.'],
+          ["Sample", "Load your own bass recordings (WAV, AIFF, FLAC, OGG or MP3)."],
+          ["Synth", "Seven synth models for round lows, plucks, Reese and drones."],
+          ["808", "Long, sliding sub hits."],
         ],
-        shot: {
-          file: 'bass-engines.png',
-          width: 2600,
-          height: 664,
-          cssWidth: 746,
-          alt: 'ISI Bass engine selector for sample, synth and 808, with release and humanize controls',
-        },
+        shot: { file: 'bass-engines.png', width: 1090, height: 386, cssWidth: 545, alt: "ISI Bass engine selector for sample, synth and 808, with release noise controls" },
       },
       {
-        eyebrow: '808 mode',
-        title: 'Long, sliding sub hits.',
-        body: 'Tap a key and the 808 rings out. Every press hits again, and holding one key while you press the next slides. A gate switch lets key up release it instead. Start from an 808 preset or shape your own.',
+        eyebrow: "Player styles",
+        title: "Play it like a session player.",
+        body: "Pick a feel and ISI Bass changes timing, accents, note length and finger noise around what you play. Keyswitches add slides, ghost notes and dead notes while you perform.",
         points: [
-          ['Glide and bend', 'Set slide time and bend range.'],
-          ['808 presets', 'Slide, Classic, Short Punch, Distorted, Trap Sub, Dark Long, Boom Bap, Long Glide, Gated, Hard Hit and Deep Rumble.'],
+          ["Motown, Funk, Gospel", "Laid back and round, tight and snappy, or big and sliding."],
+          ["Keyswitches C0 to D#0", "Normal, slide, ghost and dead notes, without leaving the keyboard."],
+          ["Feel amount", "From a light touch to the full style."],
         ],
-        shot: {
-          file: 'bass-slide-presets.png',
-          width: 1633,
-          height: 601,
-          cssWidth: 408,
-          alt: 'ISI Bass 808 sculpt, sweep, drive and slide controls',
-        },
+        shot: { file: 'bass-player.png', width: 608, height: 386, cssWidth: 450, alt: "ISI Bass PLAYER module with Motown, funk and gospel feels and articulation buttons" },
         flip: true,
       },
       {
-        eyebrow: 'Bass synth',
-        title: 'Round lows, plucks, Reese and drones.',
-        body: 'Two oscillators, each with its own octave, plus a sub, a 24 dB filter with its own envelope, and drive. Enough to build a sound from nothing without a menu in sight.',
-        chips: ['2 oscillators + sub', '24 dB filter', 'Filter envelope', 'Drive'],
-        shot: {
-          file: 'bass-synth.png',
-          width: 2600,
-          height: 432,
-          cssWidth: 1160,
-          alt: 'ISI Bass synth page with oscillators, filter and voice controls',
-        },
+        eyebrow: "808",
+        title: "An 808 engine you can push.",
+        body: "Decay, sustain, attack, pitch drop, punch, drive, style, sculpting EQ, sweep and slide. Drag your own sample onto the body, blend or hit slots, or start from 32 808 presets.",
+        points: [
+          ["Slide", "Hold one key, press the next, and the 808 slides to it."],
+          ["Your samples", "Play your own 808 cleanly across the keyboard."],
+          ["Gate", "Let it ring, or release it on key up."],
+        ],
+        shot: { file: 'bass-808-row.png', width: 2312, height: 386, cssWidth: 1156, alt: "ISI Bass 808 page with trigger, shape, sculpt, sweep, drive and slide controls" },
         wide: true,
       },
       {
-        eyebrow: 'Voicing and tone',
-        title: 'Dial in the tone, then push it.',
-        body: 'Pick Classic, Round, Sub or Reese, then set Bass, Mid and Treble with Soft, Normal and Hard key response. Drive, Compress and Saturate in Clean, Warm, Punch or Grit make it sit without another plugin on the track.',
+        eyebrow: "Synth",
+        title: "Seven models, one low end.",
+        body: "Modern, Vintage, Poly, DCO, Saturn, Modular and FM, each with its own controls: a warm ladder filter, a morphing filter, chorus, hard sync, ring mod and noise, or real FM.",
+        chips: ["Modern", "Vintage", "Poly", "DCO", "Saturn", "Modular", "FM"],
+        shot: { file: 'bass-synth.png', width: 2312, height: 386, cssWidth: 1156, alt: "ISI Bass synth page with oscillators, filter and voice controls" },
+        wide: true,
+      },
+      {
+        eyebrow: "Low end",
+        title: "Made room for the kick.",
+        body: "Tools for the part of the mix that is hardest to get right: the bottom.",
         points: [
-          ['Four voicings', 'Classic, Round, Sub and Reese.'],
-          ['Key response', 'Soft, Normal or Hard, depending on how the keys should feel.'],
-          ['Drive, Compress, Saturate', 'Three stages of weight and glue, in four characters.'],
+          ["Translate", "Adds harmonics of the sub so the bass line is heard on phones and earbuds, with a meter that shows how much carries."],
+          ["Sub only ducking", "Ducks only the low band under your kick, so the bass keeps its attack and mids."],
+          ["Kick lock", "An 808 note played just ahead of the kick re-hits with it, so the two land together."],
         ],
-        shot: {
-          file: 'bass-voicing-tone.png',
-          width: 2600,
-          height: 796,
-          cssWidth: 652,
-          alt: 'ISI Bass instrument voicings with tone and character controls',
-        },
+        shot: { file: 'bass-lowend.png', width: 1020, height: 386, cssWidth: 510, alt: "ISI Bass TRANSLATE knob and sidechain panel with SUB ONLY and KICK LOCK" },
+      },
+      {
+        eyebrow: "Voicing and tone",
+        title: "Dial in the tone, then push it.",
+        body: "Pick Classic, Round, Sub or Reese, then set Bass, Mid and Treble with Soft, Normal or Hard key response. Drive, compress and saturate in Clean, Warm, Punch or Grit.",
+        shot: { file: 'bass-voicing-tone.png', width: 1302, height: 400, cssWidth: 651, alt: "ISI Bass instrument voicings with tone and character controls" },
         flip: true,
       },
       {
-        eyebrow: 'Amp and cabinet',
-        title: 'Straight into an amp and a cab.',
-        body: 'Classic, Bright and Fuzz amps into Vintage 1x15, Modern 4x10 or Tight 1x12 cabinets, blended with a wet and dry mix. Watch the Isiata LED meter move while you play.',
-        chips: ['Classic / Bright / Fuzz', 'Vintage 1x15', 'Modern 4x10', 'Tight 1x12', 'LED meter'],
-        shot: {
-          file: 'bass-amp-cab.png',
-          width: 2007,
-          height: 802,
-          cssWidth: 502,
-          alt: 'ISI Bass amp and cabinet selection with output level, pan and LED meter',
-        },
+        eyebrow: "Amp and cabinet",
+        title: "Straight into an amp and a cab.",
+        body: "Seven amps into Vintage 1x15, Modern 4x10 or Tight 1x12 cabinets, blended with a wet and dry mix, with the Isiata LED meter moving while you play.",
+        chips: ["Classic", "Bright", "Fuzz", "Tube", "Solid State", "Crunch", "Lo-Fi"],
+        shot: { file: 'bass-amp-cab.png', width: 996, height: 400, cssWidth: 498, alt: "ISI Bass amp and cabinet selection with output level, pan and LED meter" },
       },
       {
-        eyebrow: 'Real key noise',
-        title: 'The little sounds that sell it.',
-        body: 'Mechanical key click, key off tick, pedal thud and damper release noise, each with its own level and an on and off switch. Add humanize for timing and velocity so a pattern breathes.',
-        points: [
-          ['Noise', 'Mechanical, Key Off and Pedal, each with its own level.'],
-          ['Humanize', 'Loosen timing and velocity.'],
-        ],
-        shot: {
-          file: 'bass-humanize-noise.png',
-          width: 2402,
-          height: 718,
-          cssWidth: 600,
-          alt: 'ISI Bass humanize and noise controls',
-        },
-        split: true,
-      },
-      {
-        eyebrow: 'Velocity',
-        title: 'Your touch, drawn as a curve.',
-        body: 'Drag the curve to make soft playing louder, hard playing wilder, or anything in between. See exactly how your velocity turns into level.',
-        shot: {
-          file: 'bass-velocity.png',
-          width: 2215,
-          height: 856,
-          cssWidth: 554,
-          alt: 'ISI Bass envelope controls and draggable velocity curve',
-        },
-      },
-      {
-        eyebrow: 'Performance',
-        title: 'Mono, poly, glide and envelope.',
-        body: 'Switch between mono and poly, set glide, pitch bend range and velocity sensitivity, and shape attack, decay, sustain and release with a live envelope display. Load your own samples here too.',
-        chips: ['Mono / Poly', 'Glide', 'Bend range', 'Vel sense', 'ADSR', 'Your own samples'],
-        shot: {
-          file: 'bass-performance.png',
-          width: 2600,
-          height: 432,
-          cssWidth: 1160,
-          alt: 'ISI Bass performance page with voice, envelope, velocity and sample controls',
-        },
+        eyebrow: "Effects",
+        title: "A rack built for bass.",
+        body: "A rhythm arpeggiator and gate, the SMOKE octave layer, envelope filter, wah, chorus, phaser, flanger, delay and reverb. Open any one full size, over the keyboard.",
+        shot: { file: 'bass-effects.png', width: 2312, height: 386, cssWidth: 1156, alt: "ISI Bass effects page with rhythm, smoke, filter, modulation, delay and reverb" },
         wide: true,
       },
       {
-        eyebrow: 'Modulation and sidechain',
-        title: 'Movement, and room for the kick.',
-        body: 'Route four sources to four destinations, run the LFO with a macro, and duck the bass from your kick with a built in sidechain. No extra compressor required.',
-        points: [
-          ['LFO and macro', 'Rate, amount, and a macro that moves several things at once.'],
-          ['Sidechain ducking', 'Amount, attack and release, driven by your kick.'],
-        ],
-        shot: {
-          file: 'bass-mod.png',
-          width: 2600,
-          height: 432,
-          cssWidth: 1160,
-          alt: 'ISI Bass modulation and sidechain controls',
-        },
+        eyebrow: "Presets",
+        title: "175 factory sounds.",
+        body: "Search by name, category or tag, keep favourites, add your own tags and save your own presets. Or roll the dice for a new sound, and lock the controls you want to keep.",
+        chips: ["23 categories", "Favourites", "Tags", "Your own presets", "Dice", "A/B compare"],
+        shot: { file: 'bass-browser.png', width: 1798, height: 1392, cssWidth: 700, alt: "ISI Bass preset browser with folders, search and tags" },
+        flip: true,
+      },
+      {
+        eyebrow: "Real key noise",
+        title: "The little sounds that sell it.",
+        body: "Mechanical key click, key off tick, pedal thud and damper release noise, each with its own level. Add humanize for timing and velocity so a pattern breathes.",
+        shot: { file: 'bass-noise.png', width: 584, height: 386, cssWidth: 420, alt: "ISI Bass noise controls for mechanical, key off and pedal noise" },
+      },
+      {
+        eyebrow: "Velocity",
+        title: "Your touch, drawn as a curve.",
+        body: "Drag the curve to make soft playing louder, hard playing wilder, or anything in between, and shape the envelope beside it.",
+        shot: { file: 'bass-velocity.png', width: 996, height: 386, cssWidth: 498, alt: "ISI Bass envelope controls and draggable velocity curve" },
+        flip: true,
+      },
+      {
+        eyebrow: "Performance",
+        title: "Mono, poly, glide and envelope.",
+        body: "Switch between mono and poly, set glide, bend range and velocity sensitivity, shape the envelope and load your own samples.",
+        shot: { file: 'bass-performance.png', width: 2312, height: 386, cssWidth: 1156, alt: "ISI Bass performance page with voice, envelope, velocity and sample controls" },
         wide: true,
       },
+      {
+        eyebrow: "Modulation",
+        title: "Movement where you want it.",
+        body: "Four routes from the LFO, mod wheel, macro or velocity to the parts of the sound that matter.",
+        shot: { file: 'bass-mod.png', width: 1278, height: 386, cssWidth: 640, alt: "ISI Bass modulation matrix with LFO, macro and oscillator levels" },
+      },
     ],
-    extras: [
-      { title: 'Presets', body: 'Over 30 factory sounds across key bass, R&B, gospel, funk, hip-hop, synth, drone and 808.' },
-      { title: 'A/B compare', body: 'Hold two versions of a sound and flip between them while you decide.' },
-      { title: 'Undo and redo', body: 'Step back from a knob you pushed too far, without losing the idea.' },
-      { title: 'Hold', body: 'Latch a note while you shape the sound with both hands.' },
-    ],
+    extras: [],
     closing: ['The whole low end.', 'One instrument.'],
   },
 
