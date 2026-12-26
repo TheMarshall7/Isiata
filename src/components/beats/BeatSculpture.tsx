@@ -44,6 +44,7 @@ export function BeatSculpture({ player }: { player: BeatPlayer }) {
   const beatRef = useRef(beat)
   beatRef.current = beat
   const dragging = useRef(false)
+  const sideTouch = useRef(false)
   const [flat, setFlat] = useState(false)
   const reduced = usePrefersReducedMotion()
 
@@ -157,7 +158,14 @@ export function BeatSculpture({ player }: { player: BeatPlayer }) {
     }
   }, [levels, progressNow, reduced])
 
-  const seekFromPointer = (e: React.PointerEvent) => {
+  /** On the left and right of the ring, a sideways touch is a swipe to the next beat, not a scrub. */
+  const isSideTouch = (e: React.PointerEvent) => {
+    if (e.pointerType !== 'touch') return false
+    const rect = wrapRef.current!.getBoundingClientRect()
+    return Math.abs(e.clientX - rect.left - rect.width / 2) > Math.abs(e.clientY - rect.top - rect.height / 2)
+  }
+
+  const seekFromPointer = (e: React.MouseEvent) => {
     const rect = wrapRef.current!.getBoundingClientRect()
     const x = e.clientX - rect.left - rect.width / 2
     const y = e.clientY - rect.top - rect.height / 2
@@ -198,6 +206,9 @@ export function BeatSculpture({ player }: { player: BeatPlayer }) {
         aria-valuetext={`${seconds} seconds`}
         className="absolute inset-0 touch-pan-y rounded-full focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[#f0c681]"
         onPointerDown={(e) => {
+          sideTouch.current = isSideTouch(e)
+          if (sideTouch.current) return
+          e.stopPropagation() // keep a scrub from also counting as a swipe
           dragging.current = true
           e.currentTarget.setPointerCapture(e.pointerId)
           seekFromPointer(e)
@@ -205,6 +216,7 @@ export function BeatSculpture({ player }: { player: BeatPlayer }) {
         onPointerMove={(e) => dragging.current && seekFromPointer(e)}
         onPointerUp={() => (dragging.current = false)}
         onPointerCancel={() => (dragging.current = false)}
+        onClick={(e) => sideTouch.current && seekFromPointer(e)}
         onKeyDown={(e) => {
           const step = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : 0
           if (!step) return

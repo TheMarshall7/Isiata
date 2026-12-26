@@ -12,6 +12,7 @@ import { LicenseDialog } from './LicenseDialog'
 import { fitTitle } from './fit-title'
 import { METALS } from './sculpture-gl'
 import { useBeatPlayer } from './useBeatPlayer'
+import { useSwipe } from './useSwipe'
 
 const GOLD_BUTTON =
   'cta-sheen inline-flex min-h-12 items-center justify-center rounded-full bg-[linear-gradient(100deg,#c8924b,#f3d9a4_48%,#d8aa67)] px-7 text-sm font-bold text-[#1a1006] transition-[filter] duration-500 hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f0c681]'
@@ -54,6 +55,7 @@ export function BeatsExperience({ beats, onSale }: Props) {
 
   const playing = status === 'playing' || status === 'loading'
   const step = (by: number) => select(index + by, playing)
+  const swipe = useSwipe(step, beats.length > 1)
   const openLicense = (id: LicenseId) => {
     setLicense(id)
     setDialogOpen(true)
@@ -63,7 +65,7 @@ export function BeatsExperience({ beats, onSale }: Props) {
 
   return (
     <>
-      <section ref={stageRef} aria-label="Now showing" style={stageColors(beat)} className="beat-stage relative flex min-h-[100svh] flex-col overflow-hidden bg-black pb-5 pt-[5.25rem] md:pt-[5.5rem]">
+      <section ref={stageRef} {...swipe} aria-label="Now showing" style={stageColors(beat)} className="beat-stage relative [touch-action:pan-y_pinch-zoom] flex min-h-[100svh] flex-col overflow-hidden bg-black pb-5 pt-[5.25rem] md:pt-[5.5rem]">
         <BeatBackdrop player={player} active={stageVisible} />
         <BeatStars player={player} active={stageVisible} />
 
@@ -90,21 +92,23 @@ export function BeatsExperience({ beats, onSale }: Props) {
                 </span>
               </button>
             ))}
-            <div className="order-2 mx-auto w-[min(84vw,46svh,500px)] min-w-[230px]">
+            <div data-swipe className="order-2 mx-auto w-[min(84vw,46svh,500px)] min-w-[230px]">
               <BeatSculpture player={player} />
             </div>
           </div>
 
-          <div key={beat.slug} className="animate-world-in mt-3 w-full [container-type:inline-size]" aria-live="polite">
-            <h2 className="gradient-text-gold mx-auto max-w-5xl font-display uppercase leading-[1] [overflow-wrap:anywhere]"
-              style={fitTitle(beat.title, 'clamp(1.75rem, min(5vw, 7.5svh), 3.75rem)')}
-            >
-              {beat.title}
-            </h2>
-            <p className="mt-2 text-sm text-[#b8a890] md:text-base">
-              {beat.bpm} BPM, {beat.key}
-            </p>
-            <p className="mt-1 text-xs text-[#8f8371]">{beat.genre}</p>
+          <div data-swipe className="mt-3 w-full">
+            <div key={beat.slug} className="animate-world-in w-full [container-type:inline-size]" aria-live="polite">
+              <h2 className="gradient-text-gold mx-auto max-w-5xl font-display uppercase leading-[1] [overflow-wrap:anywhere]"
+                style={fitTitle(beat.title, 'clamp(1.75rem, min(5vw, 7.5svh), 3.75rem)')}
+              >
+                {beat.title}
+              </h2>
+              <p className="mt-2 text-sm text-[#b8a890] md:text-base">
+                {beat.bpm} BPM, {beat.key}
+              </p>
+              <p className="mt-1 text-xs text-[#8f8371]">{beat.genre}</p>
+            </div>
           </div>
 
           <div className="mt-4 flex items-center gap-3">

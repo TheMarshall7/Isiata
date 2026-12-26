@@ -142,9 +142,9 @@ function GalleryCard({ beat, active, playing, loading, progress, flat, wide, reg
         onBlur={() => onHover(null)}
         aria-label={`${playing ? 'Pause' : 'Play'} ${beat.title}`}
         className={cn(
-          // The same frame as the EP cover: a thin gold line, then a black mat around the art.
-          'relative block aspect-[4/5] w-full border bg-black p-1.5 transition-colors duration-500 md:p-2.5 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[#f0c681]',
-          active ? 'border-[#f0c681]/80' : 'border-[#d8aa67]/40 group-hover:border-[#d8aa67]/80',
+          // A hairline of gold right on the edge of the art.
+          'relative block aspect-[4/5] w-full border-[0.5px] bg-black transition-colors duration-500 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[#f0c681]',
+          active ? 'border-[#f0c681]' : 'border-[#d8aa67] group-hover:border-[#f0c681]',
           wide && 'md:aspect-[3/2]'
         )}
       >
