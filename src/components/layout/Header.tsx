@@ -65,7 +65,7 @@ export function Header() {
               ))}
             </div>
 
-            {/* Right links — Garments, Contact */}
+            {/* Right links */}
             <div className="flex items-center justify-start gap-5 lg:gap-8 pl-[7.5rem] lg:pl-[9.25rem] pr-8 lg:pr-12">
               {NAV_LINKS_RIGHT.map((link) => (
                 <NavLink key={link.href} item={link} active={isActive(link.href)} />

@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import { BeatLicenseTerms } from '@/components/beats/BeatLicenseTerms'
 import { Container } from '@/components/ui/Container'
 import { Section } from '@/components/ui/Section'
 import { buildPageMetadata } from '@/lib/seo/metadata'
@@ -18,6 +19,10 @@ export default function LicensingPage() {
             <h2 className="text-lg font-semibold text-gold mb-3">Sound & Sample Packs</h2>
             <p>All drum and percussion samples are royalty-free for use in commercial and non-commercial productions. Melody layers are royalty-free for up to 1,000,000 streams or until a major placement is secured.</p>
             <p className="mt-3">Sounds may not be resold, redistributed, or repackaged as standalone sample packs or libraries.</p>
+          </div>
+          <div id="beats" className="scroll-mt-32">
+            <h2 className="text-lg font-semibold text-gold mb-3">Beats</h2>
+            <BeatLicenseTerms />
           </div>
           <div>
             <h2 className="text-lg font-semibold text-gold mb-3">Digital Products & Tools</h2>

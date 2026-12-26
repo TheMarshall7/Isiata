@@ -26,6 +26,13 @@ export const SEO_PAGES = {
     path: '/sound',
     keywords: ['ISIATA music', 'THEY MIGHT BE MAD', 'hip hop EP', 'music releases', 'discography'],
   },
+  beats: {
+    title: 'Beats — License Original Instrumentals',
+    description:
+      'Original instrumentals by Isiata. Hear a 50 second preview, then license the beat: lease, lease with stems, or exclusive.',
+    path: '/beats',
+    keywords: ['beats for lease', 'buy beats online', 'exclusive beats', 'beat lease with stems', 'hip hop instrumentals', 'ISIATA'],
+  },
   objects: {
     title: 'Garments — Limited Fashion Drops & Archive',
     description:

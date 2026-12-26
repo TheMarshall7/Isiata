@@ -1,0 +1,28 @@
+{
+  "version": "2026-12-26",
+  "limits": [
+    { "label": "Songs", "lease": "1", "stems": "1", "exclusive": "1" },
+    { "label": "Streams, all platforms combined", "lease": "Up to 100,000", "stems": "Up to 500,000", "exclusive": "Unlimited" },
+    { "label": "Paid downloads and physical copies", "lease": "Up to 2,000", "stems": "Up to 10,000", "exclusive": "Unlimited" },
+    { "label": "Music videos", "lease": "1", "stems": "1", "exclusive": "Unlimited" },
+    { "label": "How long it lasts", "lease": "3 years", "stems": "3 years", "exclusive": "No end date" },
+    { "label": "Other artists can license the beat", "lease": "Yes", "stems": "Yes", "exclusive": "No new licenses" },
+    { "label": "Stems included", "lease": "No", "stems": "Yes", "exclusive": "Yes" }
+  ],
+  "sections": [
+    { "title": "What you are buying", "text": "You are buying permission to use the beat, not the beat itself. The license starts when your payment clears and covers only the artist named at checkout. It cannot be transferred, sold or shared." },
+    { "title": "What you can do", "text": "Record your own vocals or instruments over the beat, make one new song with it, and release and perform that song within the limits of your license. You can edit, arrange and mix the beat for that song." },
+    { "title": "Who owns what", "text": "ISIATA keeps full ownership and copyright of the beat, its stems and its recording under every license, including exclusive. You own your lyrics and your vocal performance. Your song may not be used in a way that claims ownership of the beat." },
+    { "title": "Songwriting and publishing", "text": "ISIATA is a co-writer of your song and keeps 50% of the songwriting and publishing. List ISIATA as a writer with a 50% share when you register the song with your performing rights organization, publisher or distributor." },
+    { "title": "Credit", "text": "Credit the producer as \"Produced by ISIATA\" wherever credits can be shown, including streaming platforms and video descriptions." },
+    { "title": "Content ID", "text": "With a lease, you may not register the song or the beat with YouTube Content ID or any similar system, because that would claim other artists who use the same beat. With an exclusive license, you may register your finished song but never the beat on its own, and you must release any claim against ISIATA or an artist who licensed the beat before you." },
+    { "title": "What you cannot do", "text": "You may not resell, lease, give away or share the beat or its stems. You may not release the beat without new vocals or instruments, use its parts in another song, or put it in a sample pack or loop library. You may not use it to train or feed an AI system." },
+    { "title": "Film, TV, ads and games", "text": "Using the song in a film, show, advertisement, game or other paid placement needs written permission from ISIATA first, under every license. Your own music video and normal social media posts are fine." },
+    { "title": "When you reach a lease limit", "text": "When a lease runs out or reaches a limit, get a new license or take the song down within 30 days. If the beat has been sold exclusively by then, it cannot be licensed again and the song must come down." },
+    { "title": "Exclusive sales", "text": "Any beat can be sold exclusively at any time. When that happens, ISIATA stops licensing it to anyone new. Leases sold earlier stay valid until they run out or reach their limits, and an exclusive buyer accepts that those songs may stay out." },
+    { "title": "If these terms are broken", "text": "Breaking these terms ends the license. If the problem can be fixed, you have 10 days after ISIATA emails you to fix it. After that, you must take the song down, and ISIATA can have it removed and seek any money owed. No refund is due." },
+    { "title": "Payment and refunds", "text": "Sales are final once the files have been made available to download, except where the law gives you a right to a refund. A refunded or disputed payment ends the license." },
+    { "title": "Responsibility", "text": "The beat is provided as is, with no promise that a song will succeed or suit a particular purpose. You are responsible for everything you add to it, including lyrics and samples. As far as the law allows, ISIATA's total responsibility is limited to what you paid for the license." },
+    { "title": "Changes to a deal", "text": "The terms you agreed to at checkout are the ones that apply to your purchase, even if this page changes later. Any other arrangement must be agreed in writing by ISIATA." }
+  ]
+}

@@ -29,7 +29,7 @@ export const NAV_LINKS_LEFT = [
 export const NAV_LINKS_RIGHT = [
   { href: '/objects', label: 'Garments' },
   { href: '/services', label: 'World Building' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/beats', label: 'Beats' },
 ]
 
 /** Full nav list (mobile menu, etc.) — left then right for a stable order */
@@ -38,6 +38,7 @@ export const NAV_LINKS = [...NAV_LINKS_LEFT, ...NAV_LINKS_RIGHT]
 export const FOOTER_LINKS = {
   explore: [
     { href: '/sound', label: 'Music' },
+    { href: '/beats', label: 'Beats' },
     { href: '/objects', label: 'Garments' },
     { href: '/tools', label: 'Tools' },
     { href: '/services', label: 'World Building' },

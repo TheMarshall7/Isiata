@@ -1,5 +1,6 @@
 const NEWSLETTER_SOURCE_LABELS: Record<string, string> = {
   homepage: 'Homepage — Mailing List',
+  beats: 'Beats — First Collection Notify',
   footer: 'Footer — Mailing List',
   community: 'Community — Waitlist',
   garments: 'Objects / Garments — Notify',

@@ -7,7 +7,8 @@
     "dev:clean": "node -e \"require('fs').rmSync('.next',{recursive:true,force:true})\" && next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "add-beat": "node scripts/add-beat.mjs"
   },
   "dependencies": {
     "@stripe/stripe-js": "^8.6.1",
