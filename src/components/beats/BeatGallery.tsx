@@ -142,57 +142,61 @@ function GalleryCard({ beat, active, playing, loading, progress, flat, wide, reg
         onBlur={() => onHover(null)}
         aria-label={`${playing ? 'Pause' : 'Play'} ${beat.title}`}
         className={cn(
-          'relative block aspect-[4/5] w-full overflow-hidden bg-[#070605] focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[#f0c681]',
+          // The same frame as the EP cover: a thin gold line, then a black mat around the art.
+          'relative block aspect-[4/5] w-full border bg-black p-1.5 transition-colors duration-500 md:p-2.5 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[#f0c681]',
+          active ? 'border-[#f0c681]/80' : 'border-[#d8aa67]/40 group-hover:border-[#d8aa67]/80',
           wide && 'md:aspect-[3/2]'
         )}
       >
-        {/* A lit wall behind the piece and its glow on the floor. */}
-        <span
-          aria-hidden
-          className={cn('absolute inset-0 transition-opacity duration-700 group-hover:opacity-100', active ? 'opacity-100' : 'opacity-60')}
-          style={{
-            background: `radial-gradient(ellipse 75% 60% at 50% 40%, rgba(${rgb}, 0.17), transparent 100%), radial-gradient(ellipse 42% 5% at 50% 89%, rgba(${rgb}, 0.32), transparent 100%)`,
-          }}
-        />
-        {flat && !cover && (
-          <span aria-hidden className="absolute left-1/4 top-[28%] aspect-square w-1/2 rounded-full" style={{ background: `radial-gradient(circle at 35% 25%, #fff6dc, rgb(${rgb}) 35%, #1a1006 95%)` }} />
-        )}
-        {cover ? (
-          <img
-            src={cover}
-            alt=""
-            loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+        <span className="relative block h-full w-full overflow-hidden bg-[#070605]">
+          {/* A lit wall behind the piece and its glow on the floor. */}
+          <span
+            aria-hidden
+            className={cn('absolute inset-0 transition-opacity duration-700 group-hover:opacity-100', active ? 'opacity-100' : 'opacity-60')}
+            style={{
+              background: `radial-gradient(ellipse 75% 60% at 50% 40%, rgba(${rgb}, 0.17), transparent 100%), radial-gradient(ellipse 42% 5% at 50% 89%, rgba(${rgb}, 0.32), transparent 100%)`,
+            }}
           />
-        ) : (
-          <canvas
-            ref={canvasRef}
-            data-slug={beat.slug}
-            width={RENDER_SIZE * CROP}
-            height={RENDER_SIZE * CROP}
+          {flat && !cover && (
+            <span aria-hidden className="absolute left-1/4 top-[28%] aspect-square w-1/2 rounded-full" style={{ background: `radial-gradient(circle at 35% 25%, #fff6dc, rgb(${rgb}) 35%, #1a1006 95%)` }} />
+          )}
+          {cover ? (
+            <img
+              src={cover}
+              alt=""
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+            />
+          ) : (
+            <canvas
+              ref={canvasRef}
+              data-slug={beat.slug}
+              width={RENDER_SIZE * CROP}
+              height={RENDER_SIZE * CROP}
+              aria-hidden
+              className={cn(
+                'absolute inset-x-0 top-[8%] mx-auto aspect-square w-full transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105',
+                // The fade stops a playing beat's glow from ending in a hard edge.
+                wide && 'md:top-[4%] md:h-[84%] md:w-auto md:[mask-image:linear-gradient(90deg,transparent,#000_14%,#000_86%,transparent)]'
+              )}
+            />
+          )}
+          <span
             aria-hidden
             className={cn(
-              'absolute inset-x-0 top-[8%] mx-auto aspect-square w-full transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105',
-              // The fade stops a playing beat's glow from ending in a hard edge.
-              wide && 'md:top-[4%] md:h-[84%] md:w-auto md:[mask-image:linear-gradient(90deg,transparent,#000_14%,#000_86%,transparent)]'
+              'absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-500 md:bottom-4 md:right-4',
+              active ? 'border-[#f0c681] bg-[#f0c681]' : 'border-[#d8aa67]/50 bg-black/60 group-hover:border-[#f0c681]'
             )}
-          />
-        )}
-        <span
-          aria-hidden
-          className={cn(
-            'absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-500 md:bottom-4 md:right-4',
-            active ? 'border-[#f0c681] bg-[#f0c681]' : 'border-[#d8aa67]/50 bg-black/60 group-hover:border-[#f0c681]'
-          )}
-        >
-          <iconify-icon
-            icon={loading ? 'svg-spinners:180-ring' : playing ? 'solar:pause-bold' : 'solar:play-bold'}
-            width="16"
-            height="16"
-            style={{ color: active ? '#000' : '#f0dfc8' }}
-          />
+          >
+            <iconify-icon
+              icon={loading ? 'svg-spinners:180-ring' : playing ? 'solar:pause-bold' : 'solar:play-bold'}
+              width="16"
+              height="16"
+              style={{ color: active ? '#000' : '#f0dfc8' }}
+            />
+          </span>
+          <span aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-[#f0c681]" style={{ transform: `scaleX(${active ? progress : 0})` }} />
         </span>
-        <span aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-[#f0c681]" style={{ transform: `scaleX(${active ? progress : 0})` }} />
       </button>
 
       <div className="mt-3 flex flex-col gap-3">

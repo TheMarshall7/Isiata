@@ -2,12 +2,24 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { analytics } from '@/lib/analytics'
-import { beatPreviewSrc, type Beat } from '@/lib/beats/beats'
+import { beatArtworkSrc, beatPreviewSrc, type Beat } from '@/lib/beats/beats'
 
 export type PlayStatus = 'idle' | 'loading' | 'playing' | 'paused' | 'error'
 export type Levels = { bass: number; high: number }
 
 const SILENT: Levels = { bass: 0, high: 0 }
+
+/** What the phone's lock screen and the computer's media controls show while a beat plays. */
+function showNowPlaying(beat: Beat) {
+  if (!('mediaSession' in navigator)) return
+  const artwork = beatArtworkSrc(beat)
+  navigator.mediaSession.metadata = new MediaMetadata({
+    title: beat.title,
+    artist: 'ISIATA',
+    album: `${beat.bpm} BPM, ${beat.key}`,
+    artwork: artwork ? [{ src: new URL(artwork, window.location.origin).href, sizes: '1024x1024', type: 'image/jpeg' }] : [],
+  })
+}
 
 /** One audio element shared by the whole page, so only one beat ever plays. */
 export function useBeatPlayer(beats: Beat[]) {
@@ -67,6 +79,7 @@ export function useBeatPlayer(beats: Beat[]) {
       analyserRef.current = analyser
     }
 
+    showNowPlaying(beat)
     setStatus('loading')
     analytics.playTrack(beat.slug, 'beats', beat.title)
     try {
@@ -115,6 +128,31 @@ export function useBeatPlayer(beats: Beat[]) {
     [beats, load]
   )
 
+  // Lock screen and headphone buttons: skip between beats and drag the position.
+  useEffect(() => {
+    if (!('mediaSession' in navigator)) return
+    const session = navigator.mediaSession
+    const handlers: [MediaSessionAction, MediaSessionActionHandler][] = [
+      ['play', () => void play()],
+      ['pause', () => audioRef.current?.pause()],
+      ['previoustrack', () => select(indexRef.current - 1, true)],
+      ['nexttrack', () => select(indexRef.current + 1, true)],
+      ['seekto', ({ seekTime }) => {
+        const length = audioRef.current?.duration || beats[indexRef.current].seconds
+        if (seekTime != null) seek(seekTime / length)
+      }],
+    ]
+    const set = (action: MediaSessionAction, handler: MediaSessionActionHandler | null) => {
+      try {
+        session.setActionHandler(action, handler)
+      } catch {
+        // Older browsers don't know every action.
+      }
+    }
+    handlers.forEach(([action, handler]) => set(action, handler))
+    return () => handlers.forEach(([action]) => set(action, null))
+  }, [beats, play, select, seek])
+
   const progressNow = useCallback(() => {
     const audio = audioRef.current
     return audio?.duration ? audio.currentTime / audio.duration : 0
@@ -140,6 +178,7 @@ export function useBeatPlayer(beats: Beat[]) {
       audioRef.current = null
       void ctxRef.current?.close()
       ctxRef.current = null
+      if ('mediaSession' in navigator) navigator.mediaSession.metadata = null
     },
     []
   )

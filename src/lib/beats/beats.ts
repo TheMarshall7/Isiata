@@ -60,6 +60,8 @@ export function getBeat(slug: unknown): Beat | undefined {
 }
 
 export const beatCoverSrc = (beat: Beat) => (beat.cover ? `/beats/covers/${beat.slug}.webp` : null)
+/** A JPEG copy for phone lock screens, which don't all read WebP. `npm run add-beat` makes it. */
+export const beatArtworkSrc = (beat: Beat) => (beat.cover ? `/beats/covers/artwork/${beat.slug}.jpg` : null)
 export const beatPreviewSrc = (beat: Beat) => `/beats/previews/${beat.slug}.mp3`
 
 /** Recorded with every order, so each sale is tied to the terms the buyer agreed to. */

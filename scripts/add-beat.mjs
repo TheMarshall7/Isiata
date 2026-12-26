@@ -115,6 +115,14 @@ ffmpeg([
   '-ar', '44100', '-b:a', values.sample ? '96k' : '256k', join(previewDir, `${slug}.mp3`),
 ])
 
+// Phone lock screens show the cover while the preview plays. They need a JPEG.
+const coverPath = join(root, 'public/beats/covers', `${slug}.webp`)
+if (existsSync(coverPath)) {
+  const artworkDir = join(root, 'public/beats/covers/artwork')
+  mkdirSync(artworkDir, { recursive: true })
+  ffmpeg(['-y', '-i', coverPath, '-vf', 'scale=1024:1024', '-q:v', '3', join(artworkDir, `${slug}.jpg`)])
+}
+
 const noStems = !values['has-stems'] && (values['no-stems'] || old?.noStems)
 
 const beat = {
