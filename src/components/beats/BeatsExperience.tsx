@@ -5,6 +5,7 @@ import { GoldDust } from '@/components/services/GoldDust'
 import { Container } from '@/components/ui/Container'
 import { LICENSES, LICENSE_IDS, formatUsd, isLicenseOffered, licenseIncludes, type Beat, type LicenseId } from '@/lib/beats/beats'
 import { cn } from '@/lib/utils'
+import { BeatBackdrop } from './BeatBackdrop'
 import { BeatCollection } from './BeatCollection'
 import { BeatSculpture } from './BeatSculpture'
 import { LicenseDialog } from './LicenseDialog'
@@ -14,6 +15,20 @@ import { useBeatPlayer } from './useBeatPlayer'
 
 const GOLD_BUTTON =
   'cta-sheen inline-flex min-h-12 items-center justify-center rounded-full bg-[linear-gradient(100deg,#c8924b,#f3d9a4_48%,#d8aa67)] px-7 text-sm font-bold text-[#1a1006] transition-[filter] duration-500 hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f0c681]'
+
+/** The hero takes on the colors of the beat on show. globals.css fades between them. */
+function stageColors({ palette, metal }: Beat) {
+  const gold = '240, 198, 129'
+  const [a, b, c] = palette?.specks ?? [gold, gold, gold]
+  return {
+    '--stage-base': `rgb(${palette?.base ?? '0, 0, 0'})`,
+    '--stage-glow': `rgba(${palette?.glow ?? METALS[metal].css}, ${palette ? 0.22 : 0.13})`,
+    '--stage-accent': `rgb(${palette?.ring ?? gold})`,
+    '--dust-a': `rgb(${a})`,
+    '--dust-b': `rgb(${b})`,
+    '--dust-c': `rgb(${c})`,
+  } as React.CSSProperties
+}
 
 type Props = { beats: Beat[]; onSale: Record<string, LicenseId[]> }
 
@@ -48,12 +63,8 @@ export function BeatsExperience({ beats, onSale }: Props) {
 
   return (
     <>
-      <section ref={stageRef} aria-label="Now showing" className="relative flex min-h-[100svh] flex-col overflow-hidden bg-black pb-5 pt-[5.25rem] md:pt-[5.5rem]">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 transition-[background] duration-1000"
-          style={{ background: `radial-gradient(ellipse 60% 55% at 50% 42%, rgba(${METALS[beat.metal].css}, 0.13), transparent 100%)` }}
-        />
+      <section ref={stageRef} aria-label="Now showing" style={stageColors(beat)} className="beat-stage relative flex min-h-[100svh] flex-col overflow-hidden bg-black pb-5 pt-[5.25rem] md:pt-[5.5rem]">
+        <BeatBackdrop player={player} active={stageVisible} />
         <GoldDust />
 
         <div className="relative flex flex-1 flex-col items-center justify-center px-5 text-center">
@@ -101,7 +112,7 @@ export function BeatsExperience({ beats, onSale }: Props) {
                 <iconify-icon icon="solar:arrow-left-linear" width="26" height="26" />
               </button>
             )}
-            <button type="button" onClick={() => openLicense('lease')} className={GOLD_BUTTON}>
+            <button type="button" onClick={() => openLicense('lease')} className="stage-glass cta-sheen inline-flex min-h-12 items-center justify-center rounded-full px-7 text-sm font-bold">
               License from {formatUsd(LICENSES.lease.price)}
             </button>
             {beats.length > 1 && (

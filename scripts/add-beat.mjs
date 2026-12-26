@@ -130,6 +130,7 @@ const beat = {
   sold: old?.sold ?? false,
   ...(noStems ? { noStems: true } : {}),
   ...(old?.cover ? { cover: true } : {}),
+  ...(old?.palette ? { palette: old.palette } : {}),
   ...(values.sample ? { sample: true } : {}),
   peaks,
 }

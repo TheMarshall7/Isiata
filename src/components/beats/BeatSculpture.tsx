@@ -16,7 +16,7 @@ function drawRing(canvas: HTMLCanvasElement, beat: Beat, progress: number, bass:
   if (!g) return
   const size = canvas.width
   const c = size / 2
-  const rgb = METALS[beat.metal].css
+  const rgb = beat.palette?.ring ?? METALS[beat.metal].css
   g.clearRect(0, 0, size, size)
   g.lineCap = 'round'
   g.lineWidth = Math.max(1, size * 0.0032)
@@ -174,7 +174,7 @@ export function BeatSculpture({ player }: { player: BeatPlayer }) {
           key={cover}
           src={cover}
           alt=""
-          className="animate-world-in absolute inset-[15%] h-[70%] w-[70%] rounded-full object-cover shadow-[0_0_80px_-10px_rgba(216,170,103,0.35)]"
+          className="animate-world-in absolute inset-[15%] h-[70%] w-[70%] rounded-full object-cover shadow-[0_0_80px_-10px_var(--stage-glow)]"
         />
       )}
       {flat && !cover && (
@@ -220,7 +220,7 @@ export function BeatSculpture({ player }: { player: BeatPlayer }) {
       >
         <span
           className={cn(
-            'flex h-16 w-16 items-center justify-center rounded-full border border-[#f7f2ea]/40 bg-black/55 text-[#f7f2ea] backdrop-blur-md transition-all duration-500 group-hover:scale-105 group-hover:border-[#f0c681]',
+            'flex h-16 w-16 items-center justify-center rounded-full stage-glass transition-all duration-500 group-hover:scale-105',
             status === 'playing' && 'scale-90 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'
           )}
         >

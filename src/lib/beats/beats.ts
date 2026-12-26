@@ -14,6 +14,20 @@ export const BEATS_SUCCESS_HREF = '/beats/success'
 export type BeatForm = 'orb' | 'ring' | 'gem' | 'twist' | 'knot'
 export type BeatMetal = 'gold' | 'rose' | 'platinum' | 'bronze' | 'onyx'
 
+/** Colors taken from a beat's cover, each as "r, g, b" */
+export type BeatPalette = {
+  /** Dark background behind the hero */
+  base: string
+  /** Light behind the artwork */
+  glow: string
+  /** The two drifting lights. Keep them deep and saturated, or the background turns gray. */
+  lights: [string, string]
+  /** The waveform ring and the hero's buttons */
+  ring: string
+  /** Three speck colors */
+  specks: [string, string, string]
+}
+
 export type Beat = {
   slug: string
   title: string
@@ -33,6 +47,8 @@ export type Beat = {
   sample?: boolean
   /** Has artwork at public/beats/covers/<slug>.webp, shown in place of the sculpture */
   cover?: boolean
+  /** Tints the hero to match the cover. Without it the hero stays black and gold. */
+  palette?: BeatPalette
   /** Loudness across the preview, 0 to 1 */
   peaks: number[]
 }
