@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import Stripe from 'stripe'
-import { BEAT_TERMS_VERSION, BEATS_HREF, BEATS_SUCCESS_HREF, LICENSES, getBeat, isLicenseId } from '@/lib/beats/beats'
+import { BEAT_TERMS_VERSION, BEATS_HREF, BEATS_SUCCESS_HREF, LICENSES, getBeat, isLicenseId, isLicenseOffered } from '@/lib/beats/beats'
 import { BEAT_ORDER_PRODUCT, getLicensesOnSale, isExclusiveSold } from '@/lib/beats/orders'
 import { absoluteUrl } from '@/lib/seo/site'
 import { getStripeSecretKey } from '@/lib/tools/tsukuyomi-checkout'
@@ -22,6 +22,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'That beat or license does not exist.' }, { status: 400 })
   }
   if (beat.sold) return NextResponse.json({ error: SOLD }, { status: 409 })
+
+  if (!isLicenseOffered(beat, body.license)) {
+    return NextResponse.json({ error: `Stems are not available for ${beat.title}.` }, { status: 400 })
+  }
 
   const secretKey = getStripeSecretKey()
   if (!secretKey || !getLicensesOnSale(beat).includes(body.license)) {

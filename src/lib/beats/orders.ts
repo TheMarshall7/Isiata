@@ -1,7 +1,7 @@
 import 'server-only'
 import Stripe from 'stripe'
 import { getStripeSecretKey } from '@/lib/tools/tsukuyomi-checkout'
-import { LICENSE_IDS, getBeat, isLicenseId, type Beat, type LicenseId } from './beats'
+import { LICENSE_IDS, getBeat, isLicenseId, isLicenseOffered, type Beat, type LicenseId } from './beats'
 
 /**
  * Selling and delivering beats.
@@ -25,7 +25,7 @@ export function getBeatFileUrl(beat: Beat, license: LicenseId): string | undefin
 
 export function getLicensesOnSale(beat: Beat): LicenseId[] {
   if (beat.sold || !getStripeSecretKey()) return []
-  return LICENSE_IDS.filter((id) => getBeatFileUrl(beat, id))
+  return LICENSE_IDS.filter((id) => isLicenseOffered(beat, id) && getBeatFileUrl(beat, id))
 }
 
 /** True once someone has paid for the exclusive, even if the catalogue has not been updated yet. */

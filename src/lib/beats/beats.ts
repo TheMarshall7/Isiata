@@ -28,6 +28,8 @@ export type Beat = {
   form: BeatForm
   metal: BeatMetal
   sold: boolean
+  /** No stems exist for this beat, so it is sold without them */
+  noStems?: boolean
   sample?: boolean
   /** Loudness across the preview, 0 to 1 */
   peaks: number[]
@@ -56,6 +58,8 @@ export type License = {
   includes: string[]
 }
 
+const STEMS_LINE = 'Separate stems'
+
 export const LICENSES: Record<LicenseId, License> = {
   lease: {
     id: 'lease',
@@ -69,19 +73,26 @@ export const LICENSES: Record<LicenseId, License> = {
     name: 'Lease with stems',
     price: 250,
     summary: 'Every part on its own track, so your mix can go further.',
-    includes: ['Full WAV and MP3', 'Separate stems', 'One song, up to 500,000 streams', 'Lasts 3 years', 'Beat stays open to other artists'],
+    includes: ['Full WAV and MP3', STEMS_LINE, 'One song, up to 500,000 streams', 'Lasts 3 years', 'Beat stays open to other artists'],
   },
   exclusive: {
     id: 'exclusive',
     name: 'Exclusive',
     price: 1500,
     summary: 'It leaves the collection, and nobody else can license it after you.',
-    includes: ['Full WAV and MP3', 'Separate stems', 'One song, unlimited streams', 'No end date', 'Beat is taken down for good'],
+    includes: ['Full WAV and MP3', STEMS_LINE, 'One song, unlimited streams', 'No end date', 'Beat is taken down for good'],
   },
 }
 
 export function isLicenseId(value: unknown): value is LicenseId {
   return LICENSE_IDS.includes(value as LicenseId)
 }
+
+/** Whether this beat can be sold under this license at all. */
+export const isLicenseOffered = (beat: Beat, id: LicenseId) => !(beat.noStems && id === 'stems')
+
+/** What the buyer gets for this beat. Leaves stems out when the beat has none. */
+export const licenseIncludes = (beat: Beat, id: LicenseId) =>
+  LICENSES[id].includes.filter((line) => !(beat.noStems && line === STEMS_LINE))
 
 export const formatUsd = (amount: number) => `$${amount.toLocaleString('en-US')}`

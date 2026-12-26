@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { GoldDust } from '@/components/services/GoldDust'
 import { Container } from '@/components/ui/Container'
-import { LICENSES, LICENSE_IDS, formatUsd, type Beat, type LicenseId } from '@/lib/beats/beats'
+import { LICENSES, LICENSE_IDS, formatUsd, isLicenseOffered, licenseIncludes, type Beat, type LicenseId } from '@/lib/beats/beats'
 import { cn } from '@/lib/utils'
 import { BeatCollection } from './BeatCollection'
 import { BeatSculpture } from './BeatSculpture'
@@ -141,6 +141,7 @@ export function BeatsExperience({ beats, onSale }: Props) {
             {LICENSE_IDS.map((id) => {
               const option = LICENSES[id]
               const exclusive = id === 'exclusive'
+              const offered = isLicenseOffered(beat, id)
               return (
                 <div key={id} className="relative isolate flex flex-col overflow-hidden bg-[#060505] p-6 md:p-8">
                   {exclusive && (
@@ -155,7 +156,7 @@ export function BeatsExperience({ beats, onSale }: Props) {
                   </p>
                   <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#cdbfa9]">{option.summary}</p>
                   <ul className="mb-7 mt-5 space-y-2.5 text-sm text-[#cdbfa9]">
-                    {option.includes.map((line) => (
+                    {licenseIncludes(beat, id).map((line) => (
                       <li key={line} className="flex items-center gap-3">
                         <span aria-hidden className="h-1.5 w-1.5 shrink-0 rotate-45 bg-[#d8aa67]" />
                         {line}
@@ -164,15 +165,16 @@ export function BeatsExperience({ beats, onSale }: Props) {
                   </ul>
                   <button
                     type="button"
+                    disabled={!offered}
                     onClick={() => openLicense(id)}
                     className={cn(
-                      'mt-auto self-start',
+                      'mt-auto self-start text-left disabled:pointer-events-none disabled:opacity-60',
                       exclusive
                         ? GOLD_BUTTON
                         : 'min-h-12 rounded-full border border-[#d8aa67]/55 px-7 text-sm text-[#f0dfc8] transition-colors duration-500 hover:border-[#f0c681] hover:bg-[#f0c681] hover:text-black focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[#f0c681]'
                     )}
                   >
-                    {exclusive ? `Take ${beat.title} exclusively` : `Choose ${option.name.toLowerCase()}`}
+                    {!offered ? `Not available for ${beat.title}` : exclusive ? `Take ${beat.title} exclusively` : `Choose ${option.name.toLowerCase()}`}
                   </button>
                 </div>
               )

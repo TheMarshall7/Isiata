@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-26",
+  "version": "2026-12-26.2",
   "limits": [
     { "label": "Songs", "lease": "1", "stems": "1", "exclusive": "1" },
     { "label": "Streams, all platforms combined", "lease": "Up to 100,000", "stems": "Up to 500,000", "exclusive": "Unlimited" },
@@ -7,7 +7,7 @@
     { "label": "Music videos", "lease": "1", "stems": "1", "exclusive": "Unlimited" },
     { "label": "How long it lasts", "lease": "3 years", "stems": "3 years", "exclusive": "No end date" },
     { "label": "Other artists can license the beat", "lease": "Yes", "stems": "Yes", "exclusive": "No new licenses" },
-    { "label": "Stems included", "lease": "No", "stems": "Yes", "exclusive": "Yes" }
+    { "label": "Stems included", "lease": "No", "stems": "Yes", "exclusive": "Yes, if the beat has them" }
   ],
   "sections": [
     { "title": "What you are buying", "text": "You are buying permission to use the beat, not the beat itself. The license starts when your payment clears and covers only the artist named at checkout. It cannot be transferred, sold or shared." },

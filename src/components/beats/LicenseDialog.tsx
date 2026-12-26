@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { analytics } from '@/lib/analytics'
-import { BEAT_TERMS_VERSION, LICENSES, LICENSE_IDS, formatUsd, type Beat, type LicenseId } from '@/lib/beats/beats'
+import { BEAT_TERMS_VERSION, LICENSES, LICENSE_IDS, formatUsd, isLicenseOffered, licenseIncludes, type Beat, type LicenseId } from '@/lib/beats/beats'
 import { CONTACT_INQUIRY_EMAIL } from '@/lib/contact/offerings'
 import { cn } from '@/lib/utils'
 import { LicenseCertificate } from './LicenseCertificate'
@@ -95,14 +95,16 @@ export function LicenseDialog({ beat, license, onLicense, onSale, onClose }: Pro
               {LICENSE_IDS.map((id) => {
                 const option = LICENSES[id]
                 const active = id === license
+                const offered = isLicenseOffered(beat, id)
                 return (
-                  <label key={id} className="group block py-4">
+                  <label key={id} className={cn('group block py-4', !offered && 'opacity-60')}>
                     <span className="flex items-center gap-4">
                       <input
                         type="radio"
                         name="license"
                         value={id}
                         checked={active}
+                        disabled={!offered}
                         onChange={() => {
                           onLicense(id)
                           setError('')
@@ -116,11 +118,11 @@ export function LicenseDialog({ beat, license, onLicense, onSale, onClose }: Pro
                           active && 'bg-[#f0c681] shadow-[0_0_14px_2px_rgba(240,198,129,0.6)]'
                         )}
                       />
-                      <span className={cn('flex-1 text-lg transition-colors', active ? 'text-white' : 'text-[#b8a890] group-hover:text-white')}>
+                      <span className={cn('flex-1 text-lg transition-colors', active ? 'text-white' : 'text-[#b8a890]', offered && !active && 'group-hover:text-white')}>
                         {option.name}
                       </span>
                       <span className={cn('font-display text-xl tabular-nums transition-colors', active ? '!text-[#f0c681]' : '!text-[#b8a890]')}>
-                        {formatUsd(option.price)}
+                        {offered ? formatUsd(option.price) : <span className="font-sans text-sm">Not available</span>}
                       </span>
                     </span>
                     <span
@@ -131,7 +133,7 @@ export function LicenseDialog({ beat, license, onLicense, onSale, onClose }: Pro
                       aria-hidden={!active}
                     >
                       <span className="overflow-hidden pl-[1.65rem] text-sm leading-relaxed text-[#b8a890]">
-                        <span className="block pt-2">{option.includes.join('. ')}.</span>
+                        <span className="block pt-2">{licenseIncludes(beat, id).join('. ')}.</span>
                       </span>
                     </span>
                   </label>

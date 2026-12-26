@@ -7,6 +7,7 @@
  * --tags    comma separated moods, instruments or styles people can filter by
  * --start   where the 50 second preview begins, in seconds (default 0). Pick the best part.
  * --form    orb | ring | gem | twist | knot    the gold sculpture (default: next in rotation)
+ * --no-stems   this beat has no stems, so that license is switched off (--has-stems turns it back on)
  * --metal   gold | rose | platinum | bronze | onyx
  *
  * Only the 50 second preview goes on the site. The full file is never copied into the project.
@@ -46,6 +47,8 @@ const { values, positionals } = parseArgs({
     form: { type: 'string' },
     metal: { type: 'string' },
     sample: { type: 'boolean', default: false },
+    'no-stems': { type: 'boolean', default: false },
+    'has-stems': { type: 'boolean', default: false },
   },
 })
 
@@ -112,6 +115,8 @@ ffmpeg([
   '-ar', '44100', '-b:a', values.sample ? '96k' : '256k', join(previewDir, `${slug}.mp3`),
 ])
 
+const noStems = !values['has-stems'] && (values['no-stems'] || old?.noStems)
+
 const beat = {
   slug,
   title: values.title,
@@ -123,6 +128,7 @@ const beat = {
   form: values.form ?? old?.form ?? FORMS[n % FORMS.length],
   metal: values.metal ?? old?.metal ?? METALS[n % METALS.length],
   sold: old?.sold ?? false,
+  ...(noStems ? { noStems: true } : {}),
   ...(values.sample ? { sample: true } : {}),
   peaks,
 }
@@ -138,5 +144,4 @@ if (wanted - gain > 0.3) console.log(`Note: its peaks leave it ${(wanted - gain)
 console.log(`${at >= 0 ? 'Updated' : 'Added'} "${beat.title}" (${beat.form}, ${beat.metal}).
 To sell it, set these to private download links in Vercel, then redeploy:
   ${env}_LEASE   the WAV and MP3
-  ${env}_STEMS   the WAV, MP3 and stems
-  ${env}_EXCLUSIVE   the same files with the exclusive license`)
+${noStems ? '' : `  ${env}_STEMS   the WAV, MP3 and stems\n`}  ${env}_EXCLUSIVE   the same files with the exclusive license`)
