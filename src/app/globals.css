@@ -3377,18 +3377,6 @@
   to { transform: translate3d(26px, -34px, 0) scale(1.12); }
 }
 .beat-backdrop[data-paused] * { animation-play-state: paused; }
-.beat-stage .gold-mote { --dust: var(--dust-a); }
-.beat-stage .gold-mote:nth-child(3n) { --dust: var(--dust-b); }
-.beat-stage .gold-mote:nth-child(3n + 1) { --dust: var(--dust-c); }
-.beat-stage .gold-speck {
-  background: radial-gradient(circle, color-mix(in srgb, var(--dust) 30%, #fff) 0%, var(--dust) 45%, transparent 75%);
-  box-shadow: 0 0 6px 1px color-mix(in srgb, var(--dust) 55%, transparent);
-}
-.beat-stage .gold-speck-bright {
-  box-shadow: 0 0 12px 3px color-mix(in srgb, var(--dust) 75%, transparent);
-}
-/* The backdrop has its own light */
-.beat-stage .mystic-haze { display: none; }
 /* Hero buttons: glass tinted by the beat on show */
 .stage-glass {
   color: #fbf7f0;

@@ -1,13 +1,13 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { GoldDust } from '@/components/services/GoldDust'
 import { Container } from '@/components/ui/Container'
 import { LICENSES, LICENSE_IDS, formatUsd, isLicenseOffered, licenseIncludes, type Beat, type LicenseId } from '@/lib/beats/beats'
 import { cn } from '@/lib/utils'
 import { BeatBackdrop } from './BeatBackdrop'
 import { BeatCollection } from './BeatCollection'
 import { BeatSculpture } from './BeatSculpture'
+import { BeatStars } from './BeatStars'
 import { LicenseDialog } from './LicenseDialog'
 import { fitTitle } from './fit-title'
 import { METALS } from './sculpture-gl'
@@ -65,7 +65,7 @@ export function BeatsExperience({ beats, onSale }: Props) {
     <>
       <section ref={stageRef} aria-label="Now showing" style={stageColors(beat)} className="beat-stage relative flex min-h-[100svh] flex-col overflow-hidden bg-black pb-5 pt-[5.25rem] md:pt-[5.5rem]">
         <BeatBackdrop player={player} active={stageVisible} />
-        <GoldDust />
+        <BeatStars player={player} active={stageVisible} />
 
         <div className="relative flex flex-1 flex-col items-center justify-center px-5 text-center">
           <h1 className="text-sm text-[#d8c3a4]">Beats by ISIATA</h1>
