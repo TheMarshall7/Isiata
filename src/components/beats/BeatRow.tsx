@@ -63,10 +63,10 @@ export function BeatRow({ beat, active, status, progress, onPlay, onSeek, onLice
           </span>
           <span className="mt-1.5 block text-sm text-[#c4b59c]">
             {beat.bpm} BPM, {beat.key}
-            <span className="hidden sm:inline">
-              . {beat.genre}
-              {beat.tags.length > 0 && `, ${beat.tags.join(', ').toLowerCase()}`}
-            </span>
+          </span>
+          <span className="mt-0.5 block text-xs text-[#8f8371]">
+            {beat.genre}
+            {beat.tags.length > 0 && <span className="hidden sm:inline">, {beat.tags.join(', ').toLowerCase()}</span>}
           </span>
         </span>
       </button>

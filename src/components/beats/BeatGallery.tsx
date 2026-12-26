@@ -201,8 +201,9 @@ function GalleryCard({ beat, active, playing, loading, progress, flat, wide, reg
             {beat.title}
           </h3>
           <p className="mt-1.5 text-sm leading-relaxed text-[#c4b59c]">
-            {beat.genre}, {beat.bpm} BPM, {beat.key}
+            {beat.bpm} BPM, {beat.key}
           </p>
+          <p className="mt-0.5 text-xs text-[#8f8371]">{beat.genre}</p>
         </div>
         <button
           type="button"

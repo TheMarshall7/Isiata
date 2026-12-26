@@ -102,8 +102,9 @@ export function BeatsExperience({ beats, onSale }: Props) {
               {beat.title}
             </h2>
             <p className="mt-2 text-sm text-[#b8a890] md:text-base">
-              {beat.bpm} BPM, {beat.key}. {beat.genre}
+              {beat.bpm} BPM, {beat.key}
             </p>
+            <p className="mt-1 text-xs text-[#8f8371]">{beat.genre}</p>
           </div>
 
           <div className="mt-4 flex items-center gap-3">
