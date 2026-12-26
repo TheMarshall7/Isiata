@@ -129,6 +129,7 @@ const beat = {
   metal: values.metal ?? old?.metal ?? METALS[n % METALS.length],
   sold: old?.sold ?? false,
   ...(noStems ? { noStems: true } : {}),
+  ...(old?.cover ? { cover: true } : {}),
   ...(values.sample ? { sample: true } : {}),
   peaks,
 }

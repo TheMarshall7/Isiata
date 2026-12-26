@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
-import type { Beat } from '@/lib/beats/beats'
+import { beatCoverSrc, type Beat } from '@/lib/beats/beats'
 import { cn } from '@/lib/utils'
 import { METALS, createSculpture, shapeOf } from './sculpture-gl'
 import type { BeatPlayer } from './useBeatPlayer'
@@ -37,6 +37,7 @@ function drawRing(canvas: HTMLCanvasElement, beat: Beat, progress: number, bass:
 
 export function BeatSculpture({ player }: { player: BeatPlayer }) {
   const { beat, status, progress, toggle, seek, progressNow, levels } = player
+  const cover = beatCoverSrc(beat)
   const wrapRef = useRef<HTMLDivElement>(null)
   const glRef = useRef<HTMLCanvasElement>(null)
   const ringRef = useRef<HTMLCanvasElement>(null)
@@ -168,14 +169,22 @@ export function BeatSculpture({ player }: { player: BeatPlayer }) {
 
   return (
     <div ref={wrapRef} className="relative aspect-square w-full">
-      {flat && (
+      {cover && (
+        <img
+          key={cover}
+          src={cover}
+          alt=""
+          className="animate-world-in absolute inset-[15%] h-[70%] w-[70%] rounded-full object-cover shadow-[0_0_80px_-10px_rgba(216,170,103,0.35)]"
+        />
+      )}
+      {flat && !cover && (
         <img
           src="/brand/overlays/world-sound.webp"
           alt=""
           className="absolute inset-[19%] h-[62%] w-[62%] rounded-full object-cover"
         />
       )}
-      <canvas ref={glRef} aria-hidden className="absolute inset-0 h-full w-full" />
+      <canvas ref={glRef} aria-hidden className={cn('absolute inset-0 h-full w-full transition-opacity duration-700', cover && 'opacity-0')} />
       <canvas ref={ringRef} aria-hidden className="absolute inset-0 h-full w-full" />
 
       {/* The ring scrubs, the middle plays. */}

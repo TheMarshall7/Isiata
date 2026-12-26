@@ -31,6 +31,8 @@ export type Beat = {
   /** No stems exist for this beat, so it is sold without them */
   noStems?: boolean
   sample?: boolean
+  /** Has artwork at public/beats/covers/<slug>.webp, shown in place of the sculpture */
+  cover?: boolean
   /** Loudness across the preview, 0 to 1 */
   peaks: number[]
 }
@@ -41,6 +43,7 @@ export function getBeat(slug: unknown): Beat | undefined {
   return BEATS.find((beat) => beat.slug === slug)
 }
 
+export const beatCoverSrc = (beat: Beat) => (beat.cover ? `/beats/covers/${beat.slug}.webp` : null)
 export const beatPreviewSrc = (beat: Beat) => `/beats/previews/${beat.slug}.mp3`
 
 /** Recorded with every order, so each sale is tied to the terms the buyer agreed to. */

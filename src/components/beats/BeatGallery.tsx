@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
-import { LICENSES, formatUsd, type Beat } from '@/lib/beats/beats'
+import { LICENSES, beatCoverSrc, formatUsd, type Beat } from '@/lib/beats/beats'
 import { cn } from '@/lib/utils'
 import { fitTitle } from './fit-title'
 import { METALS, createSculpture, shapeOf } from './sculpture-gl'
@@ -129,7 +129,9 @@ function GalleryCard({ beat, active, playing, loading, progress, flat, wide, reg
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const rgb = METALS[beat.metal].css
 
-  useEffect(() => register(beat, canvasRef.current!), [beat, register])
+  const cover = beatCoverSrc(beat)
+
+  useEffect(() => (canvasRef.current ? register(beat, canvasRef.current) : undefined), [beat, register])
 
   return (
     <li className="animate-world-in group relative" onPointerEnter={() => onHover(beat.slug)} onPointerLeave={() => onHover(null)}>
@@ -152,21 +154,30 @@ function GalleryCard({ beat, active, playing, loading, progress, flat, wide, reg
             background: `radial-gradient(ellipse 75% 60% at 50% 40%, rgba(${rgb}, 0.17), transparent 100%), radial-gradient(ellipse 42% 5% at 50% 89%, rgba(${rgb}, 0.32), transparent 100%)`,
           }}
         />
-        {flat && (
+        {flat && !cover && (
           <span aria-hidden className="absolute left-1/4 top-[28%] aspect-square w-1/2 rounded-full" style={{ background: `radial-gradient(circle at 35% 25%, #fff6dc, rgb(${rgb}) 35%, #1a1006 95%)` }} />
         )}
-        <canvas
-          ref={canvasRef}
-          data-slug={beat.slug}
-          width={RENDER_SIZE * CROP}
-          height={RENDER_SIZE * CROP}
-          aria-hidden
-          className={cn(
-            'absolute inset-x-0 top-[8%] mx-auto aspect-square w-full transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105',
-            // The fade stops a playing beat's glow from ending in a hard edge.
-            wide && 'md:top-[4%] md:h-[84%] md:w-auto md:[mask-image:linear-gradient(90deg,transparent,#000_14%,#000_86%,transparent)]'
-          )}
-        />
+        {cover ? (
+          <img
+            src={cover}
+            alt=""
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+          />
+        ) : (
+          <canvas
+            ref={canvasRef}
+            data-slug={beat.slug}
+            width={RENDER_SIZE * CROP}
+            height={RENDER_SIZE * CROP}
+            aria-hidden
+            className={cn(
+              'absolute inset-x-0 top-[8%] mx-auto aspect-square w-full transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105',
+              // The fade stops a playing beat's glow from ending in a hard edge.
+              wide && 'md:top-[4%] md:h-[84%] md:w-auto md:[mask-image:linear-gradient(90deg,transparent,#000_14%,#000_86%,transparent)]'
+            )}
+          />
+        )}
         <span
           aria-hidden
           className={cn(
