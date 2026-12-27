@@ -6,7 +6,7 @@ import { LICENSES, LICENSE_IDS, formatUsd, isLicenseOffered, licenseIncludes, ty
 import { cn } from '@/lib/utils'
 import { BeatBackdrop } from './BeatBackdrop'
 import { BeatCollection } from './BeatCollection'
-import { BeatSculpture } from './BeatSculpture'
+import { BeatNeighbour, BeatSculpture } from './BeatSculpture'
 import { BeatStars } from './BeatStars'
 import { LicenseDialog } from './LicenseDialog'
 import { fitTitle } from './fit-title'
@@ -40,6 +40,8 @@ export function BeatsExperience({ beats, onSale }: Props) {
   const [dialogOpen, setDialogOpen] = useState(false)
   const [stageVisible, setStageVisible] = useState(true)
   const stageRef = useRef<HTMLElement>(null)
+  /** The beat that arrived by sliding in. It skips the fade that other changes get. */
+  const [slidTo, setSlidTo] = useState<string | null>(null)
 
   // Links like /beats?beat=night-drive open on that beat.
   useEffect(() => {
@@ -54,18 +56,22 @@ export function BeatsExperience({ beats, onSale }: Props) {
   }, [])
 
   const playing = status === 'playing' || status === 'loading'
+  const neighbour = (by: number) => beats[(index + by + beats.length) % beats.length]
   const step = (by: number) => select(index + by, playing)
-  const swipe = useSwipe(step, beats.length > 1)
+  const swipe = useSwipe((by) => {
+    setSlidTo(neighbour(by).slug)
+    step(by)
+  }, beats.length > 1)
+  const slid = slidTo === beat.slug
   const openLicense = (id: LicenseId) => {
     setLicense(id)
     setDialogOpen(true)
   }
   const showBar = !stageVisible && status !== 'idle'
-  const neighbour = (by: number) => beats[(index + by + beats.length) % beats.length]
 
   return (
     <>
-      <section ref={stageRef} {...swipe} aria-label="Now showing" style={stageColors(beat)} className="beat-stage relative [touch-action:pan-y_pinch-zoom] flex min-h-[100svh] flex-col overflow-hidden bg-black pb-5 pt-[5.25rem] md:pt-[5.5rem]">
+      <section ref={stageRef} {...swipe.handlers} aria-label="Now showing" style={stageColors(beat)} className="beat-stage relative [touch-action:pan-y_pinch-zoom] flex min-h-[100svh] flex-col overflow-hidden bg-black pb-5 pt-[5.25rem] md:pt-[5.5rem]">
         <BeatBackdrop player={player} active={stageVisible} />
         <BeatStars player={player} active={stageVisible} />
 
@@ -92,13 +98,14 @@ export function BeatsExperience({ beats, onSale }: Props) {
                 </span>
               </button>
             ))}
-            <div data-swipe className="order-2 mx-auto w-[min(84vw,46svh,500px)] min-w-[230px]">
-              <BeatSculpture player={player} />
+            <div data-swipe-track className="relative order-2 mx-auto w-[min(84vw,46svh,500px)] min-w-[230px]">
+              <BeatSculpture player={player} arrived={slid} />
+              {beats.length > 1 && ([-1, 1] as const).map((side) => <BeatNeighbour key={side} side={side} beat={neighbour(side)} />)}
             </div>
           </div>
 
-          <div data-swipe className="mt-3 w-full">
-            <div key={beat.slug} className="animate-world-in w-full [container-type:inline-size]" aria-live="polite">
+          <div data-swipe-fade className="mt-3 w-full">
+            <div key={beat.slug} className={cn('w-full [container-type:inline-size]', !slid && 'animate-world-in')} aria-live="polite">
               <h2 className="gradient-text-gold mx-auto max-w-5xl font-display uppercase leading-[1] [overflow-wrap:anywhere]"
                 style={fitTitle(beat.title, 'clamp(1.75rem, min(5vw, 7.5svh), 3.75rem)')}
               >
@@ -113,7 +120,7 @@ export function BeatsExperience({ beats, onSale }: Props) {
 
           <div className="mt-4 flex items-center gap-3">
             {beats.length > 1 && (
-              <button type="button" onClick={() => step(-1)} aria-label="Previous beat" className="flex h-14 w-14 items-center justify-center text-[#d8c3a4] lg:hidden">
+              <button type="button" onClick={(e) => swipe.slide(e.currentTarget, -1)} aria-label="Previous beat" className="flex h-14 w-14 items-center justify-center text-[#d8c3a4] lg:hidden">
                 <iconify-icon icon="solar:arrow-left-linear" width="26" height="26" />
               </button>
             )}
@@ -121,11 +128,22 @@ export function BeatsExperience({ beats, onSale }: Props) {
               License from {formatUsd(LICENSES.lease.price)}
             </button>
             {beats.length > 1 && (
-              <button type="button" onClick={() => step(1)} aria-label="Next beat" className="flex h-14 w-14 items-center justify-center text-[#d8c3a4] lg:hidden">
+              <button type="button" onClick={(e) => swipe.slide(e.currentTarget, 1)} aria-label="Next beat" className="flex h-14 w-14 items-center justify-center text-[#d8c3a4] lg:hidden">
                 <iconify-icon icon="solar:arrow-right-linear" width="26" height="26" />
               </button>
             )}
           </div>
+
+          {beats.length > 1 && (
+            <div aria-hidden className="mt-2 flex gap-2 lg:hidden">
+              {beats.map((b, i) => (
+                <span
+                  key={b.slug}
+                  className={cn('h-1.5 rounded-full bg-[var(--stage-accent)] transition-all duration-300', i === index ? 'w-5' : 'w-1.5 opacity-35')}
+                />
+              ))}
+            </div>
+          )}
 
           {status === 'error' && (
             <p role="alert" className="mt-4 text-sm text-[#f0a35e]">

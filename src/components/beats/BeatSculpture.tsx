@@ -35,7 +35,38 @@ function drawRing(canvas: HTMLCanvasElement, beat: Beat, progress: number, bass:
   }
 }
 
-export function BeatSculpture({ player }: { player: BeatPlayer }) {
+/** A beat waiting beside the current one, drawn the same way so a swipe can hand over without a jump. */
+export function BeatNeighbour({ beat, side }: { beat: Beat; side: -1 | 1 }) {
+  const cover = beatCoverSrc(beat)
+  const ringRef = useRef<HTMLCanvasElement>(null)
+
+  useEffect(() => {
+    const ring = ringRef.current
+    if (!ring) return
+    const draw = () => {
+      ring.width = ring.height = Math.round(ring.clientWidth * Math.min(window.devicePixelRatio || 1, 2))
+      drawRing(ring, beat, 0, 0)
+    }
+    const sizes = new ResizeObserver(draw)
+    sizes.observe(ring)
+    return () => sizes.disconnect()
+  }, [beat])
+
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0" style={{ transform: `translateX(${side * 100}vw)` }}>
+      {cover && <img src={cover} alt="" decoding="sync" className="absolute inset-[15%] h-[70%] w-[70%] rounded-full object-cover" />}
+      <canvas ref={ringRef} className="absolute inset-0 h-full w-full" />
+    </div>
+  )
+}
+
+type Props = {
+  player: BeatPlayer
+  /** Already on screen when it takes over, so it must not fade in again */
+  arrived?: boolean
+}
+
+export function BeatSculpture({ player, arrived }: Props) {
   const { beat, status, progress, toggle, seek, progressNow, levels } = player
   const cover = beatCoverSrc(beat)
   const wrapRef = useRef<HTMLDivElement>(null)
@@ -44,7 +75,7 @@ export function BeatSculpture({ player }: { player: BeatPlayer }) {
   const beatRef = useRef(beat)
   beatRef.current = beat
   const dragging = useRef(false)
-  const sideTouch = useRef(false)
+  const touched = useRef(false)
   const [flat, setFlat] = useState(false)
   const reduced = usePrefersReducedMotion()
 
@@ -158,13 +189,6 @@ export function BeatSculpture({ player }: { player: BeatPlayer }) {
     }
   }, [levels, progressNow, reduced])
 
-  /** On the left and right of the ring, a sideways touch is a swipe to the next beat, not a scrub. */
-  const isSideTouch = (e: React.PointerEvent) => {
-    if (e.pointerType !== 'touch') return false
-    const rect = wrapRef.current!.getBoundingClientRect()
-    return Math.abs(e.clientX - rect.left - rect.width / 2) > Math.abs(e.clientY - rect.top - rect.height / 2)
-  }
-
   const seekFromPointer = (e: React.MouseEvent) => {
     const rect = wrapRef.current!.getBoundingClientRect()
     const x = e.clientX - rect.left - rect.width / 2
@@ -182,7 +206,11 @@ export function BeatSculpture({ player }: { player: BeatPlayer }) {
           key={cover}
           src={cover}
           alt=""
-          className="animate-world-in absolute inset-[15%] h-[70%] w-[70%] rounded-full object-cover shadow-[0_0_80px_-10px_var(--stage-glow)]"
+          decoding="sync"
+          className={cn(
+            'absolute inset-[15%] h-[70%] w-[70%] rounded-full object-cover shadow-[0_0_80px_-10px_var(--stage-glow)]',
+            !arrived && 'animate-world-in'
+          )}
         />
       )}
       {flat && !cover && (
@@ -195,7 +223,7 @@ export function BeatSculpture({ player }: { player: BeatPlayer }) {
       <canvas ref={glRef} aria-hidden className={cn('absolute inset-0 h-full w-full transition-opacity duration-700', cover && 'opacity-0')} />
       <canvas ref={ringRef} aria-hidden className="absolute inset-0 h-full w-full" />
 
-      {/* The ring scrubs, the middle plays. */}
+      {/* The ring jumps to a position (drag it with a mouse), the middle plays. */}
       <div
         role="slider"
         tabIndex={0}
@@ -206,9 +234,9 @@ export function BeatSculpture({ player }: { player: BeatPlayer }) {
         aria-valuetext={`${seconds} seconds`}
         className="absolute inset-0 touch-pan-y rounded-full focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[#f0c681]"
         onPointerDown={(e) => {
-          sideTouch.current = isSideTouch(e)
-          if (sideTouch.current) return
-          e.stopPropagation() // keep a scrub from also counting as a swipe
+          // A finger dragging here swipes to the next beat. A tap still jumps, see onClick.
+          touched.current = e.pointerType === 'touch'
+          if (touched.current) return
           dragging.current = true
           e.currentTarget.setPointerCapture(e.pointerId)
           seekFromPointer(e)
@@ -216,7 +244,7 @@ export function BeatSculpture({ player }: { player: BeatPlayer }) {
         onPointerMove={(e) => dragging.current && seekFromPointer(e)}
         onPointerUp={() => (dragging.current = false)}
         onPointerCancel={() => (dragging.current = false)}
-        onClick={(e) => sideTouch.current && seekFromPointer(e)}
+        onClick={(e) => touched.current && seekFromPointer(e)}
         onKeyDown={(e) => {
           const step = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : 0
           if (!step) return
