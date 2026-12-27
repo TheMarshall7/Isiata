@@ -52,8 +52,8 @@ export function listFacets(beats: Beat[]) {
     genres: unique(beats.map((beat) => beat.genre)),
     tags: unique(beats.flatMap((beat) => beat.tags)),
     keys: unique(beats.map((beat) => beat.key)),
-    slowest: Math.min(...tempos),
-    fastest: Math.max(...tempos),
+    slowest: Math.floor(Math.min(...tempos)),
+    fastest: Math.ceil(Math.max(...tempos)),
   }
 }
 export type Facets = ReturnType<typeof listFacets>

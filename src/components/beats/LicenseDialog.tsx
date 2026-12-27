@@ -72,9 +72,9 @@ export function LicenseDialog({ beat, license, onLicense, onSale, onClose }: Pro
         onClose()
       }}
       onClick={(e) => e.target === ref.current && onClose()}
-      className="m-auto max-h-[100dvh] w-full max-w-5xl overflow-y-auto overscroll-contain bg-transparent p-0 text-white backdrop:bg-black/80 backdrop:backdrop-blur-md sm:px-5 sm:py-8"
+      className="m-auto max-h-[100dvh] w-full max-w-6xl overflow-y-auto overscroll-contain bg-transparent p-0 text-white backdrop:bg-black/80 backdrop:backdrop-blur-md sm:px-5 sm:py-8"
     >
-      <div className="menu-fade relative grid border border-[#d8aa67]/25 bg-[#080706] lg:grid-cols-[0.85fr_1fr]">
+      <div className="menu-fade relative grid border border-[#d8aa67]/25 bg-[#080706] lg:grid-cols-[1.25fr_1fr]">
         <button
           type="button"
           onClick={onClose}

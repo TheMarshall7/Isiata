@@ -8,6 +8,10 @@ const GOLD = '240, 198, 129'
 const FADE_MS = 1300
 const SPRITE = 64
 
+type Shot = { x: number; y: number; dx: number; dy: number; age: number; life: number; color: number; size: number }
+
+const MAX_SHOTS = 5
+
 type Star = {
   x: number
   y: number
@@ -80,8 +84,23 @@ export function BeatStars({ player, active }: { player: BeatPlayer; active: bool
     let py = 0
     let aimX = 0
     let aimY = 0
-    let nextShot = 2.5
-    let shot: { x: number; y: number; dx: number; dy: number; age: number; life: number } | null = null
+    let nextShot = 0.8
+    let shots: Shot[] = []
+
+    const launch = () => {
+      const side = Math.random() < 0.5 ? 1 : -1
+      const pace = 480 + Math.random() * 480
+      shots.push({
+        x: width * (0.5 - side * (Math.random() * 0.55 - 0.05)),
+        y: height * (0.02 + Math.random() * 0.5),
+        dx: side * pace,
+        dy: pace * (0.28 + Math.random() * 0.32),
+        age: 0,
+        life: 0.7 + Math.random() * 0.6,
+        color: Math.floor(Math.random() * 3),
+        size: 1 + Math.random() * 1.1,
+      })
+    }
 
     const draw = (now: number) => {
       const fade = reduced ? 1 : Math.min(1, (now - changedAt) / FADE_MS)
@@ -99,18 +118,17 @@ export function BeatStars({ player, active }: { player: BeatPlayer; active: bool
         g.globalAlpha = Math.min(1, alpha) * fade
         g.drawImage(sprites[s.color], x, y, size, size)
       }
-      if (shot) {
-        const k = shot.age / shot.life
-        const tailX = shot.x - shot.dx * 0.16
-        const tailY = shot.y - shot.dy * 0.16
-        const rgb = beatRef.current.palette?.specks[2] ?? GOLD
+      for (const shot of shots) {
+        const tailX = shot.x - shot.dx * 0.17
+        const tailY = shot.y - shot.dy * 0.17
+        const rgb = beatRef.current.palette?.specks[shot.color] ?? GOLD
         const trail = g.createLinearGradient(shot.x, shot.y, tailX, tailY)
         trail.addColorStop(0, '#fff')
-        trail.addColorStop(0.2, `rgba(${rgb}, 0.8)`)
+        trail.addColorStop(0.2, `rgba(${rgb}, 0.85)`)
         trail.addColorStop(1, `rgba(${rgb}, 0)`)
-        g.globalAlpha = Math.sin(Math.PI * k) * 0.85
+        g.globalAlpha = Math.sin(Math.PI * Math.min(1, shot.age / shot.life)) * 0.9
         g.strokeStyle = trail
-        g.lineWidth = 1.6
+        g.lineWidth = shot.size
         g.lineCap = 'round'
         g.beginPath()
         g.moveTo(shot.x, shot.y)
@@ -150,23 +168,17 @@ export function BeatStars({ player, active }: { player: BeatPlayer; active: bool
         if (s.x > width + 50) s.x = -50
       }
 
-      if (shot) {
+      for (const shot of shots) {
         shot.age += dt
         shot.x += shot.dx * dt
         shot.y += shot.dy * dt
-        if (shot.age > shot.life) shot = null
-      } else if ((nextShot -= dt) < 0) {
-        const side = Math.random() < 0.5 ? 1 : -1
-        const pace = 520 + Math.random() * 380
-        shot = {
-          x: width * (0.5 - side * (0.12 + Math.random() * 0.36)),
-          y: height * (0.1 + Math.random() * 0.28),
-          dx: side * pace,
-          dy: pace * (0.3 + Math.random() * 0.25),
-          age: 0,
-          life: 0.75 + Math.random() * 0.4,
-        }
-        nextShot = 4 + Math.random() * 5
+      }
+      shots = shots.filter((shot) => shot.age < shot.life)
+      // One every second or so, now and then a pair.
+      if ((nextShot -= dt) < 0) {
+        const count = Math.random() < 0.3 ? 2 : 1
+        for (let i = 0; i < count && shots.length < MAX_SHOTS; i++) launch()
+        nextShot = 0.5 + Math.random() * 1.1
       }
       draw(now)
     }

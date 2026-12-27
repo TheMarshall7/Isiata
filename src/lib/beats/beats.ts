@@ -99,7 +99,7 @@ export const LICENSES: Record<LicenseId, License> = {
   exclusive: {
     id: 'exclusive',
     name: 'Exclusive',
-    price: 1500,
+    price: 2000,
     summary: 'It leaves the collection, and nobody else can license it after you.',
     includes: ['Full WAV and MP3', STEMS_LINE, 'One song, unlimited streams', 'No end date', 'Beat is taken down for good'],
   },

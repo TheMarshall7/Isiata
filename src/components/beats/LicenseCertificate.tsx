@@ -1,5 +1,4 @@
-import { useMemo } from 'react'
-import { LICENSES, formatUsd, type Beat, type LicenseId } from '@/lib/beats/beats'
+import { LICENSES, beatCoverSrc, formatUsd, type Beat, type LicenseId } from '@/lib/beats/beats'
 import { cn } from '@/lib/utils'
 import { fitTitle } from './fit-title'
 
@@ -9,79 +8,43 @@ const PAPER: Record<LicenseId, string> = {
   exclusive: 'bg-[radial-gradient(ellipse_at_30%_0%,#2b2115_0%,#0b0907_60%)] text-[#f0d29b]',
 }
 
-/** Rounds the waveform off so the engraving has clean curves. */
-function smooth(peaks: number[], reach = 7) {
-  return peaks.map((_, i) => {
-    let sum = 0
-    let total = 0
-    for (let k = -reach; k <= reach; k++) {
-      const weight = 1 + Math.cos((Math.PI * k) / (reach + 1))
-      sum += peaks[(i + k + peaks.length) % peaks.length] * weight
-      total += weight
-    }
-    return sum / total
-  })
-}
-
-/** An engraved rosette, like the ones on banknotes. Its line follows the beat's own waveform. */
-function rosettePath(peaks: number[], turn: number) {
-  const steps = peaks.length * 2
-  let d = ''
-  for (let i = 0; i <= steps; i++) {
-    const a = (i / steps) * Math.PI * 2
-    const at = (i % steps) / 2
-    const peak = (peaks[Math.floor(at)] + peaks[Math.ceil(at) % peaks.length]) / 2
-    const r = 62 + 20 * Math.sin(a * 9 + turn) + 14 * peak * Math.cos(a * 4 - turn)
-    d += `${i ? 'L' : 'M'}${(100 + r * Math.cos(a)).toFixed(1)} ${(100 + r * Math.sin(a)).toFixed(1)}`
-  }
-  return `${d}Z`
-}
-
+/** The license as a card: who it is for on the left, the beat's own cover on the right. */
 export function LicenseCertificate({ beat, license, artist }: { beat: Beat; license: LicenseId; artist: string }) {
   const { name, price } = LICENSES[license]
-  const lines = useMemo(() => {
-    const peaks = smooth(beat.peaks)
-    return Array.from({ length: 14 }, (_, i) => rosettePath(peaks, i * 0.22))
-  }, [beat.peaks])
+  const cover = beatCoverSrc(beat)
 
   return (
     <div
       className={cn(
-        'relative isolate flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-[3px] p-6 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] sm:p-9 lg:aspect-[4/5]',
+        'flex aspect-[15/8] w-full overflow-hidden rounded-[4px] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] ring-1 ring-[#d8aa67]/40',
         PAPER[license]
       )}
     >
-      <svg
-        aria-hidden
-        viewBox="0 0 200 200"
-        className="absolute -right-[18%] top-1/2 -z-10 h-[125%] -translate-y-1/2 opacity-30 lg:left-1/2 lg:right-auto lg:h-auto lg:w-[105%] lg:-translate-x-1/2"
-      >
-        {lines.map((d, i) => (
-          <path key={i} d={d} fill="none" stroke="currentColor" strokeWidth={0.28} />
-        ))}
-      </svg>
-      <span aria-hidden className="absolute inset-2.5 border border-current opacity-35" />
+      <div className="flex min-w-0 flex-1 flex-col justify-between px-4 py-3.5 sm:p-6">
+        <p className="font-display text-[0.625rem] tracking-[0.3em] !text-inherit opacity-80 sm:text-base">ISIATA</p>
 
-      <div className="flex items-start justify-between gap-4">
-        <p className="font-display text-lg tracking-[0.3em] !text-inherit">ISIATA</p>
-        <p className="font-display text-lg tabular-nums !text-inherit">{formatUsd(price)}</p>
+        <div className="[container-type:inline-size]">
+          <p className="font-display uppercase leading-[1.05] !text-inherit [overflow-wrap:anywhere] [text-wrap:balance]" style={fitTitle(beat.title, 'clamp(1rem, 3vw, 2rem)')}>
+            {/* Keeps "& I" together at the end of a line. */}
+            {beat.title.replace('& ', '&\u00a0')}
+          </p>
+          <p className="mt-1.5 text-xs font-medium sm:mt-2.5 sm:text-sm">
+            {name}, {formatUsd(price)}
+          </p>
+          <p className="text-xs opacity-70 sm:text-sm">
+            {beat.bpm} BPM, {beat.key}
+          </p>
+        </div>
+
+        <div>
+          <p className="text-[0.6875rem] opacity-70 sm:text-xs">Licensed to</p>
+          <p className="truncate border-b border-current/40 pb-0.5 text-sm font-medium italic sm:pb-1 sm:text-lg">
+            {artist.trim() || <span className="opacity-50">Your artist name</span>}
+          </p>
+        </div>
       </div>
 
-      <div className="[container-type:inline-size]">
-        <p className="-ml-[0.1em] font-display uppercase leading-[0.98] !text-inherit [overflow-wrap:anywhere]" style={fitTitle(beat.title, 'clamp(1.75rem, 5vw, 3.25rem)')}>
-          {beat.title}
-        </p>
-        <p className="mt-2 text-sm opacity-75 lg:mt-4">
-          {name}. {beat.bpm} BPM, {beat.key}.
-        </p>
-      </div>
-
-      <div>
-        <p className="text-xs opacity-70">Licensed to</p>
-        <p className="mt-1 truncate border-b border-current/40 pb-1.5 text-lg font-medium italic lg:text-2xl">
-          {artist.trim() || <span className="opacity-40">Your artist name</span>}
-        </p>
-      </div>
+      {cover && <img src={cover} alt="" className="aspect-square h-full shrink-0 border-l border-[#d8aa67]/50 object-cover" />}
     </div>
   )
 }
