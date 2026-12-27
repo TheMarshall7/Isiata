@@ -17,6 +17,7 @@ import {
   getBundlePlugins,
   getSubscriptionPlugins,
   pluginHref,
+  pluginStatus,
 } from '@/lib/tools/plugins'
 
 function trackMouse(e: React.MouseEvent<HTMLElement>) {
@@ -34,6 +35,9 @@ export function PluginCard({ plugin }: { plugin: PluginSpec }) {
       onMouseMove={trackMouse}
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-black/40">
+        <span className="absolute left-3 top-3 z-10 rounded-full border border-[#d8aa67]/40 bg-black/70 px-3 py-1 text-[10px] uppercase tracking-widest text-[#f0dfc8]">
+          {pluginStatus(plugin)}
+        </span>
         {plugin.image ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={plugin.image.src} alt={plugin.name} className="h-full w-full object-contain object-center p-4" />
@@ -112,9 +116,6 @@ export function BundleCard({ bundle }: { bundle: PluginBundle }) {
         <div>
           <span className="text-3xl text-white">
             <Price value={bundle.launchPrice} />
-          </span>
-          <span className="ml-2 text-sm text-zinc-500">
-            <Price value={bundle.regularPrice} strikethrough />
           </span>
         </div>
         <iconify-icon
@@ -197,7 +198,7 @@ export function SubscriptionBanner() {
       <div className="flex flex-col justify-center gap-6 p-8 md:p-10">
         <div>
           <p className="mb-3 text-[10px] font-medium uppercase tracking-widest text-zinc-500">Subscription</p>
-          <h2 className="mb-3 font-display text-2xl uppercase tracking-normal text-gold md:text-4xl">
+          <h2 className="mb-3 font-display text-2xl uppercase tracking-normal text-gold md:text-3xl">
             {ISI_CREATE_SUBSCRIPTION.name}
           </h2>
           <p className="text-sm leading-relaxed text-zinc-400 md:text-base">
@@ -206,7 +207,7 @@ export function SubscriptionBanner() {
         </div>
         <div className="flex items-center gap-6">
           <div>
-            <span className="text-4xl text-white">
+            <span className="text-3xl text-white">
               <Price value={ISI_CREATE_SUBSCRIPTION.price} />
             </span>
             <p className="mt-2 text-xs text-zinc-500">

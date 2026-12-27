@@ -32,11 +32,11 @@ export function WorldHero() {
         </div>
 
         <div className="relative flex max-w-5xl flex-col items-center">
-          <p className="mb-6 font-spaced text-[10px] uppercase tracking-[0.4em] text-[#d8c3a4]">ISIATA · World Building</p>
+          <p className="mb-6 font-spaced text-[10px] uppercase tracking-[0.4em] text-[#d8c3a4]">Work with me</p>
           <h1
-            className="font-display text-3xl font-normal uppercase leading-[1.15] tracking-[0.08em] text-[#ece3d7] gradient-text-gold sm:text-6xl sm:tracking-[0.14em] lg:text-7xl"
+            className="font-display text-3xl font-normal uppercase leading-[1.15] tracking-[0.08em] text-[#ece3d7] gradient-text-gold sm:text-5xl sm:tracking-[0.14em] lg:text-5xl"
           >
-            We build your artist world
+            I help you build your world
           </h1>
           <div className="mt-8 flex w-full max-w-md items-center gap-3">
             <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#d8aa67]/60" />
@@ -46,8 +46,8 @@ export function WorldHero() {
           <p className="mt-8 max-w-xl text-base font-light leading-[1.8] text-[#d5c8b8] md:text-lg">
             Sound, design and business, created as one. Shaped around who you are and where you are going.
           </p>
-          <a href="#worlds" className="btn-primary cta-sheen mt-10">
-            Enter your world
+          <a href="#hear" className="btn-primary cta-sheen mt-10">
+            Hear the work
             <iconify-icon icon="solar:arrow-down-linear" width="16" height="16" />
           </a>
         </div>

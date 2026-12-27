@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
+import Script from 'next/script'
 import './globals.css'
 import { SiteChrome } from '@/components/layout/SiteChrome'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -98,6 +99,8 @@ export const metadata: Metadata = {
     : {}),
 }
 
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID?.trim()
+
 export default function RootLayout({
   children,
 }: {
@@ -122,6 +125,14 @@ export default function RootLayout({
       <body className="min-h-screen selection:bg-gold/30 relative overflow-x-hidden">
         <JsonLd data={[organizationSchema(), webSiteSchema()]} />
         <SiteChrome>{children}</SiteChrome>
+        {GA_ID ? (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+            <Script id="google-analytics" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',${JSON.stringify(GA_ID)});`}
+            </Script>
+          </>
+        ) : null}
       </body>
     </html>
   )

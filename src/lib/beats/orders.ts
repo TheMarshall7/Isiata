@@ -40,7 +40,10 @@ export async function isExclusiveSold(stripe: Stripe, beat: Beat): Promise<boole
 
 export type BeatOrder = { beat: Beat; license: LicenseId; fileUrl?: string }
 
-/** Looks the order up in Stripe. Returns null unless it is a paid, unrefunded beat order. */
+/**
+ * Looks the order up in Stripe. Returns null unless it is a paid, unrefunded beat order.
+ * Throws when Stripe cannot be reached, so a real buyer is never told their order does not exist.
+ */
 export async function getPaidBeatOrder(sessionId: unknown): Promise<BeatOrder | null> {
   const secretKey = getStripeSecretKey()
   if (!secretKey || typeof sessionId !== 'string' || !sessionId.startsWith('cs_')) return null
@@ -60,6 +63,8 @@ export async function getPaidBeatOrder(sessionId: unknown): Promise<BeatOrder | 
     return { beat, license, fileUrl: getBeatFileUrl(beat, license) }
   } catch (error) {
     console.error('[Beats] Could not look up order', error)
-    return null
+    // Stripe answered: there is no such order.
+    if (error instanceof Stripe.errors.StripeInvalidRequestError) return null
+    throw error
   }
 }

@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { Badge } from '@/components/ui/Badge'
+import { SITE_CONFIG } from '@/lib/constants'
 import { EmailCapture } from '@/components/forms/EmailCapture'
 import type { GarmentProduct } from '@/lib/garments/catalog'
 
@@ -56,7 +57,7 @@ export function GarmentProductView({ product }: GarmentProductViewProps) {
               </span>
             </div>
 
-            <h1 className="text-3xl md:text-4xl font-display uppercase tracking-normal text-gold mb-4">
+            <h1 className="text-3xl md:text-3xl font-display uppercase tracking-normal text-gold mb-4">
               {product.title}
             </h1>
 
@@ -118,7 +119,7 @@ export function GarmentProductView({ product }: GarmentProductViewProps) {
                 <p className="text-xs uppercase tracking-widest text-zinc-600 mb-2">Purchase</p>
                 <p className="text-lg text-white font-medium mb-2">This drop has sold out</p>
                 <p className="text-sm text-zinc-500 mb-6">
-                  This piece is archived and no longer available for checkout. Join the list for the next garment release.
+                  This piece is archived and no longer available for checkout. {SITE_CONFIG.signupPromise}
                 </p>
                 <button
                   type="button"

@@ -15,7 +15,7 @@ export function TheyMightBeMadSection() {
 
   return (
     <Section reveal className="overflow-hidden">
-      <Container bordered className="rule-draw border-t border-[#d8aa67]/15 py-24 md:py-32">
+      <Container bordered className="rule-draw border-t border-[#d8aa67]/15 py-16 md:py-24">
         <div ref={boundsRef} className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-14">
             <div ref={mediaRef} className="will-change-transform">
               <AlbumCover
@@ -34,7 +34,7 @@ export function TheyMightBeMadSection() {
                 <span className="reveal-rail reveal-rail-right h-px w-12 bg-gradient-to-r from-[#d6ad72] to-transparent" />
               </div>
 
-              <h2 data-reveal style={{ '--d': 1 } as CSSProperties} className="max-w-full font-display text-3xl font-normal uppercase leading-[0.94] tracking-[0.04em] text-[#f3ede3] sm:text-5xl sm:tracking-[0.06em] lg:text-[2.75rem] xl:text-[3.25rem]">
+              <h2 data-reveal style={{ '--d': 1 } as CSSProperties} className="max-w-full font-display text-3xl font-normal uppercase leading-[0.94] tracking-[0.04em] text-[#f3ede3] sm:text-4xl sm:tracking-[0.06em] lg:text-[2.25rem] xl:text-[2.5rem]">
                 <TypeWriter text={THEY_MIGHT_BE_MAD_EP.displayTitle} speed={80} />
               </h2>
 

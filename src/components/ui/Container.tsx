@@ -9,7 +9,7 @@ export function Container({
 }: ContainerProps) {
   const maxWidths = {
     full: 'max-w-full',
-    '7xl': 'max-w-7xl',
+    '7xl': 'max-w-6xl',
     '4xl': 'max-w-4xl',
     '2xl': 'max-w-2xl',
   }

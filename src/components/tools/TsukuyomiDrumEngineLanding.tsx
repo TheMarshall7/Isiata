@@ -126,7 +126,7 @@ function SectionHeading({
           {eyebrow}
         </span>
       </div>
-      <h2 className="font-sans text-3xl font-normal uppercase leading-[1.05] tracking-normal text-gold md:text-5xl">
+      <h2 className="font-sans text-3xl font-normal uppercase leading-[1.05] tracking-normal text-gold md:text-4xl">
         {title}
       </h2>
       {children ? (
@@ -323,7 +323,7 @@ export function TsukuyomiDrumEngineLanding() {
                 {TSUKUYOMI_DRUM_ENGINE.version}
               </span>
             </div>
-            <h1 className="mb-5 max-w-full font-sans text-[2.4rem] font-normal uppercase leading-[1.02] tracking-normal text-gold sm:text-[3.25rem] lg:text-[3.75rem]">
+            <h1 className="mb-5 max-w-full font-sans text-[2rem] font-normal uppercase leading-[1.02] tracking-normal text-gold sm:text-[2.5rem] lg:text-[3rem]">
               Tsukuyomi
               <br />
               <span className="text-orange-200/90">Drum Engine</span>
@@ -373,6 +373,7 @@ export function TsukuyomiDrumEngineLanding() {
         </div>
       </section>
 
+      {TSUKUYOMI_DEMO_VIDEO_URL ? (
       <section aria-label="Tsukuyomi Drum Engine demo video" className="mx-auto w-full max-w-5xl text-center">
         <h2 className="mb-5 font-sans text-2xl font-normal uppercase tracking-normal text-gold sm:text-3xl">
           Watch drums get finished.
@@ -382,6 +383,7 @@ export function TsukuyomiDrumEngineLanding() {
           One instrument. One window. First hit to printed drums.
         </p>
       </section>
+      ) : null}
 
       <Section reveal>
         <div className="grid min-w-0 grid-cols-1 gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-stretch md:max-w-[1100px] md:gap-8">
@@ -815,7 +817,7 @@ export function TsukuyomiDrumEngineLanding() {
               </article>
             </div>
             <div className="mt-6 border border-white/10 p-5 text-sm leading-relaxed text-zinc-300">
-              <span className="font-semibold text-white">Available now:</span> VST3 and Standalone, for Windows.
+              <span className="font-semibold text-white">At release:</span> VST3, AAX and Standalone, for Windows.
             </div>
           </div>
         </div>
@@ -847,7 +849,7 @@ export function TsukuyomiDrumEngineLanding() {
         <div className="relative overflow-hidden rounded-lg gradient-border-tsukuyomi bg-gradient-to-br from-white/[0.06] via-surface-raised/80 to-transparent p-8 depth-shadow-lg sm:p-12 lg:p-16">
           <div className="glow-orb left-1/2 top-0 h-96 w-96 -translate-x-1/2 bg-orange-500/10" aria-hidden />
           <div className="relative mx-auto max-w-3xl text-center">
-            <h2 className="mb-7 font-sans text-4xl font-normal uppercase leading-[0.95] tracking-normal text-gold md:text-6xl">
+            <h2 className="mb-7 font-sans text-3xl font-normal uppercase leading-[0.95] tracking-normal text-gold md:text-5xl">
               Stop assembling a drum chain.
               <br />
               <span className="text-orange-200/90">Start finishing drums.</span>
@@ -865,7 +867,7 @@ export function TsukuyomiDrumEngineLanding() {
                 href={TSUKUYOMI_DEMO_HREF}
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-7 py-3.5 text-sm font-medium text-zinc-200 transition-colors hover:border-white/35 hover:text-white"
               >
-                Watch the demo
+                Hear it in action
                 <iconify-icon icon="solar:play-circle-linear" width="18" height="18" />
               </a>
             </div>

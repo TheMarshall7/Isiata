@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FontExample, SongJourney, WorldExample } from '@/lib/services/worlds'
 import { cn } from '@/lib/utils'
+import { AUDIO_FAILED, playAudio } from '@/lib/play-audio'
 
 const slotClass = 'flex flex-col items-center justify-center gap-3 border border-dashed border-[#d8aa67]/25 bg-black/50 p-6 text-center'
 const slotText = 'text-[10px] uppercase tracking-widest text-zinc-500'
@@ -200,7 +201,7 @@ export function FontShowcase({ fonts }: { fonts: FontExample[] }) {
             </label>
           </div>
         ) : (
-          <EmptySlot icon="solar:text-field-linear" label={`${font.name} font · pictures coming soon`} className="min-h-[18rem] border-0" />
+          <EmptySlot icon="solar:text-field-linear" label={`${font.name} font`} className="min-h-[18rem] border-0" />
         )}
       </div>
     </div>
@@ -223,6 +224,7 @@ function Journey({ journey }: { journey: SongJourney }) {
   const [durations, setDurations] = useState<number[]>([])
   const duration = durations[index] ?? 0
   const stage = journey.stages[index]
+  const [failed, setFailed] = useState(false)
 
   const saveDuration = (i: number, value: number) =>
     setDurations((d) => {
@@ -247,7 +249,15 @@ function Journey({ journey }: { journey: SongJourney }) {
     return () => list.forEach((el) => el?.pause())
   }, [])
 
-  const start = (el: HTMLAudioElement) => el.play().then(() => setPlaying(true), () => setPlaying(false))
+  const start = (el: HTMLAudioElement) => {
+    setFailed(false)
+    // After a failed load the file has to be asked for again.
+    if (el.error) el.load()
+    return playAudio(el, () => {
+      setPlaying(false)
+      setFailed(true)
+    }).then((ok) => ok && setPlaying(true))
+  }
 
   const toggle = () => {
     const el = players.current[index]
@@ -268,6 +278,7 @@ function Journey({ journey }: { journey: SongJourney }) {
     to.currentTime = journey.synced ? (from?.currentTime ?? 0) : 0
     setPosition(to.currentTime)
     setIndex(next)
+    setFailed(false)
     if (playing) void start(to)
   }
 
@@ -309,7 +320,7 @@ function Journey({ journey }: { journey: SongJourney }) {
       </div>
 
       <p className="my-5 text-xs font-light text-[#b8a890]" aria-live="polite">
-        {stage.note}
+        {failed ? AUDIO_FAILED : stage.note}
       </p>
 
       <div className="flex items-center gap-4">
@@ -358,7 +369,7 @@ function Journey({ journey }: { journey: SongJourney }) {
             if (el && el.duration) saveDuration(i, el.duration)
           }}
           src={s.src}
-          preload="auto"
+          preload="metadata"
           onLoadedMetadata={(e) => saveDuration(i, e.currentTarget.duration)}
           // Only one song on the page plays at a time.
           onPause={() => i === index && setPlaying(false)}

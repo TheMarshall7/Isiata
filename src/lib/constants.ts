@@ -4,13 +4,18 @@ const DEFAULT_SITE_URL = 'https://isiata.com'
 
 export const SITE_CONFIG = {
   name: 'ISIATA',
+  /** One line about who I am. The home page and About both use it. */
+  intro: 'I’m Isiata. I make music, build the tools behind it, and help artists build their worlds.',
+  /** The one bio, for search results, link previews and social profiles. */
   description:
-    'Music, drum plugins, effects, producer tools, limited garments, and systems for artists, from one creative universe.',
+    'Artist and producer. I make music, instruments and artist worlds. Create and transform.',
+  /** What every email signup promises. There is one list, tagged by where someone joined. */
+  signupPromise: 'One list for everything: new music, new tools and garment drops, before anyone else.',
   url: (process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || DEFAULT_SITE_URL).replace(
     /\/$/,
     ''
   ),
-  ogImage: 'https://storage.googleapis.com/msgsndr/F1J2yvd2AUT4owDs9EPl/media/6777a197ce41a65e1d80127d.jpeg',
+  ogImage: '/og-isiata.jpg',
   contactEmail: 'brianmarshallca@gmail.com',
   links: {
     soundcloud: 'https://soundcloud.com/isiataofficial',
@@ -21,15 +26,15 @@ export const SITE_CONFIG = {
 }
 
 export const NAV_LINKS_LEFT = [
-  { href: '/sound', label: 'Music' },
+  { href: '/sound', label: 'Listen' },
+  { href: '/beats', label: 'Beats' },
   { href: '/tools', label: 'Tools' },
-  { href: '/tools/plugins', label: 'Plugins' },
 ]
 
 export const NAV_LINKS_RIGHT = [
   { href: '/objects', label: 'Garments' },
-  { href: '/services', label: 'World Building' },
-  { href: '/beats', label: 'Beats' },
+  { href: '/services', label: 'Work with me' },
+  { href: '/about', label: 'Story' },
 ]
 
 /** Full nav list (mobile menu, etc.) — left then right for a stable order */
@@ -37,15 +42,16 @@ export const NAV_LINKS = [...NAV_LINKS_LEFT, ...NAV_LINKS_RIGHT]
 
 export const FOOTER_LINKS = {
   explore: [
-    { href: '/sound', label: 'Music' },
+    { href: '/sound', label: 'Listen' },
     { href: '/beats', label: 'Beats' },
-    { href: '/objects', label: 'Garments' },
     { href: '/tools', label: 'Tools' },
-    { href: '/services', label: 'World Building' },
+    { href: '/tools/plugins', label: 'Plugins' },
+    { href: '/objects', label: 'Garments' },
   ],
   about: [
-    { href: '/about', label: 'About Isiata' },
-    { href: 'mailto:brianmarshallca@gmail.com', label: 'General Inquiry' },
+    { href: '/about', label: 'Story' },
+    { href: '/services', label: 'Work with me' },
+    { href: '/contact/booking', label: 'Book a call' },
     { href: '/contact', label: 'Contact' },
   ],
   legal: [

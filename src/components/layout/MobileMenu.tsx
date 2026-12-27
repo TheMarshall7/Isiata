@@ -5,6 +5,9 @@ import { usePathname } from 'next/navigation'
 import { NAV_LINKS, SITE_CONFIG } from '@/lib/constants'
 import { useEffect } from 'react'
 
+/** The phone menu has room for Contact too. */
+const MENU_LINKS = [...NAV_LINKS, { href: '/contact', label: 'Contact' }]
+
 const SOCIAL = [
   { href: SITE_CONFIG.links.soundcloud, label: 'SoundCloud', icon: 'mdi:soundcloud' },
   { href: SITE_CONFIG.links.tiktok, label: 'TikTok', icon: 'ic:baseline-tiktok' },
@@ -98,8 +101,8 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           <iconify-icon icon="solar:close-circle-linear" width="32" height="32" />
         </button>
 
-        <nav className="flex flex-col items-center gap-7">
-          {NAV_LINKS.map((link, index) => {
+        <nav className="flex flex-col items-center gap-5">
+          {MENU_LINKS.map((link, index) => {
             const active = pathname === link.href
             return (
               <Link
@@ -117,13 +120,13 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           })}
         </nav>
 
-        <div className="mt-12 flex w-full max-w-[14rem] items-center gap-3" style={rise(NAV_LINKS.length)}>
+        <div className="mt-9 flex w-full max-w-[14rem] items-center gap-3" style={rise(MENU_LINKS.length)}>
           <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#d8aa67]/70" />
           <span className="h-1 w-1 rotate-45 bg-[#d8aa67]" />
           <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#d8aa67]/70" />
         </div>
 
-        <div className="mt-8 flex items-center gap-7" style={rise(NAV_LINKS.length + 1)}>
+        <div className="mt-8 flex items-center gap-7" style={rise(MENU_LINKS.length + 1)}>
           {SOCIAL.map((item) => (
             <a
               key={item.label}

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { clientIp, limited } from '../../fne/_rate'
 import { ASSET_STREAMS, FIT_QUESTIONS } from '@/lib/artists/page-content'
+import { fetchWithTimeout } from '@/lib/fetch-with-timeout'
 
 /**
  * Artist Business System application. Forwards the contact details plus
@@ -93,7 +94,7 @@ export async function POST(req: Request) {
   }
 
   try {
-    const res = await fetch(hook, {
+    const res = await fetchWithTimeout(hook, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),

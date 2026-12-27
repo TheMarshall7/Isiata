@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { GHL_NEWSLETTER_WEBHOOK_URL, NEWSLETTER_LEAD_NOTIFY_EMAIL } from '@/lib/constants'
 import { formatNewsletterSource } from '@/lib/form-source-labels'
+import { fetchWithTimeout } from '@/lib/fetch-with-timeout'
 
 const FORMSUBMIT_URL = 'https://formsubmit.co'
 
@@ -15,21 +16,16 @@ type NewsletterPayload = {
 
 async function sendGhlWebhook(payload: NewsletterPayload) {
   if (!GHL_NEWSLETTER_WEBHOOK_URL) {
-    console.warn('[Newsletter] No GHL_NEWSLETTER_WEBHOOK_URL set. Add your webhook URL in lib/constants.ts.')
-    console.log('Newsletter signup (no webhook):', payload)
-    return
+    throw new Error('No GHL_NEWSLETTER_WEBHOOK_URL set in lib/constants.ts')
   }
 
-  const webhookRes = await fetch(GHL_NEWSLETTER_WEBHOOK_URL, {
+  const webhookRes = await fetchWithTimeout(GHL_NEWSLETTER_WEBHOOK_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
   })
-  const text = await webhookRes.text()
   if (!webhookRes.ok) {
-    console.error('[Newsletter] Webhook error', webhookRes.status, text)
-  } else {
-    console.log('Newsletter signup sent to webhook:', payload.email)
+    throw new Error(`Webhook error ${webhookRes.status}: ${await webhookRes.text()}`)
   }
 }
 
@@ -54,16 +50,14 @@ async function sendFormsubmitNotification(payload: NewsletterPayload) {
     _captcha: 'false',
   })
 
-  const res = await fetch(`${FORMSUBMIT_URL}/${encodeURIComponent(NEWSLETTER_LEAD_NOTIFY_EMAIL)}`, {
+  const res = await fetchWithTimeout(`${FORMSUBMIT_URL}/${encodeURIComponent(NEWSLETTER_LEAD_NOTIFY_EMAIL)}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: formBody.toString(),
   })
 
   if (!res.ok) {
-    console.error('[Newsletter] Formsubmit error', res.status, await res.text())
-  } else {
-    console.log('Newsletter lead notification sent via Formsubmit:', payload.email)
+    throw new Error(`Formsubmit error ${res.status}: ${await res.text()}`)
   }
 }
 
@@ -72,7 +66,7 @@ export async function POST(request: NextRequest) {
     const body = await request.json()
     const { email, name, source } = body
 
-    if (!email || !email.includes('@')) {
+    if (typeof email !== 'string' || !email.includes('@')) {
       return NextResponse.json(
         { error: 'Invalid email address' },
         { status: 400 }
@@ -92,10 +86,24 @@ export async function POST(request: NextRequest) {
       timestamp: new Date().toISOString(),
     }
 
-    await Promise.allSettled([
+    const results = await Promise.allSettled([
       sendGhlWebhook(payload),
       sendFormsubmitNotification(payload),
     ])
+
+    results.forEach((result, i) => {
+      if (result.status === 'rejected') {
+        console.error(`[Newsletter] ${i === 0 ? 'GHL list' : 'Email notification'} failed:`, result.reason)
+      }
+    })
+
+    // One channel is enough to keep the signup. If both failed, the visitor needs to know.
+    if (results.every((result) => result.status === 'rejected')) {
+      return NextResponse.json(
+        { error: 'That did not go through. Please try again in a minute.' },
+        { status: 502 }
+      )
+    }
 
     return NextResponse.json(
       { success: true, message: 'Successfully subscribed' },

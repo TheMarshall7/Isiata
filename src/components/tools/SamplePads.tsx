@@ -12,6 +12,7 @@ export function SamplePads({ items, more }: { items: { label: string; src: strin
   const source = useRef<AudioBufferSourceNode | null>(null)
   const buffers = useRef(new Map<string, AudioBuffer>())
   const [playing, setPlaying] = useState<string | null>(null)
+  const [failed, setFailed] = useState<string | null>(null)
 
   const stop = () => {
     const node = source.current
@@ -39,6 +40,7 @@ export function SamplePads({ items, more }: { items: { label: string; src: strin
   const toggle = async (src: string) => {
     if (playing === src) return stop()
     stop()
+    setFailed(null)
     try {
       const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
       ctx.current ??= new Ctor()
@@ -67,6 +69,7 @@ export function SamplePads({ items, more }: { items: { label: string; src: strin
       setPlaying(src)
     } catch {
       setPlaying(null)
+      setFailed(src)
     }
   }
 
@@ -87,7 +90,7 @@ export function SamplePads({ items, more }: { items: { label: string; src: strin
             }`}
           >
             <iconify-icon icon={on ? 'solar:stop-bold' : 'solar:play-bold'} width="16" height="16" />
-            {item.label}
+            {failed === item.src ? 'Try again' : item.label}
           </button>
         )
       })}

@@ -11,7 +11,6 @@ export const TOOL_CATEGORIES = [
   { id: 'all', label: 'All' },
   { id: 'sample-packs', label: 'Sample Packs' },
   { id: 'plugins', label: 'Plugins' },
-  { id: 'presets', label: 'Presets' },
   { id: 'tools', label: 'Tools' },
 ] as const
 
@@ -46,7 +45,7 @@ export const TOOL_CATALOG: ToolCatalogItem[] = [
     imageFit: 'wide',
     icon: 'solar:music-note-2-linear',
     category: 'plugins',
-    categoryLabel: 'Drum instrument',
+    categoryLabel: 'Drum instrument · In beta',
     price: '$129',
   },
   ...FEATURED_PLUGIN_SLUGS.filter((slug) => slug !== TSUKUYOMI_DRUM_ENGINE_SLUG).map((slug) => {
@@ -60,7 +59,7 @@ export const TOOL_CATALOG: ToolCatalogItem[] = [
       imageFit: (plugin.image ? 'wide' : 'cover') as 'wide' | 'cover',
       icon: plugin.icon,
       category: 'plugins' as const,
-      categoryLabel: plugin.kind,
+      categoryLabel: `${plugin.kind} · In the lab`,
       price: plugin.price,
     }
   }),
@@ -69,7 +68,7 @@ export const TOOL_CATALOG: ToolCatalogItem[] = [
     href: '/tools/toolbox',
     title: 'Producer Toolbox',
     description: 'Sixteen free tools for the session: metronome, tuner, chords, key matching, delay, reverb, gain and loudness.',
-    image: '/brand/producer-toolbox.png',
+    image: '/brand/producer-toolbox.webp',
     imageFit: 'contain',
     icon: 'solar:tuning-2-linear',
     category: 'tools',
@@ -81,7 +80,7 @@ export const TOOL_CATALOG: ToolCatalogItem[] = [
     href: '/tools/training/ear-trainer',
     title: 'Ear Mastery',
     description: 'Train perception. Intervals, chords, scales, and pitch, practiced until hearing changes.',
-    image: '/brand/ear-mastery-icon.png',
+    image: '/brand/ear-mastery-icon.webp',
     imageFit: 'contain',
     icon: 'solar:headphones-round-sound-linear',
     category: 'tools',
@@ -91,13 +90,13 @@ export const TOOL_CATALOG: ToolCatalogItem[] = [
   {
     slug: 'isiata-systems',
     href: '/services',
-    title: 'Services',
-    description: 'Sound, systems and revenue in one partnership.',
-    image: '/brand/isiata-systems-icon.png',
+    title: 'Work with me',
+    description: 'Mixing, mastering, design, websites and full artist business builds.',
+    image: '/brand/isiata-systems-icon.webp',
     imageFit: 'contain',
     icon: 'solar:server-square-linear',
     category: 'tools',
-    categoryLabel: 'System',
+    categoryLabel: 'Services',
   },
 ]
 
@@ -110,7 +109,6 @@ export function getCatalogGroups(): { category: Exclude<ToolCategoryId, 'all'>; 
   const categoryLabels: Record<Exclude<ToolCategoryId, 'all'>, string> = {
     'sample-packs': 'Sample Packs',
     plugins: 'Plugins',
-    presets: 'Presets',
     tools: 'Tools',
   }
 

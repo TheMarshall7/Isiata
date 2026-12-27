@@ -11,12 +11,15 @@ import {
 } from '@/lib/tools/drum-bundle'
 import { DrumBundlePurchaseCta } from '@/components/tools/DrumBundlePurchaseCta'
 
+import { AUDIO_FAILED, playAudio } from '@/lib/play-audio'
+
 const BAR_COUNT = 12
 // Deterministic heights so server and client match (avoids hydration warning)
 const WAVEFORM_HEIGHTS = [10, 14, 18, 20, 22, 18, 14, 16, 20, 16, 12, 10]
 
 function AudioPreview({ name, category, url }: { name: string; category: string; url: string }) {
   const [isPlaying, setIsPlaying] = useState(false)
+  const [failed, setFailed] = useState(false)
   const [progress, setProgress] = useState(0)
   const audioRef = useRef<HTMLAudioElement>(null)
 
@@ -26,9 +29,8 @@ function AudioPreview({ name, category, url }: { name: string; category: string;
       if (isPlaying) {
         audioRef.current.pause()
       } else {
-        audioRef.current.play()
+        playAudio(audioRef.current, () => setFailed(true))
       }
-      setIsPlaying(!isPlaying)
     }
   }
 
@@ -46,7 +48,7 @@ function AudioPreview({ name, category, url }: { name: string; category: string;
 
   return (
     <div className="group relative border border-white/10 bg-surface-raised hover:bg-surface-overlay hover:border-white/20 transition-all duration-300 p-4 flex items-center gap-4">
-      {url && <audio ref={audioRef} src={url} onTimeUpdate={handleTimeUpdate} onEnded={handleEnded} />}
+      {url && <audio ref={audioRef} src={url} preload="none" onPlay={() => { setIsPlaying(true); setFailed(false) }} onPause={() => setIsPlaying(false)} onError={() => { setIsPlaying(false); setFailed(true) }} onTimeUpdate={handleTimeUpdate} onEnded={handleEnded} />}
 
       {/* Play button */}
       <button
@@ -92,7 +94,7 @@ function AudioPreview({ name, category, url }: { name: string; category: string;
       {/* Info */}
       <div className="flex-1 min-w-0">
         <p className="text-sm font-medium text-white truncate">{name}</p>
-        <p className="text-xs text-zinc-500">{category}</p>
+        <p className="text-xs text-zinc-500" aria-live="polite">{failed ? AUDIO_FAILED : category}</p>
       </div>
 
       {/* Waveform placeholder */}
@@ -121,6 +123,7 @@ function AudioPreview({ name, category, url }: { name: string; category: string;
 
 function FeaturedProducerCard({ producer }: { producer: FeaturedProducer }) {
   const [isPlaying, setIsPlaying] = useState(false)
+  const [failed, setFailed] = useState(false)
   const [progress, setProgress] = useState(0)
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
@@ -137,6 +140,7 @@ function FeaturedProducerCard({ producer }: { producer: FeaturedProducer }) {
     if (audioRef.current) audioRef.current.pause()
     setCurrentTrackIndex(next)
     setIsPlaying(false)
+    setFailed(false)
     setProgress(0)
     setCurrentTime(0)
     setDuration(0)
@@ -147,9 +151,8 @@ function FeaturedProducerCard({ producer }: { producer: FeaturedProducer }) {
       if (isPlaying) {
         audioRef.current.pause()
       } else {
-        audioRef.current.play()
+        playAudio(audioRef.current, () => setFailed(true))
       }
-      setIsPlaying(!isPlaying)
     }
   }
 
@@ -250,6 +253,7 @@ function FeaturedProducerCard({ producer }: { producer: FeaturedProducer }) {
             key={currentTrackIndex}
             ref={audioRef}
             src={currentSong.url}
+            onPlay={() => { setIsPlaying(true); setFailed(false) }} onPause={() => setIsPlaying(false)} onError={() => { setIsPlaying(false); setFailed(true) }}
             onTimeUpdate={handleTimeUpdate}
             onLoadedMetadata={handleLoadedMetadata}
             onEnded={() => { setIsPlaying(false); setProgress(0) }}
@@ -315,6 +319,7 @@ function FeaturedProducerCard({ producer }: { producer: FeaturedProducer }) {
                     </span>
                   )}
                 </div>
+                {failed && <p role="status" className="mb-2 text-xs text-[#f0c681]">{AUDIO_FAILED}</p>}
                 {/* Progress bar — gold ink stroke toward the tip */}
                 <div className="progress-ink-track group" onClick={handleSeek}>
                   <div
@@ -532,7 +537,7 @@ function LiveKit() {
         </span>
       </div>
 
-      <h4 className="relative mb-4 font-display text-3xl font-normal uppercase tracking-normal text-[#f3ede3] md:text-4xl">
+      <h4 className="relative mb-4 font-display text-3xl font-normal uppercase tracking-normal text-[#f3ede3] md:text-3xl">
         {LIVE_KIT.title}
       </h4>
       <div className="relative mb-7 flex w-full max-w-[10rem] items-center gap-3">
@@ -562,6 +567,7 @@ function LiveKit() {
 function StarterSamples() {
   const featured = DRUM_BUNDLE.starterSamples.items.find((sample) => sample.url) ?? DRUM_BUNDLE.starterSamples.items[0]
   const [isPlaying, setIsPlaying] = useState(false)
+  const [failed, setFailed] = useState(false)
   const [progress, setProgress] = useState(0)
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
@@ -572,9 +578,8 @@ function StarterSamples() {
     if (isPlaying) {
       audioRef.current.pause()
     } else {
-      audioRef.current.play()
+      playAudio(audioRef.current, () => setFailed(true))
     }
-    setIsPlaying(!isPlaying)
   }
 
   const formatTime = (time: number) => {
@@ -638,6 +643,7 @@ function StarterSamples() {
             <audio
               ref={audioRef}
               src={featured.url}
+              onPlay={() => { setIsPlaying(true); setFailed(false) }} onPause={() => setIsPlaying(false)} onError={() => { setIsPlaying(false); setFailed(true) }}
               onTimeUpdate={() => {
                 if (!audioRef.current) return
                 setCurrentTime(audioRef.current.currentTime)
@@ -678,7 +684,7 @@ function StarterSamples() {
             <div className="flex-1 min-w-0">
               <p className="text-lg font-display uppercase tracking-normal gradient-text">{featured.name}</p>
               <p className="text-[10px] uppercase tracking-[0.18em] text-orange-200/50 mt-1 mb-3">
-                {featured.bpm} BPM · {featured.key}
+                {failed ? AUDIO_FAILED : `${featured.bpm} BPM · ${featured.key}`}
               </p>
               <div className="h-1.5 bg-white/10 rounded-full cursor-pointer group/seek" onClick={handleSeek}>
                 <div
@@ -799,7 +805,10 @@ export function TsukuyomiDrumBundleFunnel() {
 
       {/* Sound Grid */}
       <div>
-        <h4 className="text-xs font-semibold uppercase tracking-widest text-zinc-600 mb-6">Included Sounds</h4>
+        <h4 className="text-xs font-semibold uppercase tracking-widest text-zinc-600 mb-2">Included Sounds</h4>
+        <p className="text-sm text-zinc-500 mb-6">
+          {DRUM_BUNDLE.totalSounds} sounds in the full bundle. This is the core kit, and the bonus kits below make up the rest.
+        </p>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
           {DRUM_BUNDLE.sounds.map((sound) => (
             <div key={sound.name} className="border border-white/5 bg-black/40 px-4 py-3 flex items-center justify-between">

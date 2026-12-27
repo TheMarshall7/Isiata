@@ -12,7 +12,7 @@ import {
 export function DrumBundleFeaturedSection() {
   return (
     <Section reveal>
-      <Container bordered className="rule-draw relative border-t border-[#d8aa67]/15 py-24 md:py-32">
+      <Container bordered className="rule-draw relative border-t border-[#d8aa67]/15 py-16 md:py-24">
         <div className="grid items-center gap-12 lg:grid-cols-[1.04fr_0.96fr] lg:gap-16 xl:gap-20">
           <div
             style={{ '--d': 1 } as CSSProperties}
@@ -38,7 +38,7 @@ export function DrumBundleFeaturedSection() {
               <span className="reveal-rail reveal-rail-right h-px w-12 bg-gradient-to-r from-[#d6ad72] to-transparent" />
             </div>
 
-            <h2 data-reveal style={{ '--d': 1 } as CSSProperties} className="max-w-lg font-display text-4xl font-normal uppercase leading-[0.94] tracking-[0.06em] text-[#f3ede3] sm:text-5xl lg:text-[3rem] xl:text-[3.5rem]">
+            <h2 data-reveal style={{ '--d': 1 } as CSSProperties} className="max-w-lg font-display text-3xl font-normal uppercase leading-[0.94] tracking-[0.06em] text-[#f3ede3] sm:text-4xl lg:text-[2.5rem] xl:text-[2.75rem]">
               {DRUM_BUNDLE.title}
             </h2>
 
@@ -58,8 +58,8 @@ export function DrumBundleFeaturedSection() {
                   height="24"
                   className="text-[#dfc094]"
                 />
-                <p className="mt-3 text-[10px] uppercase tracking-[0.2em] text-[#eee3d5]">1,000+ Sounds</p>
-                <p className="mt-1 text-[8px] uppercase tracking-[0.2em] text-[#9f907d]">Drum Sounds</p>
+                <p className="mt-3 text-[10px] uppercase tracking-[0.2em] text-[#eee3d5]">{DRUM_BUNDLE.totalSounds} Sounds</p>
+                <p className="mt-1 text-[8px] uppercase tracking-[0.2em] text-[#9f907d]">Bonus kits included</p>
               </div>
               <div className="border-x border-[#d8aa67]/25 px-4">
                 <iconify-icon
@@ -78,20 +78,15 @@ export function DrumBundleFeaturedSection() {
                   height="24"
                   className="text-[#dfc094]"
                 />
-                <p className="mt-3 text-[10px] uppercase tracking-[0.2em] text-[#eee3d5]">Royalty-Free</p>
-                <p className="mt-1 text-[8px] uppercase tracking-[0.2em] text-[#9f907d]">Use Anywhere</p>
+                <p className="mt-3 text-[10px] uppercase tracking-[0.2em] text-[#eee3d5]">Royalty-Free Drums</p>
+                <p className="mt-1 text-[8px] uppercase tracking-[0.2em] text-[#9f907d]">Melody layers to 1M streams</p>
               </div>
             </div>
 
             <div data-reveal style={{ '--d': 5 } as CSSProperties} className="mt-7 flex items-baseline gap-4">
               <Price
                 amount={DRUM_BUNDLE_PRICE.amount}
-                className="font-display text-4xl font-normal text-[#f4ede3]"
-              />
-              <Price
-                value={DRUM_BUNDLE_PRICE.original}
-                className="text-xs tracking-widest text-[#807668]"
-                strikethrough
+                className="font-display text-3xl font-normal text-[#f4ede3]"
               />
             </div>
 

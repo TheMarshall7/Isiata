@@ -61,7 +61,7 @@ export default function GarmentProductPage({ params }: Props) {
         </Link>
       </Container>
 
-      <Container bordered className="py-12 pb-24">
+      <Container bordered className="py-12 pb-20">
         <Section reveal>
           <GarmentProductView product={product} />
         </Section>

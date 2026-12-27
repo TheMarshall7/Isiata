@@ -1,53 +1,68 @@
 import { Metadata } from 'next'
+import Link from 'next/link'
+import { StayCloseSection } from '@/components/home/StayCloseSection'
 import { Container } from '@/components/ui/Container'
 import { Section } from '@/components/ui/Section'
+import { SITE_CONFIG } from '@/lib/constants'
 import { buildPageMetadata } from '@/lib/seo/metadata'
 import { SEO_PAGES } from '@/lib/seo/pages'
 
 export const metadata: Metadata = buildPageMetadata(SEO_PAGES.about)
 
+const NEXT = [
+  { href: '/sound', label: 'Listen', line: 'Singles and the THEY MIGHT BE MAD EP.' },
+  { href: '/objects', label: 'Garments', line: 'Every piece I have released so far.' },
+  { href: '/services', label: 'Work with me', line: 'Sound, design and business for artists.' },
+  { href: '/contact', label: 'Contact', line: 'Send me a message or book a call.' },
+]
+
 export default function AboutPage() {
   return (
     <>
-      {/* The Universe */}
-      <Container bordered className="pt-32 pb-24">
-        <Section reveal className="text-center">
-          <h2 className="text-2xl font-semibold text-gold mb-12 tracking-wide">The Universe</h2>
-
-          <div className="mx-auto max-w-2xl space-y-10 text-lg sm:text-xl text-gold/90 leading-[1.75]">
-            <p>
-              Isiata is a creator who was taught what reality was supposed to be,
-              but refused to accept that the surface was the whole story.
-            </p>
-
-            <p>
-              As he searches through music, consciousness, technology, and the unseen,
-              he discovers a world far larger than he imagined. The deeper he goes,
-              the more he must confront the danger of becoming controlled by the very
-              forces he sought to escape.
-            </p>
-
-            <p>
-              His journey is not about becoming all knowing, but becoming more conscious,
-              transforming what he discovers into art, and helping others question what
-              they believe is possible.
-            </p>
+      <Container bordered className="pb-20 pt-32 md:pb-20 md:pt-40">
+        <div className="grid items-start gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+          <div className="aspect-[4/5] overflow-hidden border border-[#d8aa67]/25 bg-black">
+            <img src="/home/hero.webp" alt="Portrait of Isiata" className="h-full w-full object-cover object-[50%_60%]" />
           </div>
-        </Section>
+          <div>
+            <h1 className="mb-8 font-display text-3xl uppercase text-gold md:text-5xl">Story</h1>
+            <div className="max-w-2xl space-y-7 text-lg leading-[1.75] text-gold/90 sm:text-xl">
+              <p>{SITE_CONFIG.intro}</p>
+              <p>
+                I was taught what reality was supposed to be, and I refused to accept that the surface was the whole
+                story.
+              </p>
+              <p>
+                So I went looking, through music, consciousness, technology and the unseen, and found a world far larger
+                than I imagined. The deeper I go, the more I have to face the danger of being controlled by the very
+                forces I set out to escape.
+              </p>
+              <p>
+                I am not trying to become all knowing. I am trying to become more conscious, to turn what I find into art,
+                and to help other people question what they believe is possible.
+              </p>
+              <p className="text-[#f0c681]">Create and transform.</p>
+            </div>
+          </div>
+        </div>
       </Container>
 
-      {/* Footer Principles */}
-      <Container bordered className="py-16 border-t border-[#d8aa67]/15">
+      <Container bordered className="border-t border-[#d8aa67]/15 py-16 md:py-20">
         <Section reveal>
-          <div className="max-w-2xl mx-auto text-center space-y-4">
-            <p className="text-zinc-500 text-sm uppercase tracking-widest">
-              Create and transform.
-              <br />
-              Transform the unseen into something you can feel.
-            </p>
-          </div>
+          <ul className="grid gap-px border border-[#d8aa67]/20 bg-[#d8aa67]/20 sm:grid-cols-2">
+            {NEXT.map((item) => (
+              <li key={item.href} className="bg-background">
+                <Link href={item.href} className="group block h-full p-7 transition-colors hover:bg-[#d8aa67]/[0.06]">
+                  <span className="mb-2 block font-display text-xl uppercase text-gold group-hover:text-[#f0c681]">{item.label}</span>
+                  <span className="block text-base text-[#d5c8b8]">{item.line}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </Section>
       </Container>
+
+      <StayCloseSection source="about" />
     </>
   )
 }

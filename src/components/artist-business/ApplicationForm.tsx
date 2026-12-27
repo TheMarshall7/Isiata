@@ -100,7 +100,7 @@ export function ApplicationForm({ ctaLabel }: { ctaLabel: string }) {
         </span>
         <h3 className="text-2xl font-display uppercase tracking-normal text-gold mb-3">Application received</h3>
         <p className="max-w-md text-sm text-zinc-400 leading-relaxed">
-          We&apos;ll review your brand, audience and the assets you selected, then reach out about your Artist
+          I&apos;ll review your brand, audience and the assets you selected, then reach out about your Artist
           Business Audit.
         </p>
       </div>
@@ -160,7 +160,7 @@ export function ApplicationForm({ ctaLabel }: { ctaLabel: string }) {
           <Select name="monthlyIncome" label="Current monthly income (music or otherwise)" options={INCOME} />
         </div>
         <label className="block sm:col-span-2">
-          <span className={labelCls}>Anything we should know?</span>
+          <span className={labelCls}>Anything I should know?</span>
           <textarea name="message" rows={3} className={`${field} resize-y`} />
         </label>
       </div>
@@ -177,7 +177,7 @@ export function ApplicationForm({ ctaLabel }: { ctaLabel: string }) {
 
       {status === 'error' && (
         <div className="mt-5 rounded-lg border border-[#C9372C]/40 bg-[#971E1A]/15 p-4 text-sm text-zinc-300">
-          We couldn&apos;t send that just now. Email it instead and your answers come with it.
+          I couldn&apos;t get that through just now. Email it instead and your answers come with it.
           <a href={fallbackHref} className="ml-2 text-[#f0c681] underline underline-offset-4">
             Send by email
           </a>

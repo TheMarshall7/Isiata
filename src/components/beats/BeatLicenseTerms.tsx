@@ -6,7 +6,23 @@ export function BeatLicenseTerms() {
   return (
     <>
       <p>These terms cover every beat sold on this site. You agree to them at checkout.</p>
-      <div className="mt-6 overflow-x-auto">
+      {/* Phones: one card per license, so nothing is cut off. */}
+      <div className="mt-6 space-y-4 sm:hidden">
+        {LICENSE_IDS.map((id) => (
+          <div key={id} className="border border-[#d8aa67]/25 p-5">
+            <h3 className="mb-3 text-base font-semibold text-[#f3ede3]">{LICENSES[id].name}</h3>
+            <dl className="divide-y divide-[#d8aa67]/15 text-sm">
+              {terms.limits.map((row) => (
+                <div key={row.label} className="flex items-start justify-between gap-4 py-2.5">
+                  <dt className="text-[#d5c8b8]">{row.label}</dt>
+                  <dd className="max-w-[50%] text-right text-[#f3ede3]">{row[id]}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
+      <div className="mt-6 hidden overflow-x-auto sm:block">
         <table className="w-full min-w-[34rem] text-left text-sm">
           <thead>
             <tr className="border-b border-[#d8aa67]/30 text-[#f3ede3]">

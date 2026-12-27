@@ -17,7 +17,7 @@ export function ReleaseNotifyModal({
   onClose,
   source,
   title = 'Get notified on release',
-  description = 'Leave your email and we will let you know the moment Tsukuyomi Drum Engine ships.',
+  description = 'Leave your email and I will let you know the moment Tsukuyomi Drum Engine ships.',
 }: ReleaseNotifyModalProps) {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -120,7 +120,7 @@ export function ReleaseNotifyModal({
       analytics.joinList(source)
       setSuccess(true)
     } catch {
-      setError('Something went wrong. Please try again.')
+      setError('That did not go through. Please try again in a minute.')
     } finally {
       setLoading(false)
     }
@@ -167,7 +167,7 @@ export function ReleaseNotifyModal({
                 You&apos;re on the list.
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-                We&apos;ll email you as soon as Tsukuyomi Drum Engine is ready to download.
+                I&apos;ll email you as soon as it&apos;s ready to download.
               </p>
               <button
                 type="button"
@@ -220,7 +220,7 @@ export function ReleaseNotifyModal({
                   <iconify-icon icon="solar:bell-linear" width="18" height="18" />
                 </button>
                 <p className="pt-1 text-center text-[11px] leading-relaxed text-zinc-600">
-                  We&apos;ll only email you about the Tsukuyomi release. Unsubscribe anytime.
+                  I&apos;ll email you when it&apos;s ready. Unsubscribe anytime.
                 </p>
               </form>
             </>

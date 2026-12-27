@@ -21,7 +21,6 @@ export type CheckoutSummary = {
   price: string
   priceNote?: string
   /** Regular price shown struck through beside the launch price */
-  regularPrice?: string
   /** Names of what the buyer gets */
   included: string[]
   includedLabel: string
@@ -80,7 +79,7 @@ export function PluginCheckout({
   }
 
   return (
-    <div className="pb-24 pt-28 sm:pt-32">
+    <div className="pb-20 pt-28 sm:pt-32">
       <div className="mx-auto max-w-7xl px-6">
         <a
           href={summary.backHref}
@@ -94,7 +93,7 @@ export function PluginCheckout({
           {/* Order summary */}
           <section>
             <p className="mb-3 text-[10px] font-medium uppercase tracking-widest text-zinc-500">{summary.eyebrow}</p>
-            <h1 className="mb-5 font-display text-4xl uppercase tracking-normal text-gold md:text-5xl">
+            <h1 className="mb-5 font-display text-3xl uppercase tracking-normal text-gold md:text-4xl">
               {summary.name}
             </h1>
             <p className="mb-10 max-w-2xl text-lg leading-relaxed text-[#ece3d7] md:text-xl">{summary.tagline}</p>
@@ -139,14 +138,9 @@ export function PluginCheckout({
               <p className="mb-6 text-lg text-[#f0dfc8]">{summary.name}</p>
 
               <div className="mb-2 flex flex-wrap items-baseline gap-3">
-                <span className="text-4xl text-white">
+                <span className="text-3xl text-white">
                   <Price value={summary.price} />
                 </span>
-                {summary.regularPrice ? (
-                  <span className="text-sm text-zinc-500">
-                    Regular <Price value={summary.regularPrice} strikethrough />
-                  </span>
-                ) : null}
               </div>
               {summary.priceNote ? <p className="mb-6 text-sm leading-relaxed text-zinc-400">{summary.priceNote}</p> : null}
 
@@ -184,13 +178,13 @@ export function PluginCheckout({
 
                   <p className="flex items-center justify-center gap-2 text-xs text-zinc-500">
                     <iconify-icon icon="solar:lock-keyhole-linear" width="14" height="14" />
-                    Payment is handled by Stripe. We never see your card details.
+                    Payment is handled by Stripe. I never see your card details.
                   </p>
                 </form>
               ) : (
                 <div className="space-y-5">
                   <p className="border border-[#d8aa67]/20 bg-[#b7792a]/5 px-4 py-3 text-sm leading-relaxed text-[#ece3d7]">
-                    Not on sale yet. Leave your email and we will tell you the moment {summary.name} is available.
+                    Not on sale yet. Leave your email and I will tell you the moment {summary.name} is available.
                   </p>
                   <div className="[&>button]:w-full">
                     <PluginNotifyButton

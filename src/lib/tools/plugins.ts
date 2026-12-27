@@ -1203,7 +1203,6 @@ export type PluginBundle = {
   tagline: string
   description: string
   launchPrice: string
-  regularPrice: string
   /** Which plugins are in it */
   groups?: PluginGroupId[]
   all?: boolean
@@ -1223,7 +1222,6 @@ export const PLUGIN_BUNDLES: PluginBundle[] = [
     description:
       'The drum instrument, the sound designer, the full effects rack, the parallel compressor rack and every effect that comes with the Tsukuyomi Drum Engine, plus the Tsukuyomi Compressor. Everything you need to write, shape, colour and finish drums, in one purchase.',
     launchPrice: '$179',
-    regularPrice: '$249',
     extras: ['tsukuyomi-drum-engine', 'tsukuyomi-sound', 'tsukuyomi-fx', 'tsukuyomi-comp'],
     groups: ['effect'],
     badge: 'Flagship',
@@ -1238,7 +1236,6 @@ export const PLUGIN_BUNDLES: PluginBundle[] = [
     description:
       'Console warmth, punchy parametric and graphic control, and boost-and-cut program EQ, on their own and as full channel strips with a gate and FET or optical compression, plus the Icarus, Isheen and Isibox analog compressors and the Tsukuyomi Tape 77 tape machine. Plenty of different ways to shape a sound, each with its own character.',
     launchPrice: '$149',
-    regularPrice: '$179',
     groups: ['analog', 'strip'],
     extras: ['tsukuyomi-tape-77', 'icarus', 'isheen', 'isibox'],
     icon: 'solar:equalizer-minimalistic-linear',
@@ -1252,7 +1249,6 @@ export const PLUGIN_BUNDLES: PluginBundle[] = [
     description:
       'Colour, variable-mu thickness, tube smash, FET grab, optical glue and the Tsukuyomi Compressor with its look-ahead, side-chain and live gain-reduction view. Everything from gentle levelling to full-on parallel destruction.',
     launchPrice: '$99',
-    regularPrice: '$119',
     extras: ['tsukuyomi-compressor'],
     groups: ['compressor'],
     icon: 'solar:layers-minimalistic-linear',
@@ -1264,9 +1260,8 @@ export const PLUGIN_BUNDLES: PluginBundle[] = [
     name: 'Isiata Everything Bundle',
     tagline: 'The entire Isiata plugin catalog.',
     description:
-      'Every plugin we make, including future qualifying updates to these products. Owners also get a direct say in what we build next: vote on requests and see what is planned each quarter. Your input shapes the roadmap, and final decisions stay with Isiata.',
+      'Every plugin I make, including future qualifying updates to these products.',
     launchPrice: '$349',
-    regularPrice: '$559',
     all: true,
     badge: 'Best overall value',
     icon: 'solar:crown-linear',
@@ -1332,6 +1327,11 @@ export function bundleHref(bundle: PluginBundle): string {
 
 export function pluginHref(plugin: PluginSpec): string {
   return plugin.href ?? `${PLUGINS_HREF}/${plugin.slug}`
+}
+
+/** Nothing in the line is on sale yet: the Drum Engine is in beta, the rest is in the lab. */
+export function pluginStatus(plugin: PluginSpec): string {
+  return plugin.href ? 'In beta' : 'In the lab'
 }
 
 export function getPluginsByGroup(group: PluginGroupId): PluginSpec[] {

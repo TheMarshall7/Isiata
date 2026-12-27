@@ -3,6 +3,7 @@ import { Metadata } from 'next'
 import { Container } from '@/components/ui/Container'
 import { Section } from '@/components/ui/Section'
 import { PageTitle } from '@/components/ui/PageTitle'
+import { SITE_CONFIG } from '@/lib/constants'
 import { EmailCapture } from '@/components/forms/EmailCapture'
 import { GarmentGrid } from '@/components/garments/GarmentGrid'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -77,7 +78,7 @@ export default function ObjectsPage() {
       </Container>
 
       {/* Drops Grid */}
-      <Container bordered className="py-24">
+      <Container bordered className="py-16">
         <div className="mb-12 text-center max-w-2xl mx-auto">
           <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-3">
             Signature Releases
@@ -94,7 +95,7 @@ export default function ObjectsPage() {
 
       {/* Notify for next drop */}
       <Section reveal>
-        <Container bordered className="rule-draw border-t border-[#d8aa67]/15 py-24 md:py-32">
+        <Container bordered className="rule-draw border-t border-[#d8aa67]/15 py-16 md:py-24">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-14">
             <div
               style={{ '--d': 1 } as CSSProperties}
@@ -113,7 +114,7 @@ export default function ObjectsPage() {
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"
               />
               <img
-                src="/brand/overlays/overlay-6.png"
+                src="/brand/overlays/overlay-6.webp"
                 alt=""
                 aria-hidden
                 className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-80 mix-blend-screen"
@@ -137,7 +138,7 @@ export default function ObjectsPage() {
                 <span className="reveal-rail reveal-rail-right h-px w-12 bg-gradient-to-r from-[#d6ad72] to-transparent" />
               </div>
 
-              <h2 data-reveal style={{ '--d': 1 } as CSSProperties} className="max-w-lg font-display text-4xl font-normal uppercase leading-[0.94] tracking-[0.06em] text-[#f3ede3] sm:text-5xl lg:text-[2.75rem] xl:text-[3.25rem]">
+              <h2 data-reveal style={{ '--d': 1 } as CSSProperties} className="max-w-lg font-display text-3xl font-normal uppercase leading-[0.94] tracking-[0.06em] text-[#f3ede3] sm:text-4xl lg:text-[2.25rem] xl:text-[2.5rem]">
                 Get notified
               </h2>
 
@@ -195,6 +196,7 @@ export default function ObjectsPage() {
               </div>
 
               <div data-reveal style={{ '--d': 5 } as CSSProperties} className="mt-8 max-w-md">
+                <p className="mb-4 text-sm leading-relaxed text-[#d5c8b8]">{SITE_CONFIG.signupPromise}</p>
                 <EmailCapture
                   source="garments"
                   placeholder="EMAIL"

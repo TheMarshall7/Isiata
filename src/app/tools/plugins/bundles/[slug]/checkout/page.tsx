@@ -41,7 +41,6 @@ export default function BundleCheckoutPage({ params }: { params: Params }) {
     heroAlt: `${bundle.name}: the plugins in the bundle`,
     price: bundle.launchPrice,
     priceNote: 'Launch price. One purchase covers every plugin in the bundle.',
-    regularPrice: bundle.regularPrice,
     included: plugins.map((p) => p.name),
     includedLabel: 'What you get',
     formats: PLUGIN_SHARED_FACTS[0].body,

@@ -15,7 +15,7 @@ const TRUST_BADGES = [
   { icon: 'solar:download-linear', label: 'Instant download' },
   { icon: 'solar:letter-linear', label: 'Kit updates by email' },
   { icon: 'solar:shield-check-linear', label: 'Secure checkout' },
-  { icon: 'solar:verified-check-linear', label: 'Royalty-free' },
+  { icon: 'solar:verified-check-linear', label: 'Royalty-free drums' },
 ]
 
 export function DrumBundlePurchaseCta({ variant = 'hero' }: DrumBundlePurchaseCtaProps) {
@@ -36,7 +36,7 @@ export function DrumBundlePurchaseCta({ variant = 'hero' }: DrumBundlePurchaseCt
           </div>
 
           <div className="text-center lg:text-left">
-            <h3 className="text-3xl md:text-4xl font-display uppercase tracking-normal gradient-text text-white mb-4">
+            <h3 className="text-3xl md:text-3xl font-display uppercase tracking-normal gradient-text text-white mb-4">
               Ready to produce?
             </h3>
             <p className="text-xl md:text-2xl font-display uppercase tracking-normal text-gold mb-1">
@@ -50,7 +50,6 @@ export function DrumBundlePurchaseCta({ variant = 'hero' }: DrumBundlePurchaseCt
                 amount={DRUM_BUNDLE_PRICE.amount}
                 className="text-3xl font-display font-semibold text-white"
               />
-              <Price value={DRUM_BUNDLE_PRICE.original} className="text-sm text-zinc-600" strikethrough />
             </div>
             <Link
               href={DRUM_BUNDLE_CHECKOUT_HREF}
@@ -96,8 +95,8 @@ export function DrumBundlePurchaseCta({ variant = 'hero' }: DrumBundlePurchaseCt
           <p className="text-sm text-zinc-400 leading-relaxed mb-8">{DRUM_BUNDLE.description}</p>
           <div className="flex flex-wrap gap-3 text-xs text-zinc-500 mb-8">
             <span className="border border-white/10 px-3 py-1">{DRUM_BUNDLE.format}</span>
-            <span className="border border-white/10 px-3 py-1">Royalty-Free</span>
-            <span className="border border-white/10 px-3 py-1">100+ Sounds</span>
+            <span className="border border-white/10 px-3 py-1">Royalty-Free Drums</span>
+            <span className="border border-white/10 px-3 py-1">{DRUM_BUNDLE.totalSounds} Sounds</span>
             <span className="inline-flex items-center gap-2 border border-green-500/25 bg-green-500/10 px-3 py-1 text-green-200">
               <span className="relative flex h-1.5 w-1.5" aria-hidden>
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400/80" />
@@ -108,7 +107,6 @@ export function DrumBundlePurchaseCta({ variant = 'hero' }: DrumBundlePurchaseCt
           </div>
           <div className="flex items-baseline gap-3 mb-6">
             <Price amount={DRUM_BUNDLE_PRICE.amount} className="text-2xl font-semibold text-white" />
-            <Price value={DRUM_BUNDLE_PRICE.original} className="text-sm text-zinc-600" strikethrough />
           </div>
           <Link
             href={DRUM_BUNDLE_CHECKOUT_HREF}

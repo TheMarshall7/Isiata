@@ -1,7 +1,6 @@
 export const DRUM_BUNDLE_PRICE = {
   display: '$49.97',
   amount: '49.97',
-  original: '$150',
 } as const
 
 /** Ear trainer platinum reward — 25% off drum bundle */
@@ -18,8 +17,10 @@ export const DRUM_BUNDLE_CHECKOUT_HREF = '/tools/checkout/order'
 
 export const DRUM_BUNDLE = {
   title: 'Tsukuyomi Drum Bundle',
+  /** The whole bundle, bonus kits included. Use this everywhere a total is shown. */
+  totalSounds: '1,000+',
   subtitle: 'Premium Archive',
-  image: '/tools/tsukuyomi-drum-bundle/tsukuyomi-product-cropped.png',
+  image: '/tools/tsukuyomi-drum-bundle/tsukuyomi-product-cropped.webp',
   description:
     'A premium drum sample pack focused on high-quality, impactful drum sounds — designed for use in major DAWs (FL Studio, Ableton, Logic Pro, etc.).',
   format: 'High-quality 24-bit WAV files',

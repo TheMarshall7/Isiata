@@ -20,7 +20,7 @@ export default function ContactInquiryPage() {
         </Link>
       </Container>
 
-      <Container bordered maxWidth="2xl" className="pt-8 pb-24">
+      <Container bordered maxWidth="2xl" className="pt-8 pb-20">
         <Section reveal>
           <div className="text-center max-w-lg mx-auto py-12">
             <iconify-icon
@@ -29,11 +29,11 @@ export default function ContactInquiryPage() {
               height="56"
               className="text-gold mx-auto mb-6"
             />
-            <h1 className="text-4xl md:text-5xl font-display uppercase tracking-normal text-gold mb-4">
+            <h1 className="text-3xl md:text-4xl font-display uppercase tracking-normal text-gold mb-4">
               General inquiry
             </h1>
             <p className="text-lg text-zinc-400 leading-relaxed mb-10">
-              Open your email app and send us a message. We typically respond within 2 to 3 business
+              Open your email app and send me a message. I usually reply within 2 to 3 business
               days.
             </p>
             <a

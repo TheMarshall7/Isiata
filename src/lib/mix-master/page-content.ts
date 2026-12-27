@@ -39,7 +39,7 @@ export const MIX_MASTER_EXAMPLES: MixMasterExample[] = [
     after: '/audio/mix-master/lionel-richie-after.mp3',
     beforeLabel: 'Mix 3',
     afterLabel: 'Final mix & master',
-    story: 'An acoustic record that was drowning in its own low end. We cleared the mud, pulled the voice forward and let the guitars breathe.',
+    story: 'An acoustic record that was drowning in its own low end. I cleared the mud, pulled the voice forward and let the guitars breathe.',
     work: [
       'Cleared low-end build-up so the guitar and bass stop fighting',
       'Brought the vocal forward with presence, not volume',
@@ -59,7 +59,7 @@ export const MIX_MASTER_EXAMPLES: MixMasterExample[] = [
     after: '/audio/mix-master/space-cadet-after.mp3',
     beforeLabel: "Artist's own mix",
     afterLabel: 'Final mix & master',
-    story: 'Jag sent stems and his own mix. We rebuilt it from the stems so the vocal sits on top and the record opens up wide.',
+    story: 'Jag sent stems and his own mix. I rebuilt it from the stems so the vocal sits on top and the record opens up wide.',
     work: [
       'Full mix from the original stems',
       'Vocal placement and cleanup',

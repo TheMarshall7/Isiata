@@ -3,7 +3,7 @@ import { CONTACT_INQUIRY_EMAIL } from '@/lib/contact/offerings'
 const mailto = (subject: string) => `mailto:${CONTACT_INQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}`
 
 export const SERVICES_HREF = '/services'
-export const BUSINESS_HREF = '/services/business'
+export const BUSINESS_HREF = '/services#offers'
 export const SYSTEM_HREF = '/services/business/artist-business-system'
 
 /** The easiest way in. Swap for a booking/payment link when one exists. */
@@ -18,7 +18,7 @@ export type ServiceOffer = {
   id: string
   name: string
   price: string
-  /** Shown instead of a price when we'd rather talk first. */
+  /** Shown instead of a price when I'd rather talk first. */
   apply?: boolean
   timeline: string
   pitch: string
@@ -160,8 +160,8 @@ export const BUSINESS_OFFERS: ServiceOffer[] = [
     price: '$13,982',
     apply: true,
     timeline: '30 days',
-    pitch: 'The full backend for your music business, built for you.',
-    forWho: 'For artists who already earn or have an audience. 3 builds per quarter.',
+    pitch: 'I build the whole business behind your music, for you.',
+    forWho: 'For artists who already earn or have an audience. I take 3 builds per quarter.',
     includes: [
       'Revenue-leak audit and a written 90-day roadmap',
       'Brand identity and full brand doc',
@@ -184,7 +184,7 @@ export const BUSINESS_OFFERS: ServiceOffer[] = [
 export const COHORT = {
   id: 'cohort',
   name: 'Cohort',
-  timeline: '4 weeks · starts January',
+  timeline: '4 weeks · next round date to be set',
   pitch: 'The same system, built with you in a group.',
   includes: [
     'Weekly live teaching',
@@ -195,8 +195,8 @@ export const COHORT = {
     { name: 'Standard', price: '$1,500', detail: 'Everything above.' },
     { name: 'Plus', price: '$2,500', detail: 'Adds a personal review of your pages and a one-to-one check-in. About 8 spots.' },
   ],
-  cta: 'Join the January cohort',
-  href: mailto('Cohort (January)'),
+  cta: 'Join the waitlist',
+  href: mailto('Cohort waitlist'),
 }
 
 export const SERVICE_TERMS = {
@@ -208,7 +208,6 @@ export const SERVICE_TERMS = {
   music: ['2 revision rounds per song.'],
   business: [
     '2 revision rounds.',
-    'A delivery credit if I miss the agreed date: $500 a week, capped at $2,000.',
     "A 30-day fix window for anything that doesn't work as described.",
   ],
 }

@@ -152,7 +152,7 @@ export function Footer() {
           </div>
 
           <div className="border-b border-[#d8aa67]/15 p-8 md:border-b-0 md:border-r md:p-10 lg:p-12">
-            <ColumnHeading>About</ColumnHeading>
+            <ColumnHeading>Isiata</ColumnHeading>
             <ul className="space-y-4">
               {FOOTER_LINKS.about.map((link) => (
                 <li key={link.href}>
@@ -176,11 +176,7 @@ export function Footer() {
           <div className="p-8 md:p-10 lg:p-12">
             <ColumnHeading>Stay Close</ColumnHeading>
             <p className="text-sm leading-relaxed text-[#b8a890]/85">
-              New releases.
-              <br />
-              Private offerings.
-              <br />
-              First access.
+              {SITE_CONFIG.signupPromise}
             </p>
           </div>
         </div>
@@ -189,13 +185,13 @@ export function Footer() {
         <div
           ref={brandRef}
           className={cn(
-            'footer-brand-reveal relative flex flex-col items-center overflow-hidden px-8 py-20 text-center md:py-28',
+            'footer-brand-reveal relative flex flex-col items-center overflow-hidden px-8 py-20 text-center md:py-20',
             brandVisible && 'is-visible'
           )}
         >
           <div aria-hidden className="pointer-events-none absolute inset-0">
             <img
-              src="/brand/overlays/footer-brand.png"
+              src="/brand/overlays/footer-brand.webp"
               alt=""
               className="h-full w-full object-cover object-center opacity-80 mix-blend-screen"
             />
@@ -210,7 +206,7 @@ export function Footer() {
               className="-translate-y-5 mb-6 h-10 w-auto object-contain opacity-70 md:h-12"
             />
             <p
-              className="text-shine-in translate-x-[5px] font-display text-4xl font-normal uppercase tracking-[0.42em] text-[#ece3d7] gradient-text-gold sm:text-5xl md:text-6xl md:tracking-[0.48em]"
+              className="text-shine-in translate-x-[5px] font-display text-3xl font-normal uppercase tracking-[0.42em] text-[#ece3d7] gradient-text-gold sm:text-4xl md:text-5xl md:tracking-[0.48em]"
               style={{ '--shine-delay': '0.25s' } as CSSProperties}
             >
               ISIATA
@@ -218,7 +214,7 @@ export function Footer() {
             <div className="mt-8 flex w-full max-w-md items-center gap-4">
               <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#d8aa67]/40" />
               <p className="shrink-0 text-[10px] uppercase tracking-[0.32em] text-[#9a8b74]">
-                {(['Music', 'Artifacts', 'Systems'] as const).map((word, i) => {
+                {(['Music', 'Instruments', 'Artist worlds'] as const).map((word, i) => {
                   const delay = `${1.05 + i * 0.48}s`
                   return (
                     <span
@@ -237,7 +233,7 @@ export function Footer() {
         </div>
 
         {/* Copyright */}
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-[#d8aa67]/15 px-8 py-6 text-[10px] uppercase tracking-[0.22em] text-[#7a6f5f] md:flex-row md:px-12">
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-[#d8aa67]/15 px-8 py-6 text-[10px] uppercase tracking-[0.22em] text-[#a59880] md:flex-row md:px-12">
           <span className="font-display tracking-[0.2em]">
             © {new Date().getFullYear()} ISIATA
           </span>

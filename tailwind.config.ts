@@ -21,6 +21,10 @@ const config: Config = {
         gold: { DEFAULT: '#ece3d7', light: '#f7f2ea', deep: '#d4c8b8' }, // brand cream gold
         ethereal: '#ece3d7',
       },
+      // Text only: the darker zinc greys are too dim to read on near-black.
+      textColor: {
+        zinc: { 500: '#a3a3ac', 600: '#93939c', 700: '#7d7d86' },
+      },
       fontFamily: {
         sans: ['var(--font-isiata)', 'system-ui', 'sans-serif'],
         display: ['var(--font-isiata-wide)', 'system-ui', 'sans-serif'],

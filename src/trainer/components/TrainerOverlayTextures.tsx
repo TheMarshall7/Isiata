@@ -14,7 +14,7 @@ export const TrainerOverlayTextures: React.FC = () => (
       }}
     >
       <img
-        src="/brand/overlays/overlay-4.png"
+        src="/brand/overlays/overlay-4.webp"
         alt=""
         className="block h-auto w-full max-h-[92vh] object-cover object-top opacity-90 mix-blend-screen sm:max-h-none sm:object-contain sm:object-center"
       />
@@ -29,7 +29,7 @@ export const TrainerOverlayTextures: React.FC = () => (
       }}
     >
       <img
-        src="/brand/overlays/overlay-4.png"
+        src="/brand/overlays/overlay-4.webp"
         alt=""
         className="block h-auto w-full max-h-[92vh] scale-y-[-1] object-cover object-top opacity-90 mix-blend-screen sm:max-h-none sm:object-contain sm:object-center"
       />

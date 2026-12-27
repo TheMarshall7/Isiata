@@ -18,20 +18,6 @@ import {
 
 const PLUGINS_SEE_ALL = { href: PLUGINS_HREF, label: 'See all plugins' }
 
-function ComingSoon() {
-  return (
-    <div className="text-center py-24">
-      <iconify-icon
-        icon="solar:diskette-linear"
-        width="64"
-        height="64"
-        className="text-zinc-700 mx-auto mb-6"
-      />
-      <p className="text-zinc-500 text-lg">Coming Soon</p>
-    </div>
-  )
-}
-
 function CatalogContent({ activeTab }: { activeTab: ToolCategoryId }) {
   if (activeTab === 'all') {
     const groups = getCatalogGroups()
@@ -50,7 +36,6 @@ function CatalogContent({ activeTab }: { activeTab: ToolCategoryId }) {
   }
 
   const items = getCatalogByCategory(activeTab)
-  if (items.length === 0) return <ComingSoon />
 
   return <ToolCatalogGrid items={items} seeAll={activeTab === 'plugins' ? PLUGINS_SEE_ALL : undefined} />
 }
@@ -88,7 +73,7 @@ export default function ToolsPage() {
               className="reveal-media relative w-full max-w-[min(100%,36rem)] max-h-[min(64svh,36rem)] mx-auto lg:mx-0 lg:ml-auto flex items-center justify-center overflow-hidden bg-transparent"
             >
               <img
-                src="/tools/sample-packs-hero.png"
+                src="/tools/sample-packs-hero.webp"
                 alt="ISIATA sample packs"
                 className="reveal-media-img w-full h-full max-h-[min(64svh,36rem)] object-contain bg-transparent"
               />
@@ -115,12 +100,12 @@ export default function ToolsPage() {
         </JewelHScroll>
       </Container>
 
-      <Container bordered className="py-24">
+      <Container bordered className="py-16">
         <CatalogContent activeTab={activeTab} />
       </Container>
 
       {(activeTab === 'all' || activeTab === 'tools') && (
-        <Container bordered className="pb-24">
+        <Container bordered className="pb-20">
           <Section reveal>
             <Link
               href="/services"
@@ -135,11 +120,11 @@ export default function ToolsPage() {
                     Sound. Systems. Revenue.
                   </h2>
                   <p className="text-sm md:text-base text-zinc-400 leading-relaxed">
-                    One partnership for the sound, the infrastructure behind it, and the way it makes money.
+                    I can build it with you: the sound, the look, the website, and the business behind it.
                   </p>
                 </div>
                 <span className="inline-flex items-center gap-2 text-sm text-zinc-400 group-hover:text-white transition-colors shrink-0">
-                  Explore Systems
+                  Work with me
                   <iconify-icon
                     icon="solar:arrow-right-linear"
                     width="18"

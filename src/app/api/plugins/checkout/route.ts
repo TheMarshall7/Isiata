@@ -40,7 +40,7 @@ export async function POST(request: NextRequest) {
 
   if (!priceId) {
     return NextResponse.json(
-      { error: `${product.name} is not on sale yet. Leave your email on the page and we will let you know.` },
+      { error: `${product.name} is not on sale yet. Leave your email on the page and I will let you know.` },
       { status: 403 }
     )
   }

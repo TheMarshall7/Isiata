@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
 
   const secretKey = getStripeSecretKey()
   if (!secretKey || !getLicensesOnSale(beat).includes(body.license)) {
-    return NextResponse.json({ error: 'This license is not on sale here yet. Email us to get it.' }, { status: 403 })
+    return NextResponse.json({ error: 'This license is not on sale here yet. Email me to get it.' }, { status: 403 })
   }
 
   const license = LICENSES[body.license]

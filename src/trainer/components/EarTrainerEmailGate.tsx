@@ -109,7 +109,7 @@ export const EarTrainerEmailGate: React.FC<EarTrainerEmailGateProps> = ({ onUnlo
             </button>
             {error && <p className="text-xs text-red-400 text-center">{error}</p>}
             <p className="text-[11px] text-zinc-600 text-center leading-relaxed">
-              We&apos;ll email you about Ear Mastery updates. Unsubscribe anytime.
+              I&apos;ll email you about Ear Mastery updates. Unsubscribe anytime.
             </p>
           </form>
         </div>

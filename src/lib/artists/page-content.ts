@@ -1,8 +1,8 @@
-import { CONTACT_BOOKING_HREF } from '@/lib/contact/offerings'
+import { CONTACT_INQUIRY_HREF } from '@/lib/contact/offerings'
 
 /** CTAs scroll to the on-page application form; email stays as the fallback. */
 export const ARTISTS_BOOKING_HREF = '#apply'
-export const ARTISTS_EMAIL_HREF = CONTACT_BOOKING_HREF
+export const ARTISTS_EMAIL_HREF = CONTACT_INQUIRY_HREF
 export const ARTISTS_HERO_CTA_LABEL = 'Book your Artist Business Audit'
 export const ARTISTS_APPLY_LABEL = 'Apply for an Artist Business Audit'
 
@@ -12,7 +12,7 @@ export const ARTISTS_COPY = {
     title: 'Your music career deserves a business behind it.',
     lede: [
       'Turn your music, audience, skills and creative assets into a connected business with products, automated customer journeys and multiple revenue streams.',
-      'We build the brand, digital storefront, product ecosystem and launch infrastructure that helps independent artists generate revenue beyond performing, producing and teaching.',
+      'I build the brand, website, store, products and launch behind your music, so you can earn beyond performing, producing and teaching.',
     ],
     tagline: 'Your artist business. Designed, built and launch-ready in 30 days, then optimized for 30 more.',
   },
@@ -59,17 +59,17 @@ export const ARTISTS_COPY = {
     title: 'Introducing The Artist Business System.',
     body: [
       'A done-for-you business infrastructure built for independent artists, producers and music creatives.',
-      'We bring your brand, products, storefront, audience capture and marketing infrastructure into one connected ecosystem.',
+      'I bring your brand, products, storefront, audience capture and marketing infrastructure into one connected ecosystem.',
       'Instead of hiring a designer, web developer, copywriter, automation specialist and marketing consultant separately, you get one integrated implementation.',
     ],
     split: [
-      'We build it remotely.',
+      'I build it remotely.',
       'You provide your creative assets, direction and approvals.',
-      'We handle the implementation.',
+      'I handle the implementation.',
     ],
   },
   build: {
-    eyebrow: '04. What we build',
+    eyebrow: '04. What I build',
     title: 'Ten components. One connected business.',
     components: [
       {
@@ -100,12 +100,12 @@ export const ARTISTS_COPY = {
         id: 'ecosystem',
         title: 'Product & Offer Ecosystem',
         tagline: 'Turn your creative assets and expertise into structured offers.',
-        body: 'We develop a low-ticket, mid-ticket and premium product ladder with pricing, positioning and checkout infrastructure.',
+        body: 'I develop a low-ticket, mid-ticket and premium product ladder with pricing, positioning and checkout infrastructure.',
       },
       {
         id: 'product',
         title: 'First Digital Product',
-        tagline: 'We build and launch one digital product using your existing creative material.',
+        tagline: 'I build and launch one digital product using your existing creative material.',
         body: '',
         examplesLabel: 'Examples include:',
         examples: [
@@ -131,55 +131,40 @@ export const ARTISTS_COPY = {
       {
         id: 'launch',
         title: 'Done-for-You Launch Month',
-        tagline: 'We prepare your initial launch campaign.',
+        tagline: 'I prepare your initial launch campaign.',
         body: 'Includes launch emails, scheduled communications and 30 days of promotional content scripts.',
       },
       {
         id: 'audit',
         title: 'Revenue Opportunity Audit & Roadmap',
-        tagline: 'We identify opportunities within your existing music business.',
+        tagline: 'I identify opportunities within your existing music business.',
         body: 'Includes an initial 60-minute strategy session and a written 90-day implementation roadmap.',
       },
     ],
   },
-  experience: {
-    eyebrow: '05. The experience',
-    title: 'See what your artist business could look like.',
-    videoPlaceholder: 'Demonstration video coming soon',
-    intro: 'A walkthrough of a demonstration artist business, showing:',
-    items: [
-      "The artist's branded website.",
-      'The digital storefront.',
-      'A live digital product.',
-      'Email capture and automated delivery.',
-      'The customer journey from discovery to purchase.',
-    ],
-    disclaimer:
-      "This is a demonstration of the system's capabilities, not a representation of a completed client result.",
-  },
   additional: {
-    eyebrow: '06. Additional value',
+    eyebrow: '05. Additional value',
     title: 'Three additions to help you launch stronger.',
     items: [
       {
         id: 'support',
         title: '30-Day Post-Launch Optimization',
-        body: 'We review the system weekly and make reasonable adjustments to existing pages, emails and workflows.',
+        body: 'I review the system weekly and make reasonable adjustments to existing pages, emails and workflows.',
       },
       {
         id: 'lead-magnet',
         title: 'Lead Magnet Development',
-        body: 'We create one free downloadable resource, with its opt-in page and automated delivery.',
+        body: 'I create one free downloadable resource, with its opt-in page and automated delivery.',
       },
       {
         id: 'social-audit',
         title: 'Social Media Audit',
-        body: "A direct audit of your content to make sure it points toward your business and offers. If you're selling a sample pack but posting guitar videos, we'll show you what to change.",
+        body: "A direct audit of your content to make sure it points toward your business and offers. If you're selling a sample pack but posting guitar videos, I'll show you what to change.",
       },
     ],
   },
   implementation: {
-    eyebrow: '07. Implementation',
+    eyebrow: '06. Implementation',
     title: 'From scattered creative assets to a functioning business in 30 days.',
     subtitle: 'Then 30 more days of optimization while it runs. Sixty days from kickoff to fully tuned.',
     weeks: [
@@ -187,37 +172,37 @@ export const ARTISTS_COPY = {
         id: 'w1',
         label: 'Week 1',
         title: 'Strategy & Identity',
-        body: 'We establish your positioning, brand direction, commercial opportunities and visual identity.',
+        body: 'I establish your positioning, brand direction, commercial opportunities and visual identity.',
       },
       {
         id: 'w2',
         label: 'Week 2',
         title: 'Infrastructure & Storefront',
-        body: 'We build your website, store, email capture and customer journey.',
+        body: 'I build your website, store, email capture and customer journey.',
       },
       {
         id: 'w3',
         label: 'Week 3',
         title: 'Products & Offers',
-        body: 'We package your first digital product, develop your product ladder and complete your sales messaging.',
+        body: 'I package your first digital product, develop your product ladder and complete your sales messaging.',
       },
       {
         id: 'w4',
         label: 'Week 4',
         title: 'Launch Preparation',
-        body: 'We test the infrastructure, prepare launch communications, finalize the content system and bring everything live.',
+        body: 'I test the infrastructure, prepare launch communications, finalize the content system and bring everything live.',
       },
       {
         id: 'optimize',
         label: 'Days 31–60',
         title: 'Post-Launch Optimization',
-        body: 'Your business is live. We review it weekly and refine pages, emails and workflows based on how real customers move through it.',
+        body: 'Your business is live. I review it weekly and refine pages, emails and workflows based on how real customers move through it.',
       },
     ],
     note: 'The timeline begins once onboarding materials, required access and initial payment have been received.',
   },
   bonuses: {
-    eyebrow: '08. The bonuses',
+    eyebrow: '07. The bonuses',
     title: 'Included in your implementation:',
     items: [
       '30 days of post-launch optimization.',
@@ -227,18 +212,18 @@ export const ARTISTS_COPY = {
     note: 'Everything is designed to work together as part of the same business ecosystem.',
   },
   investment: {
-    eyebrow: '10. The investment',
+    eyebrow: '09. The investment',
     title: 'Stop building disconnected pieces. Build the business behind your music.',
     name: 'The Artist Business System',
     price: '$13,982 USD',
     optionsLabel: 'Payment options:',
     options: ['Two payments of $6,991.', '$12,982 paid in full, saving $1,000.'],
     capacity:
-      'We accept three new implementation projects per quarter to maintain the quality and attention required for each build.',
+      'I accept three new implementation projects per quarter to maintain the quality and attention required for each build.',
     secured: 'Your implementation slot is secured once the initial payment is received.',
   },
   fit: {
-    eyebrow: '09. Who this is for',
+    eyebrow: '08. Who this is for',
     title: 'This is for artists who are ready to operate differently.',
     lead: 'The Artist Business System is designed for:',
     for: [
@@ -256,9 +241,9 @@ export const ARTISTS_COPY = {
   closing: {
     eyebrow: 'Your next move',
     title: 'Your music career has already created the raw material.',
-    subtitle: "Let's build the business that brings it together.",
+    subtitle: "Let’s build the business that brings it together.",
     heading: 'Book an Artist Business Audit.',
-    body: "We'll review your current brand, audience, products and revenue opportunities, then determine whether The Artist Business System is the right implementation for you.",
+    body: "I'll review your current brand, audience, products and revenue opportunities, then determine whether The Artist Business System is the right implementation for you.",
     capacity: 'Three implementation slots available per quarter.',
     disclaimer:
       'The Artist Business System provides business infrastructure, product development and launch implementation. Revenue, customer acquisition and audience growth depend on market conditions and client participation and are not guaranteed.',

@@ -28,9 +28,9 @@ import {
 
 export const metadata: Metadata = buildPageMetadata(SEO_PAGES.systems)
 
-const sectionBorder = 'py-24 md:py-32 border-t border-[#d8aa67]/15'
+const sectionBorder = 'py-16 md:py-24 border-t border-[#d8aa67]/15'
 const eyebrow = 'text-xs font-semibold uppercase tracking-widest text-[#d8aa67]/80 mb-4'
-const h2 = 'text-2xl md:text-4xl font-display uppercase tracking-normal text-gold mb-6 max-w-4xl leading-[1.15]'
+const h2 = 'text-2xl md:text-3xl font-display uppercase tracking-normal text-gold mb-6 max-w-4xl leading-[1.15]'
 const bodyText = 'text-base font-light text-zinc-400 leading-[1.8] max-w-2xl'
 
 const ADDITIONAL_ICONS: Record<string, string> = {
@@ -152,7 +152,7 @@ export default function SystemsPage() {
         </Section>
       </Container>
 
-      {/* 04 What we build */}
+      {/* 04 What I build */}
       <div className="abs-section-indigo">
         <Container bordered className={sectionBorder}>
           <Section reveal>
@@ -164,56 +164,16 @@ export default function SystemsPage() {
         </Container>
       </div>
 
-      {/* 05 Experience */}
-      <div className="abs-section-gold">
-      <Container bordered className={sectionBorder}>
-        <Section reveal>
-          <p className={eyebrow}>{c.experience.eyebrow}</p>
-          <h2 className={`${h2} mb-12`}>{c.experience.title}</h2>
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-8 items-center">
-            {/* INSERT DEMONSTRATION VIDEO HERE */}
-            <div
-              role="img"
-              aria-label={c.experience.videoPlaceholder}
-              className="abs-panel abs-frame relative flex aspect-video w-full items-center justify-center overflow-hidden"
-            >
-              <div aria-hidden className="abs-hero-glow absolute inset-0" />
-              <div className="relative flex flex-col items-center gap-4">
-                <span className="flex h-16 w-16 items-center justify-center rounded-full border border-[#d8aa67]/60 bg-black/40">
-                  <iconify-icon icon="solar:play-bold" width="22" height="22" className="text-[#f0c681] ml-1" />
-                </span>
-                <p className="text-xs uppercase tracking-widest text-zinc-400">{c.experience.videoPlaceholder}</p>
-              </div>
-            </div>
-            <div>
-              <p className="text-sm text-zinc-400 mb-5">{c.experience.intro}</p>
-              <ol className="space-y-3">
-                {c.experience.items.map((item, i) => (
-                  <li key={item} className="flex items-center gap-4">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#2D516C] bg-[#1B2232]/60 font-mono text-[11px] text-[#9cc3df]">
-                      {i + 1}
-                    </span>
-                    <span className="text-sm text-zinc-200">{item}</span>
-                  </li>
-                ))}
-              </ol>
-              <p className="mt-6 text-xs text-zinc-600 leading-relaxed">{c.experience.disclaimer}</p>
-            </div>
-          </div>
-        </Section>
-      </Container>
-      </div>
-
       {/* Testimonials */}
       <Container bordered className={sectionBorder}>
         <Section reveal>
           <p className={eyebrow}>In their words</p>
-          <h2 className={`${h2} mb-12`}>Artists who have worked with Isiata.</h2>
+          <h2 className={`${h2} mb-12`}>Artists I have worked with.</h2>
           <Testimonials />
         </Section>
       </Container>
 
-      {/* 06 Additional value */}
+      {/* 05 Additional value */}
       <div className="abs-section-ember">
       <Container bordered className={sectionBorder}>
         <Section reveal>
@@ -238,7 +198,7 @@ export default function SystemsPage() {
       </Container>
       </div>
 
-      {/* 07 Implementation */}
+      {/* 06 Implementation */}
       <div className="abs-section-indigo">
         <Container bordered className={sectionBorder}>
           <Section reveal>
@@ -251,7 +211,7 @@ export default function SystemsPage() {
         </Container>
       </div>
 
-      {/* 08 Bonuses */}
+      {/* 07 Bonuses */}
       <div className="abs-section-gold">
       <Container bordered className={sectionBorder}>
         <Section reveal>
@@ -288,7 +248,7 @@ export default function SystemsPage() {
       </Container>
       </div>
 
-      {/* 09 Fit */}
+      {/* 08 Fit */}
       <div id="fit" className="scroll-mt-24">
         <Container bordered className={sectionBorder}>
           <Section reveal>
@@ -333,7 +293,7 @@ export default function SystemsPage() {
         </Container>
       </div>
 
-      {/* 10 Investment */}
+      {/* 09 Investment */}
       <Container bordered className={sectionBorder}>
         <Section reveal>
           <p className={eyebrow}>{c.investment.eyebrow}</p>
@@ -346,7 +306,7 @@ export default function SystemsPage() {
       <div id="abs-closing" className="relative overflow-hidden">
         <div aria-hidden className="pointer-events-none absolute inset-0">
           <img
-            src="/brand/overlays/molten-gold-marble-frame.png"
+            src="/brand/overlays/molten-gold-marble-frame.webp"
             alt=""
             className="h-full w-full object-cover opacity-60 mix-blend-screen"
           />
@@ -357,7 +317,7 @@ export default function SystemsPage() {
           <Section reveal>
             <div id="apply" className="mx-auto max-w-3xl scroll-mt-24 text-center">
               <p className={eyebrow}>{c.closing.eyebrow}</p>
-              <h2 className="text-2xl md:text-4xl font-display uppercase tracking-normal gradient-text-gold mb-4 leading-[1.15]">
+              <h2 className="text-2xl md:text-3xl font-display uppercase tracking-normal gradient-text-gold mb-4 leading-[1.15]">
                 {c.closing.title}
               </h2>
               <p className="text-xl md:text-2xl text-[#d5c8b8] font-light mb-12">{c.closing.subtitle}</p>

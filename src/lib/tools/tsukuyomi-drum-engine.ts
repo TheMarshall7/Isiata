@@ -15,7 +15,8 @@ export const TSUKUYOMI_CHECKOUT_API_HREF = '/api/tsukuyomi/checkout'
 export const TSUKUYOMI_DRUM_ENGINE = {
   title: 'Tsukuyomi Drum Engine',
   label: 'Drum Instrument / Plugin',
-  version: 'Beta 2',
+  /** The one status shown everywhere until it goes on sale. */
+  version: 'In beta',
   description:
     'Sixteen pads. A sequencer that breathes. Mix, character, and finish, all in one window. Load a sound, build a groove, leave with a drum track.',
   heroLines: ['Make the beat.', 'Shape the kit.', 'Finish the drums.'],

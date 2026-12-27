@@ -26,7 +26,7 @@ const fusedButtonClass =
 
 export function EmailCapture({
   source,
-  placeholder = 'PRODUCER@EMAIL.COM',
+  placeholder = 'EMAIL',
   buttonLabel = 'Subscribe',
   className,
   shellClassName,
@@ -73,7 +73,7 @@ export function EmailCapture({
       setName('')
       setShowNameField(false)
     } catch {
-      setError('Failed to subscribe. Please try again.')
+      setError('That did not go through. Please try again in a minute.')
     } finally {
       setLoading(false)
     }
@@ -82,7 +82,7 @@ export function EmailCapture({
   if (success) {
     return (
       <p className="text-[11px] uppercase tracking-[0.24em] text-[#d8c3a4]">
-        Thank you for subscribing.
+        You’re on the list.
       </p>
     )
   }

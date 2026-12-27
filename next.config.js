@@ -21,6 +21,15 @@ const nextConfig = {
       { source: '/systems/:path+', destination: system, permanent: true },
       { source: '/mix-master', destination: '/services', permanent: true },
       { source: '/services/music', destination: '/services', permanent: true },
+      // Folded into Work with me.
+      { source: '/services/business', destination: '/services#offers', permanent: false },
+      // Retired pages. Temporary redirects, so any of them can come back.
+      { source: '/community', destination: '/#stay-close', permanent: false },
+      { source: '/explore', destination: '/', permanent: false },
+      { source: '/archive', destination: '/objects', permanent: false },
+      // Parked until the plugins are on sale. Remove these two lines to bring them back.
+      { source: '/tools/plugins/bundles/:path*', destination: '/tools/plugins', permanent: false },
+      { source: '/tools/plugins/subscription/:path*', destination: '/tools/plugins', permanent: false },
     ]
   },
   // Unreleased campaign: unlisted and never indexed. Not mentioned in robots.txt on purpose.

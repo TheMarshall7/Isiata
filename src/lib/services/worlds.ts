@@ -1,13 +1,12 @@
 /**
- * Content for the World Building page. No prices or timelines here: every build is
- * tailored, and both are agreed on a call.
+ * Content for the wheel on the Work with me page. Business prices live in content.ts.
  *
  * Adding examples: put the files in /public/worlds/<offer-id>/ and then
  *  - Production: add a song to SONG_JOURNEYS with clips cut from the same moment.
  *  - Mastering: add pairs to MASTERING_EXAMPLES in lib/mix-master/page-content.ts.
  *  - Font Creation: set `image` on each entry in FONT_EXAMPLES.
  *  - Everything else: list files in that offer's `examples`.
- * Until then the page shows "coming soon".
+ * Until then the page leaves the example area out.
  */
 export type WorldId = 'sound' | 'design' | 'business'
 
@@ -86,7 +85,7 @@ export const FONT_EXAMPLES: FontExample[] = [{ name: 'ISIATA', live: true }, { n
 export type ClientSite = {
   name: string
   url: string
-  /** Everything we made for this artist, including work outside the website. */
+  /** Everything I made for this artist, including work outside the website. */
   work: string[]
 }
 

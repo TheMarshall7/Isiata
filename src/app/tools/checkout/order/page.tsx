@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { EmbedFrame } from '@/components/ui/EmbedFrame'
 import { GHL_ORDER_FORM_URL } from '@/lib/constants'
 import { DRUM_BUNDLE_HREF } from '@/lib/tools/drum-bundle'
 
@@ -25,7 +26,9 @@ export default function OrderPage() {
             className="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-white transition-colors"
           >
             <iconify-icon icon="solar:arrow-left-linear" width="16" height="16" />
-            Back to Tsukuyomi Drum Bundle
+            <span>
+              Back<span className="hidden md:inline"> to Tsukuyomi Drum Bundle</span>
+            </span>
           </Link>
 
           <button
@@ -36,17 +39,27 @@ export default function OrderPage() {
             ISIATA
           </button>
 
-          <div className="w-[120px]" aria-hidden />
+          <a
+            href={GHL_ORDER_FORM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Checkout not showing? Open it in a new tab"
+            className="inline-flex items-center gap-2 text-sm text-zinc-500 transition-colors hover:text-white"
+          >
+            <span className="hidden md:inline">Not showing? Open in a new tab</span>
+            <iconify-icon icon="solar:arrow-right-up-linear" width="18" height="18" />
+          </a>
         </div>
       </div>
 
       {/* GHL payment embed — dark surround; form itself is hosted by GoHighLevel */}
       <div className="flex-1 w-full bg-background">
-        <iframe
+        <EmbedFrame
           src={GHL_ORDER_FORM_URL}
-          className="w-full h-[calc(100vh-3.5rem)] min-h-[calc(100vh-3.5rem)] border-0 bg-background"
           title="Checkout"
           allow="payment"
+          loadingText="Loading the secure checkout…"
+          className="h-[calc(100svh-3.5rem)]"
         />
       </div>
     </div>

@@ -22,7 +22,7 @@ export default function BeatsPage() {
         />
         <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.8),transparent_75%)]" />
         <div className="relative flex w-full max-w-3xl flex-col items-center">
-          <h1 className="gradient-text-gold font-display text-4xl uppercase leading-tight md:text-7xl">Beats by ISIATA</h1>
+          <h1 className="gradient-text-gold font-display text-3xl uppercase leading-tight md:text-5xl">Beats by ISIATA</h1>
           <p className="mb-10 mt-6 max-w-md text-lg leading-relaxed text-[#d5c8b8]">
             The first collection is on its way. Leave your email to hear it before anyone else.
           </p>

@@ -50,7 +50,7 @@ function ArtistPhoto({ example, className }: { example: MixMasterExample; classN
     />
   ) : (
     <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[radial-gradient(circle_at_30%_20%,rgba(216,170,103,0.18),transparent_60%)] text-center">
-      <span className="font-display text-6xl uppercase tracking-normal text-gold">{initials(example.artist)}</span>
+      <span className="font-display text-5xl uppercase tracking-normal text-gold">{initials(example.artist)}</span>
       <span className="text-[10px] uppercase tracking-widest text-zinc-600">Artist photo</span>
     </div>
   )
@@ -103,7 +103,7 @@ function ArtistSpotlight({ example, pending }: { example: MixMasterExample; pend
           )}
         </div>
         <p className="mb-5 text-sm font-light leading-relaxed text-zinc-400">{example.story}</p>
-        <p className="mb-2 text-[10px] uppercase tracking-widest text-zinc-600">What we did</p>
+        <p className="mb-2 text-[10px] uppercase tracking-widest text-zinc-600">What I did</p>
         <ul className="mb-6 space-y-2">
           {example.work.map((item) => (
             <li key={item} className="flex items-start gap-2 text-sm font-light text-zinc-300">
@@ -128,7 +128,7 @@ function ArtistSpotlight({ example, pending }: { example: MixMasterExample; pend
               </a>
             ))
           ) : (
-            <span className="text-[10px] uppercase tracking-widest text-zinc-600">Socials coming soon</span>
+            null
           )}
         </div>
       </div>
@@ -514,7 +514,7 @@ function StatCard({ view, active, reduced }: { view: StatView; active: boolean; 
   return (
     <div className="flex flex-col border border-white/10 bg-surface-raised p-5 transition-colors hover:border-[#d8aa67]/30">
       <p className="mb-3 text-[10px] uppercase tracking-widest text-zinc-500">{view.label}</p>
-      <p className="mb-2 flex items-baseline gap-1.5 font-display text-4xl tabular-nums tracking-normal text-gold">
+      <p className="mb-2 flex items-baseline gap-1.5 font-display text-3xl tabular-nums tracking-normal text-gold">
         {active ? (
           <>
             {view.format(shown)[0]}
@@ -857,7 +857,7 @@ export function TransformationStudio({ examples }: { examples: MixMasterExample[
         </div>
         <p className="mb-1 font-display text-xl uppercase tracking-normal text-[#f3ede3]">Can you tell?</p>
         <p className="mb-5 text-xs font-light leading-relaxed text-[#b8a890]/85">
-          We play one version at random. You call it. Most people get it right every time.
+          I play one version at random. You call it. Most people get it right every time.
         </p>
 
         {pending ? (

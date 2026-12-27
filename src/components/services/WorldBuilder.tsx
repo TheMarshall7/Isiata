@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { TransformationStudio } from '@/components/mix-master/TransformationStudio'
-import { EmptySlot, FontShowcase, GalleryShowcase, JourneyShowcase } from '@/components/services/Showcases'
+import { FontShowcase, GalleryShowcase, JourneyShowcase } from '@/components/services/Showcases'
 import { SiteShowcase } from '@/components/services/SiteShowcase'
 import { WorldWheel } from '@/components/services/WorldWheel'
 import { CONTACT_INQUIRY_EMAIL } from '@/lib/contact/offerings'
@@ -11,15 +11,7 @@ import { CLIENT_SITES, FONT_EXAMPLES, SONG_JOURNEYS, WORLDS, type World, type Wo
 import { cn } from '@/lib/utils'
 
 function Examples({ offer }: { offer: WorldOffer }) {
-  if (!offer.examples.length) {
-    return (
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        {[0, 1, 2].map((i) => (
-          <EmptySlot key={i} icon={offer.icon} label="Examples coming soon" className="aspect-[4/3]" />
-        ))}
-      </div>
-    )
-  }
+  if (!offer.examples.length) return null
 
   const label = (ex: WorldExample) => (
     <span className="block p-4">
@@ -56,9 +48,9 @@ const SHOWCASE_TITLES = {
   journey: 'From vocal idea to full production',
   mix: 'Hear the difference',
   master: 'Master: before and after',
-  fonts: 'Fonts we have made',
+  fonts: 'Fonts I have made',
   gallery: 'Identity work',
-  sites: 'Artists we have built for',
+  sites: 'Artists I have built for',
 }
 
 function Showcase({ offer }: { offer: WorldOffer }) {
@@ -68,11 +60,7 @@ function Showcase({ offer }: { offer: WorldOffer }) {
     case 'mix':
       return <TransformationStudio examples={MIX_MASTER_EXAMPLES} />
     case 'master':
-      return MASTERING_EXAMPLES.length ? (
-        <TransformationStudio examples={MASTERING_EXAMPLES} />
-      ) : (
-        <EmptySlot icon={offer.icon} label="Mastering before and after coming soon" className="min-h-[16rem]" />
-      )
+      return <TransformationStudio examples={MASTERING_EXAMPLES} />
     case 'gallery':
       return <GalleryShowcase examples={offer.examples} />
     case 'sites':
@@ -82,6 +70,12 @@ function Showcase({ offer }: { offer: WorldOffer }) {
     default:
       return <Examples offer={offer} />
   }
+}
+
+/** The example area stays off the page until there is something real to show. */
+function hasExamples(offer: WorldOffer) {
+  if (offer.showcase === 'master') return MASTERING_EXAMPLES.length > 0
+  return Boolean(offer.showcase) || offer.examples.length > 0
 }
 
 function WorldPanel({ world }: { world: World }) {
@@ -99,7 +93,7 @@ function WorldPanel({ world }: { world: World }) {
 
       <div className="relative p-5 sm:p-8 md:p-12">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="mb-4 font-display text-3xl uppercase tracking-normal text-gold sm:text-5xl md:text-7xl">{world.name}</h2>
+          <h2 className="mb-4 font-display text-3xl uppercase tracking-normal text-gold sm:text-4xl md:text-5xl">{world.name}</h2>
           <p className="text-sm font-light leading-relaxed text-[#d5c8b8] md:text-base">{world.line}</p>
         </div>
 
@@ -159,17 +153,17 @@ function WorldPanel({ world }: { world: World }) {
             </div>
           )}
 
-          <div className="mt-10">
+          {hasExamples(offer) && <div className="mt-10">
             <p className="mb-4 text-center font-spaced text-[10px] uppercase tracking-[0.28em] text-[#d8c3a4]">
               {offer.showcase ? SHOWCASE_TITLES[offer.showcase] : 'Examples'}
             </p>
             <Showcase offer={offer} />
             {offer.showcase && offer.showcase !== 'gallery' && offer.examples.length > 0 && <Examples offer={offer} />}
-          </div>
+          </div>}
 
           <div className="mt-10 text-center">
             <a href={`mailto:${CONTACT_INQUIRY_EMAIL}?subject=${subject}`} className="btn-primary cta-sheen">
-              Talk to us about {offer.name}
+              Talk to me about {offer.name}
               <iconify-icon icon="solar:arrow-right-linear" width="18" height="18" />
             </a>
           </div>

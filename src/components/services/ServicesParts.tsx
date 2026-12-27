@@ -123,7 +123,7 @@ export function TeardownCta({ title = 'Not sure where to start?' }: { title?: st
       <div className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1fr)_auto]">
         <div>
           <p className="mb-3 font-spaced text-[10px] uppercase tracking-[0.28em] text-[#d8c3a4]">Paid Teardown · {TEARDOWN.price}</p>
-          <h2 className="mb-4 font-display text-3xl uppercase tracking-normal text-white gradient-text md:text-4xl">{title}</h2>
+          <h2 className="mb-4 font-display text-3xl uppercase tracking-normal text-white gradient-text md:text-3xl">{title}</h2>
           <p className="max-w-2xl text-sm leading-relaxed text-zinc-400">{TEARDOWN.line}</p>
         </div>
         <a href={TEARDOWN.href} className="btn-primary cta-sheen w-fit">

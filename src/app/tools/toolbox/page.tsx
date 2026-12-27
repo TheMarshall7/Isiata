@@ -480,7 +480,7 @@ export default function ToolboxPage() {
               className="relative mx-auto w-full max-w-[min(100%,24rem)] lg:max-w-[26rem] lg:justify-self-end"
             >
               <img
-                src="/brand/producer-toolbox.png"
+                src="/brand/producer-toolbox.webp"
                 alt="Producer Toolbox"
                 className="h-auto w-full object-contain drop-shadow-[0_0_40px_rgba(216,170,103,0.18)]"
               />

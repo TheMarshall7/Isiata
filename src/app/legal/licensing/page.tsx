@@ -9,9 +9,9 @@ export const metadata: Metadata = buildPageMetadata(SEO_PAGES.legalLicensing)
 
 export default function LicensingPage() {
   return (
-    <Container bordered className="pt-44 pb-24">
+    <Container bordered className="pt-32 pb-20">
       <Section reveal>
-        <h1 className="text-5xl md:text-6xl font-display uppercase tracking-normal text-gold mb-12">
+        <h1 className="text-4xl md:text-5xl font-display uppercase tracking-normal text-gold mb-12">
           Licensing
         </h1>
         <div className="max-w-2xl space-y-8 text-zinc-400 leading-relaxed">

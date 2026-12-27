@@ -4,12 +4,12 @@ import { TSUKUYOMI_DRUM_ENGINE, TSUKUYOMI_DRUM_ENGINE_HREF } from '@/lib/tools/t
 
 export default function TsukuyomiCheckoutSuccessPage() {
   return (
-    <Container className="pt-32 pb-24 md:pt-40 md:pb-32">
+    <Container className="pt-32 pb-20 md:pt-40 md:pb-32">
       <div className="mx-auto max-w-xl text-center">
         <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500">
           {TSUKUYOMI_DRUM_ENGINE.title}
         </p>
-        <h1 className="mb-4 font-display text-4xl uppercase tracking-normal text-gold md:text-5xl">
+        <h1 className="mb-4 font-display text-3xl uppercase tracking-normal text-gold md:text-4xl">
           Payment received
         </h1>
         <p className="mb-8 text-sm leading-relaxed text-zinc-400 md:text-base">

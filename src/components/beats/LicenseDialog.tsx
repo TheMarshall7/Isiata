@@ -54,11 +54,15 @@ export function LicenseDialog({ beat, license, onLicense, onSale, onClose }: Pro
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ beat: beat.slug, license, artist, terms: BEAT_TERMS_VERSION }),
       })
-      const data = await res.json()
-      if (!res.ok || !data.url) throw new Error(data.error)
-      window.location.href = data.url
-    } catch (err) {
-      setError((err as Error).message || 'Could not start checkout. Try again in a moment.')
+      const data = (await res.json().catch(() => ({}))) as { url?: string; error?: string }
+      if (res.ok && data.url) {
+        window.location.href = data.url
+        return
+      }
+      setError(data.error || 'Could not start checkout. Try again in a moment.')
+      setBusy(false)
+    } catch {
+      setError('Could not reach checkout. Check your connection and try again.')
       setBusy(false)
     }
   }
@@ -162,7 +166,7 @@ export function LicenseDialog({ beat, license, onLicense, onSale, onClose }: Pro
               <Link href="/legal/licensing#beats" target="_blank" className="text-[#f0c681] underline underline-offset-4 hover:text-white">
                 license terms
               </Link>
-              . ISIATA keeps ownership of the beat and 50% of the songwriting.
+              . ISIATA keeps ownership of the beat and 50% of the songwriting and publishing.
             </span>
           </label>
 
@@ -182,7 +186,7 @@ export function LicenseDialog({ beat, license, onLicense, onSale, onClose }: Pro
           <p className="mt-4 text-sm leading-relaxed text-[#9a8b74]">
             {canPay
               ? 'Pay securely through Stripe. Your files are ready to download right after.'
-              : 'This opens an email to us with the details filled in.'}
+              : 'This opens an email to me with the details filled in.'}
           </p>
         </form>
       </div>

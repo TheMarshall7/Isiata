@@ -198,7 +198,7 @@ export function PlatformRisk() {
       <div className="mt-4 flex flex-wrap items-end justify-between gap-4" aria-live="polite">
         <div>
           <p className="text-[10px] uppercase tracking-widest text-zinc-500">Fans you can still reach</p>
-          <p className={`text-4xl font-light tabular-nums transition-colors ${reach < 50 ? 'text-[#ff8a7a]' : 'text-white'}`}>
+          <p className={`text-3xl font-light tabular-nums transition-colors ${reach < 50 ? 'text-[#ff8a7a]' : 'text-white'}`}>
             {reach}%
           </p>
         </div>
@@ -411,7 +411,7 @@ export function AssetSelector() {
 
       <div className="abs-panel abs-panel-glow p-6 md:p-8 lg:sticky lg:top-28" aria-live="polite">
         <p className="text-xs uppercase tracking-widest text-zinc-500 mb-3">Revenue streams you could package</p>
-        <p className="text-6xl md:text-7xl font-light text-white tabular-nums">
+        <p className="text-5xl md:text-5xl font-light text-white tabular-nums">
           <span key={count} className={count > 0 ? 'abs-count-bump' : undefined}>
             {Math.round(shownCount)}
           </span>
@@ -439,7 +439,7 @@ export function AssetSelector() {
           {count === 0
             ? 'Select what you already have.'
             : count < 3
-              ? 'A solid starting point. We help you package these into your first offers.'
+              ? 'A solid starting point. I help you package these into your first offers.'
               : 'You already have the raw material. The missing piece is the system that connects it.'}
         </p>
       </div>
@@ -592,7 +592,7 @@ export function InvestmentCard({ ctaLabel }: { ctaLabel: string }) {
             <div className="mt-6 min-h-[110px]" aria-live="polite">
               {full ? (
                 <>
-                  <p className="text-5xl md:text-6xl font-light text-white tabular-nums">
+                  <p className="text-4xl md:text-5xl font-light text-white tabular-nums">
                     {usd.format(ARTIST_BUSINESS_PAID_IN_FULL)}
                   </p>
                   <p className="mt-2 text-sm text-zinc-400">
@@ -602,7 +602,7 @@ export function InvestmentCard({ ctaLabel }: { ctaLabel: string }) {
                 </>
               ) : (
                 <>
-                  <p className="text-5xl md:text-6xl font-light text-white tabular-nums">
+                  <p className="text-4xl md:text-5xl font-light text-white tabular-nums">
                     <span className="text-3xl text-zinc-500 mr-1">2 ×</span>
                     {usd.format(ARTIST_BUSINESS_INVESTMENT / 2)}
                   </p>
@@ -615,7 +615,7 @@ export function InvestmentCard({ ctaLabel }: { ctaLabel: string }) {
               {[
                 { v: '10', l: 'Components' },
                 { v: '3', l: 'Bonuses' },
-                { v: '60', l: 'Days with us' },
+                { v: '60', l: 'Days with me' },
               ].map((s) => (
                 <div key={s.l} className="rounded-lg border border-white/10 bg-black/30 py-3">
                   <p className="text-2xl font-light text-white">{s.v}</p>
@@ -854,7 +854,7 @@ export function FitCheck({ ctaLabel }: { ctaLabel: string }) {
             <>
               <p className="text-xl text-white mb-2">You may be close.</p>
               <p className="text-sm text-zinc-400 mb-6">
-                Apply anyway and we&apos;ll tell you honestly whether now is the right time.
+                Apply anyway and I&apos;ll tell you honestly whether now is the right time.
               </p>
               <Link href={ARTISTS_BOOKING_HREF} className="btn-secondary">
                 Apply anyway

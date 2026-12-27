@@ -11,9 +11,9 @@ import { SEO_PAGES } from '@/lib/seo/pages'
 export const metadata: Metadata = buildPageMetadata(SEO_PAGES.contactBooking)
 
 const WHAT_TO_EXPECT = [
-  { icon: 'solar:clock-circle-linear', text: 'Confirmation within 24 hours' },
-  { icon: 'solar:lock-password-linear', text: 'Confidential and professional' },
-  { icon: 'solar:calendar-mark-linear', text: 'Easy reschedule if needed' },
+  { icon: 'solar:clock-circle-linear', text: 'A confirmation by email' },
+  { icon: 'solar:lock-password-linear', text: 'Whatever you share stays between us' },
+  { icon: 'solar:calendar-mark-linear', text: 'Reschedule if something comes up' },
 ]
 
 const TESTIMONIALS = [
@@ -27,12 +27,6 @@ const TESTIMONIALS = [
     avatar: 'https://storage.googleapis.com/msgsndr/F1J2yvd2AUT4owDs9EPl/media/67dcfc120a7728534876c64b.png',
     screenshot: 'https://storage.googleapis.com/msgsndr/F1J2yvd2AUT4owDs9EPl/media/67dcfc1276f60c1083fd0333.png',
   },
-]
-
-const TRUST_SIGNALS = [
-  { value: '50+', label: 'Sessions Delivered' },
-  { value: '100%', label: 'Response Rate' },
-  { value: '24h', label: 'Avg. Response' },
 ]
 
 export default function BookingPage() {
@@ -50,26 +44,13 @@ export default function BookingPage() {
 
       <Container bordered className="pb-8">
         <Section reveal>
-          <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-3 py-1.5 rounded-full mb-6">
-            <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
-            <span className="text-xs text-zinc-400">Limited availability this month</span>
-          </div>
-
-          <h1 className="text-5xl md:text-6xl font-display uppercase tracking-normal text-gold mb-4">
-            Secure Your Session
+          <h1 className="text-4xl md:text-5xl font-display uppercase tracking-normal text-gold mb-4">
+            Book a call
           </h1>
           <p className="text-lg text-zinc-400 max-w-2xl mb-8">
-            Select your preferred time below. Sessions fill quickly. Book now to lock in your spot.
+            Pick a time that suits you. Tell me what you are making and I will tell you honestly how I can help.
           </p>
 
-          <div className="grid grid-cols-3 gap-4 max-w-md">
-            {TRUST_SIGNALS.map((signal) => (
-              <div key={signal.label} className="text-center">
-                <p className="text-2xl font-semibold text-white">{signal.value}</p>
-                <p className="text-[11px] text-zinc-500 uppercase tracking-wider">{signal.label}</p>
-              </div>
-            ))}
-          </div>
         </Section>
       </Container>
 
@@ -147,7 +128,7 @@ export default function BookingPage() {
                     <span className="w-6 h-6 flex items-center justify-center bg-white/10 rounded-full text-xs text-white shrink-0">3</span>
                     <div>
                       <p className="text-sm text-white font-medium">Get confirmed</p>
-                      <p className="text-xs text-zinc-500">Receive calendar invite within 24h</p>
+                      <p className="text-xs text-zinc-500">The invite comes to your email</p>
                     </div>
                   </li>
                 </ol>
@@ -175,7 +156,7 @@ export default function BookingPage() {
 
       <Container bordered className="py-16">
         <Section reveal>
-          <h3 className="text-xs font-semibold uppercase tracking-widest text-zinc-600 mb-8 text-center">What Artists Are Saying</h3>
+          <h3 className="text-xs font-semibold uppercase tracking-widest text-zinc-600 mb-8 text-center">What artists say</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {TESTIMONIALS.map((testimonial) => (
               <div key={testimonial.name} className="border border-white/10 bg-surface-raised depth-shadow p-6 rounded-lg">
@@ -215,22 +196,6 @@ export default function BookingPage() {
         </div>
       </Container>
 
-      <Container bordered className="py-8 border-t border-[#d8aa67]/15">
-        <div className="flex flex-wrap justify-center gap-8 text-center">
-          <div className="flex items-center gap-2 text-sm text-zinc-500">
-            <iconify-icon icon="solar:shield-check-linear" width="18" height="18" />
-            <span>Secure booking</span>
-          </div>
-          <div className="flex items-center gap-2 text-sm text-zinc-500">
-            <iconify-icon icon="solar:calendar-linear" width="18" height="18" />
-            <span>Free to reschedule</span>
-          </div>
-          <div className="flex items-center gap-2 text-sm text-zinc-500">
-            <iconify-icon icon="solar:chat-round-check-linear" width="18" height="18" />
-            <span>Quick confirmation</span>
-          </div>
-        </div>
-      </Container>
     </>
   )
 }

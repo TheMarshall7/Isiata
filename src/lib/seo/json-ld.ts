@@ -8,8 +8,7 @@ export function organizationSchema() {
     name: SITE_CONFIG.name,
     url: siteUrl,
     logo: ISIATA_LOGO_URL,
-    description:
-      'An artist led creative universe. Music, garments, tools, and systems that transform the unseen into something you can feel.',
+    description: SITE_CONFIG.description,
     sameAs: Object.values(SITE_CONFIG.links),
   }
 }
@@ -25,11 +24,6 @@ export function webSiteSchema() {
       '@type': 'Organization',
       name: SITE_CONFIG.name,
       logo: ISIATA_LOGO_URL,
-    },
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: `${siteUrl}/explore`,
-      'query-input': 'required name=search_term_string',
     },
   }
 }

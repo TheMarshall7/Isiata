@@ -4,19 +4,21 @@ import type { CSSProperties } from 'react'
 import { Section } from '@/components/ui/Section'
 import { BrandOverlay } from '@/components/ui/BrandOverlay'
 import { EmailCapture } from '@/components/forms/EmailCapture'
+import { SITE_CONFIG } from '@/lib/constants'
 import { TypeWriter } from '@/components/ui/TypeWriter'
 import { useParallax } from '@/hooks/useParallax'
 
-export function StayCloseSection() {
+export function StayCloseSection({ source = 'homepage' }: { source?: string }) {
   const bgRef = useParallax({ factor: 0.58 })
   const copyRef = useParallax({ factor: 0.22, invert: true })
 
   return (
+    <div id="stay-close" className="scroll-mt-24">
     <Section
       reveal
       revealMargin={0}
       revealThreshold={0.35}
-      className="rule-draw relative w-full overflow-hidden border-t border-[#d8aa67]/20 py-28 md:py-36"
+      className="rule-draw relative w-full overflow-hidden border-t border-[#d8aa67]/20 py-20 md:py-24"
     >
       <div
         aria-hidden
@@ -33,7 +35,7 @@ export function StayCloseSection() {
         ref={copyRef}
         className="relative z-10 mx-auto flex w-full max-w-xl flex-col items-center px-8 text-center will-change-transform md:px-12"
       >
-        <h2 data-reveal style={{ '--d': 0 } as CSSProperties} className="font-display text-4xl font-normal uppercase tracking-[0.28em] text-[#ece3d7] md:text-5xl md:tracking-[0.32em]">
+        <h2 data-reveal style={{ '--d': 0 } as CSSProperties} className="font-display text-3xl font-normal uppercase tracking-[0.28em] text-[#ece3d7] md:text-4xl md:tracking-[0.32em]">
           <TypeWriter text="Stay Close" speed={90} delay={200} />
         </h2>
 
@@ -59,14 +61,13 @@ export function StayCloseSection() {
           <span className="reveal-rail h-px flex-1 bg-gradient-to-l from-transparent to-[#d8aa67]/55" />
         </div>
 
-        <p data-reveal style={{ '--d': 3 } as CSSProperties} className="max-w-sm text-sm leading-relaxed tracking-wide text-[#b8a890]/85 md:text-[0.95rem]">
-          Join to discover alongside. First access to new music, unreleased work,
-          and what comes next.
+        <p data-reveal style={{ '--d': 3 } as CSSProperties} className="max-w-sm text-sm leading-relaxed tracking-wide text-[#d5c8b8] md:text-[0.95rem]">
+          {SITE_CONFIG.signupPromise}
         </p>
 
         <div data-reveal style={{ '--d': 4 } as CSSProperties} className="mt-10 flex w-full justify-center">
           <EmailCapture
-            source="homepage"
+            source={source}
             placeholder="EMAIL"
             buttonLabel="Enter"
             className="w-full max-w-md items-center"
@@ -76,11 +77,12 @@ export function StayCloseSection() {
         <div className="mt-14 flex w-full max-w-sm items-center gap-4">
           <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#d8aa67]/35" />
           <p className="shrink-0 text-[10px] uppercase tracking-[0.28em] text-[#9a8b74]">
-            Private Access · ISIATA
+            Unsubscribe anytime
           </p>
           <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#d8aa67]/35" />
         </div>
       </div>
     </Section>
+    </div>
   )
 }

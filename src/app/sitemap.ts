@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next'
 import { getAllGarmentSlugs } from '@/lib/garments/catalog'
 import { siteUrl } from '@/lib/seo/site'
-import { PLUGINS, PLUGIN_BUNDLES } from '@/lib/tools/plugins'
+import { PLUGINS } from '@/lib/tools/plugins'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteUrl
@@ -68,18 +68,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     })),
     {
-      url: `${baseUrl}/tools/plugins/subscription`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.75,
-    },
-    ...PLUGIN_BUNDLES.map((b) => ({
-      url: `${baseUrl}/tools/plugins/bundles/${b.slug}`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.75,
-    })),
-    {
       url: `${baseUrl}/tools/toolbox`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
@@ -96,12 +84,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/services/business`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.85,
     },
     {
       url: `${baseUrl}/services/business/artist-business-system`,
@@ -128,27 +110,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.75,
     },
     {
-      url: `${baseUrl}/community`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/explore`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
       url: `${baseUrl}/about`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/archive`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
       priority: 0.5,
     },
     {

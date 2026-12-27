@@ -222,11 +222,11 @@ export function RevenueCalculator() {
         <div className="grid grid-cols-2 gap-6">
           <div>
             <p className="text-xs uppercase tracking-widest text-zinc-500 mb-1">Monthly revenue</p>
-            <p className="text-3xl md:text-5xl font-light text-white tabular-nums">{usd.format(shownMonthly)}</p>
+            <p className="text-3xl md:text-4xl font-light text-white tabular-nums">{usd.format(shownMonthly)}</p>
           </div>
           <div>
             <p className="text-xs uppercase tracking-widest text-zinc-500 mb-1">12-month revenue</p>
-            <p className="text-3xl md:text-5xl font-light text-[#f0c681] tabular-nums">{usd.format(shownYearly)}</p>
+            <p className="text-3xl md:text-4xl font-light text-[#f0c681] tabular-nums">{usd.format(shownYearly)}</p>
           </div>
           <div>
             <p className="text-xs uppercase tracking-widest text-zinc-500 mb-1">Investment recovered in</p>

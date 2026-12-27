@@ -15,11 +15,9 @@ import { ISIATA_LOGO_URL } from '@/lib/constants'
 import {
   PLUGINS,
   PLUGINS_HREF,
-  PLUGIN_BUNDLES,
   PLUGIN_SHARED_FACTS,
-  bundleHref,
-  getBundlePlugins,
   getPlugin,
+  pluginStatus,
 } from '@/lib/tools/plugins'
 
 type Params = { slug: string }
@@ -51,7 +49,6 @@ export default function PluginPage({ params }: { params: Params }) {
   const related = detailPlugins()
     .filter((p) => p.group === plugin.group && p.slug !== plugin.slug)
     .slice(0, 3)
-  const bundles = PLUGIN_BUNDLES.filter((b) => getBundlePlugins(b).some((p) => p.slug === plugin.slug))
   const formats = PLUGIN_SHARED_FACTS[0].body
   const landing = INSTRUMENT_LANDINGS[plugin.slug]
 
@@ -75,7 +72,7 @@ export default function PluginPage({ params }: { params: Params }) {
   }
 
   return (
-    <Container bordered className="pb-24 pt-28 sm:pt-32">
+    <Container bordered className="pb-20 pt-28 sm:pt-32">
       <JsonLd
         data={productSchema({
           name: plugin.name,
@@ -98,8 +95,8 @@ export default function PluginPage({ params }: { params: Params }) {
 
       <div className="mb-14 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
-        <p className="mb-3 text-[10px] font-medium uppercase tracking-widest text-zinc-500">{plugin.kind}</p>
-        <h1 className="mb-6 font-display text-4xl uppercase tracking-normal text-gold md:text-6xl">{plugin.name}</h1>
+        <p className="mb-3 text-[10px] font-medium uppercase tracking-widest text-zinc-500">{plugin.kind} · {pluginStatus(plugin)}</p>
+        <h1 className="mb-6 font-display text-3xl uppercase tracking-normal text-gold md:text-5xl">{plugin.name}</h1>
         <p className="mb-6 max-w-2xl text-xl leading-relaxed text-[#ece3d7] md:text-2xl">{plugin.hero}</p>
         <p className="mb-8 max-w-2xl text-base leading-relaxed text-zinc-400">{plugin.short}</p>
 
@@ -187,23 +184,6 @@ export default function PluginPage({ params }: { params: Params }) {
           </div>
         </dl>
       </section>
-
-      {bundles.length > 0 ? (
-        <section className="mb-14">
-          <h2 className="mb-6 text-xs font-semibold uppercase tracking-widest text-zinc-600">Also in</h2>
-          <div className="flex flex-wrap gap-3">
-            {bundles.map((b) => (
-              <Link
-                key={b.slug}
-                href={bundleHref(b)}
-                className="border border-[#d8aa67]/30 px-4 py-3 text-sm text-zinc-300 transition-colors hover:border-[#d8aa67]/70 hover:text-white"
-              >
-                {b.name} · <Price value={b.launchPrice} />
-              </Link>
-            ))}
-          </div>
-        </section>
-      ) : null}
 
       {related.length > 0 ? (
         <section>

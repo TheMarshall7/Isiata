@@ -33,11 +33,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
   const isHome = pathname === '/'
-  const isActive = (href: string) => {
-    // Plugins lives under /tools, so keep the Tools link from lighting up there too.
-    if (href === '/tools' && pathname?.startsWith('/tools/plugins')) return false
-    return pathname === href || Boolean(pathname?.startsWith(`${href}/`))
-  }
+  const isActive = (href: string) => pathname === href || Boolean(pathname?.startsWith(`${href}/`))
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50)
@@ -57,7 +53,7 @@ export function Header() {
         >
           <div aria-hidden className="artifact-navbar-sheen" />
 
-          {/* Left links — Music, Tools */}
+          {/* Left links */}
           <div className="relative z-20 hidden h-full grid-cols-2 md:grid">
             <div className="flex items-center justify-end gap-6 lg:gap-10 pr-[7.5rem] lg:pr-[9.25rem] pl-8 lg:pl-12">
               {NAV_LINKS_LEFT.map((link) => (

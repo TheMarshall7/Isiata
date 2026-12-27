@@ -9,16 +9,13 @@ import { StayCloseSection } from '@/components/home/StayCloseSection'
 import { THEY_MIGHT_BE_MAD_EP, TWO_TALES, TWO_TALES_COVER } from '@/lib/sound/releases'
 import { useParallax } from '@/hooks/useParallax'
 
-const TABS = ['All', 'Discography', 'Live', 'Unreleased', 'Collaborations'] as const
-type Tab = typeof TABS[number]
-
 const SINGLES = [
   {
     title: 'Say',
     type: 'Single',
     date: 'June 10, 2023',
     runtime: '2 minutes',
-    notes: "High-energy, hard-hitting single that shows you we don't play with the words that we say.",
+    notes: "High-energy, hard-hitting single that shows you I don't play with the words that I say.",
     cover: 'https://storage.googleapis.com/msgsndr/F1J2yvd2AUT4owDs9EPl/media/698569e0d017c38062cc20d1.jpeg',
     spotify: 'https://open.spotify.com/album/4pZ0NJano8ya4cnM73BeBQ?si=Dr7lccCVTDenlG58qLS_jw',
     appleMusic: 'https://music.apple.com/ca/album/say-single/1690948732',
@@ -78,7 +75,7 @@ function DiscographyContent() {
               <span className="h-px w-12 bg-gradient-to-r from-[#d6ad72] to-transparent" />
             </div>
 
-            <h3 className="max-w-full font-display text-3xl font-normal uppercase leading-[0.94] tracking-[0.04em] text-[#f3ede3] sm:text-5xl sm:tracking-[0.06em] lg:text-[2.75rem] xl:text-[3.25rem]">
+            <h3 className="max-w-full font-display text-3xl font-normal uppercase leading-[0.94] tracking-[0.04em] text-[#f3ede3] sm:text-4xl sm:tracking-[0.06em] lg:text-[2.25rem] xl:text-[2.5rem]">
               {EP.displayTitle}
             </h3>
 
@@ -239,22 +236,7 @@ function DiscographyContent() {
   )
 }
 
-function ComingSoon() {
-  return (
-    <div className="text-center py-24">
-      <iconify-icon
-        icon="solar:music-library-2-linear"
-        width="64"
-        height="64"
-        className="text-zinc-700 mx-auto mb-6"
-      />
-      <p className="text-zinc-500 text-lg">Coming Soon</p>
-    </div>
-  )
-}
-
 export default function SoundPage() {
-  const [activeTab, setActiveTab] = useState<Tab>('All')
   const mediaRef = useParallax({ factor: 0.26 })
   const copyRef = useParallax({ factor: 0.12, invert: true })
 
@@ -305,33 +287,10 @@ export default function SoundPage() {
         </Section>
       </Container>
 
-      {/* Filter Bar */}
-      <Container bordered className="py-5 border-y border-[#d8aa67]/15">
-        <div className="flex gap-4 overflow-x-auto">
-          {TABS.map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={`px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
-                activeTab === tab
-                  ? 'border border-[#d8aa67]/40 bg-[#d8aa67]/10 text-[#ece3d7]'
-                  : 'text-zinc-400 hover:text-white'
-              }`}
-            >
-              {tab}
-            </button>
-          ))}
-        </div>
-      </Container>
-
       {/* Content */}
-      <Container bordered className="py-24">
+      <Container bordered className="py-16">
         <Section reveal>
-          {(activeTab === 'All' || activeTab === 'Discography') ? (
-            <DiscographyContent />
-          ) : (
-            <ComingSoon />
-          )}
+          <DiscographyContent />
         </Section>
       </Container>
 

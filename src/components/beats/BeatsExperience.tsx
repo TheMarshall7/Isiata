@@ -164,11 +164,14 @@ export function BeatsExperience({ beats, onSale }: Props) {
         }}
       />
 
-      <section className="relative overflow-hidden bg-black pb-20 pt-4 md:pb-28">
+      <section className="relative overflow-hidden bg-black pb-20 pt-4 md:pb-20">
         <Container>
           <div className="mb-8 max-w-2xl md:mb-10">
             <h2 className="font-display text-2xl uppercase text-[#f3ede3] md:text-3xl">Choose your license</h2>
             <p className="mt-4 text-base leading-relaxed text-[#b8a890]">Every beat is priced the same. Pick how far you want to take it.</p>
+            <p className="mt-4 border-l-2 border-[#d8aa67] pl-4 text-base leading-relaxed text-[#f0dfc8]">
+              On every license, I keep 50% of the songwriting and publishing.
+            </p>
           </div>
 
           <div className="grid gap-px border border-[#d8aa67]/20 bg-[#d8aa67]/20 lg:grid-cols-[1fr_1fr_1.35fr]">
@@ -185,9 +188,10 @@ export function BeatsExperience({ beats, onSale }: Props) {
                     </div>
                   )}
                   <h3 className="text-xl text-[#f3ede3]">{option.name}</h3>
-                  <p className={cn('mt-4 font-display tabular-nums leading-none !text-[#f0c681]', exclusive ? 'text-4xl md:text-5xl' : 'text-4xl')}>
+                  <p className={cn('mt-4 font-display tabular-nums leading-none !text-[#f0c681]', exclusive ? 'text-3xl md:text-4xl' : 'text-3xl')}>
                     {formatUsd(option.price)}
                   </p>
+                  <p className="mt-3 text-sm text-[#f0dfc8]">+ 50% songwriting and publishing to ISIATA</p>
                   <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#cdbfa9]">{option.summary}</p>
                   <ul className="mb-7 mt-5 space-y-2.5 text-sm text-[#cdbfa9]">
                     {licenseIncludes(beat, id).map((line) => (

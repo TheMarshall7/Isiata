@@ -28,7 +28,7 @@ export function PluginNotifyButton({
         isOpen={open}
         onClose={() => setOpen(false)}
         source={source}
-        description={`Leave your email and we will let you know the moment ${productName} ships.`}
+        description={`Leave your email and I will let you know the moment ${productName} ships.`}
       />
     </>
   )

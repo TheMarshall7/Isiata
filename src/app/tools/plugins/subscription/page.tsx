@@ -34,7 +34,7 @@ export default function SubscriptionPage() {
   ]
 
   return (
-    <Container bordered className="pb-24 pt-28 sm:pt-32">
+    <Container bordered className="pb-20 pt-28 sm:pt-32">
       <Link
         href={PLUGINS_HREF}
         className="mb-8 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-zinc-500 transition-colors hover:text-zinc-200"
@@ -46,7 +46,7 @@ export default function SubscriptionPage() {
       <p className="mb-3 text-[10px] font-medium uppercase tracking-widest text-zinc-500">
         Subscription · {plugins.length} plugins
       </p>
-      <h1 className="mb-6 font-display text-4xl uppercase tracking-normal text-gold md:text-6xl">
+      <h1 className="mb-6 font-display text-3xl uppercase tracking-normal text-gold md:text-5xl">
         {ISI_CREATE_SUBSCRIPTION.name}
       </h1>
       <p className="mb-6 max-w-2xl text-xl leading-relaxed text-[#ece3d7] md:text-2xl">
@@ -62,7 +62,7 @@ export default function SubscriptionPage() {
       />
 
       <div className="mb-14 flex flex-wrap items-center gap-6">
-        <span className="text-4xl text-white">
+        <span className="text-3xl text-white">
           <Price value={ISI_CREATE_SUBSCRIPTION.price} />
         </span>
         <PluginNotifyButton

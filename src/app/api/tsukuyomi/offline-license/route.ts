@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { fetchWithTimeout } from '@/lib/fetch-with-timeout'
 import {
   TSUKUYOMI_INSTALLATION_ID_PATTERN,
   TSUKUYOMI_LICENSE_API_BASE,
@@ -42,7 +43,7 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const response = await fetch(`${TSUKUYOMI_LICENSE_API_BASE}/v1/activate`, {
+    const response = await fetchWithTimeout(`${TSUKUYOMI_LICENSE_API_BASE}/v1/activate`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ serial, installation_id: installationId, product: 'tsukuyomi' }),

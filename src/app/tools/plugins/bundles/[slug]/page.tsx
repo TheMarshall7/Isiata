@@ -44,7 +44,7 @@ export default function BundlePage({ params }: { params: Params }) {
   const others = PLUGIN_BUNDLES.filter((b) => b.slug !== bundle.slug)
 
   return (
-    <Container bordered className="pb-24 pt-28 sm:pt-32">
+    <Container bordered className="pb-20 pt-28 sm:pt-32">
       <JsonLd
         data={productSchema({
           name: bundle.name,
@@ -68,7 +68,7 @@ export default function BundlePage({ params }: { params: Params }) {
       <p className="mb-3 text-[10px] font-medium uppercase tracking-widest text-zinc-500">
         Bundle · {plugins.length} plugins
       </p>
-      <h1 className="mb-6 font-display text-4xl uppercase tracking-normal text-gold md:text-6xl">{bundle.name}</h1>
+      <h1 className="mb-6 font-display text-3xl uppercase tracking-normal text-gold md:text-5xl">{bundle.name}</h1>
       <p className="mb-6 max-w-2xl text-xl leading-relaxed text-[#ece3d7] md:text-2xl">{bundle.tagline}</p>
       <p className="mb-10 max-w-2xl text-base leading-relaxed text-zinc-400">{bundle.description}</p>
 
@@ -81,11 +81,8 @@ export default function BundlePage({ params }: { params: Params }) {
 
       <div className="mb-14 flex flex-wrap items-center gap-6">
         <div>
-          <span className="text-4xl text-white">
+          <span className="text-3xl text-white">
             <Price value={bundle.launchPrice} />
-          </span>
-          <span className="ml-3 text-sm text-zinc-500">
-            Launch price · Regular <Price value={bundle.regularPrice} strikethrough />
           </span>
         </div>
         <PluginNotifyButton productName={bundle.name} source={`bundle_${bundle.slug}`} />

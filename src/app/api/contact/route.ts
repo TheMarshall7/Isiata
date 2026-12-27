@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { SITE_CONFIG } from '@/lib/constants'
+import { fetchWithTimeout } from '@/lib/fetch-with-timeout'
 
 const FORMSUBMIT_URL = 'https://formsubmit.co'
 
@@ -38,7 +39,7 @@ export async function POST(request: NextRequest) {
       _captcha: 'false',
     })
 
-    const res = await fetch(`${FORMSUBMIT_URL}/${encodeURIComponent(toEmail)}`, {
+    const res = await fetchWithTimeout(`${FORMSUBMIT_URL}/${encodeURIComponent(toEmail)}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: formBody.toString(),

@@ -1,55 +1,25 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
+import { OfferCard, TeardownCta, TermsBlock, sectionLabel } from '@/components/services/ServicesParts'
 import { Container } from '@/components/ui/Container'
-import { OfferCard, ServicesHero, TeardownCta, TermsBlock, sectionLabel } from '@/components/services/ServicesParts'
-import { buildPageMetadata } from '@/lib/seo/metadata'
-import { SEO_PAGES } from '@/lib/seo/pages'
-import { BUSINESS_OFFERS, COHORT, SYSTEM_HREF } from '@/lib/services/content'
+import { BUSINESS_OFFERS, COHORT } from '@/lib/services/content'
 
-export const metadata: Metadata = buildPageMetadata(SEO_PAGES.servicesBusiness)
-
-export default function BusinessServicesPage() {
+/** Business builds with prices. The full system leads, the smaller starts follow. */
+export function BusinessOffers() {
   const starters = BUSINESS_OFFERS.filter((o) => o.id !== 'artist-business-system')
   const system = BUSINESS_OFFERS.find((o) => o.id === 'artist-business-system')!
 
   return (
-    <>
-      <Container bordered className="pb-4">
-        <ServicesHero
-          eyebrow="Services · Business"
-          title="Build the brand, store and system around your music"
-          lede={[
-            'Your music has commercial value. It needs a brand people recognise, a store that sells, and a system that keeps fans close.',
-            'Start with an hour on a call, or have the whole backend built for you. Earlier payments are credited toward bigger builds.',
-          ]}
-        >
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <a href="#offers" className="btn-primary cta-sheen">
-              See the builds
-              <iconify-icon icon="solar:arrow-down-linear" width="16" height="16" />
-            </a>
-            <Link href={SYSTEM_HREF} className="btn-secondary">
-              The Artist Business System
-              <iconify-icon icon="solar:arrow-right-linear" width="16" height="16" />
-            </Link>
-          </div>
-        </ServicesHero>
-      </Container>
-
-      <Container bordered className="space-y-16 py-12 md:space-y-20">
+    <Container bordered className="space-y-16 py-16 md:space-y-20 md:py-16">
         <section id="offers" className="scroll-mt-28">
-          <h2 className={`${sectionLabel} mb-1`}>Done for You</h2>
-          <p className="mb-6 text-sm text-zinc-500">Each step is credited toward the next if you upgrade within 60 days.</p>
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-            {starters.map((offer) => (
-              <OfferCard key={offer.id} offer={offer} />
-            ))}
-          </div>
-
+          <h2 className="mb-4 font-display text-3xl uppercase text-[#f3ede3] md:text-4xl">Business builds</h2>
+          <p className="mb-10 max-w-2xl text-base leading-relaxed text-[#d5c8b8]">
+            The Artist Business System is the full build: brand, website, store, emails and your first product, live in 30
+            days. If you are not there yet, start with one of the smaller builds and what you pay counts toward the next.
+          </p>
           {/* The full system */}
           <article
             id={system.id}
-            className="relative mt-6 scroll-mt-32 overflow-hidden rounded-lg gradient-border-tsukuyomi bg-gradient-to-br from-white/[0.06] via-surface-raised/90 to-black/40 p-8 depth-shadow-lg lg:p-12"
+            className="relative mb-6 scroll-mt-32 overflow-hidden rounded-lg gradient-border-tsukuyomi bg-gradient-to-br from-white/[0.06] via-surface-raised/90 to-black/40 p-8 depth-shadow-lg lg:p-12"
           >
             <div className="glow-orb -top-24 left-1/3 h-80 w-80 bg-amber-500/15" aria-hidden />
             <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
@@ -60,7 +30,7 @@ export default function BusinessServicesPage() {
                     {system.badge}
                   </span>
                 </div>
-                <h3 className="font-display text-3xl uppercase tracking-normal text-gold md:text-5xl">{system.name}</h3>
+                <h3 className="font-display text-3xl uppercase tracking-normal text-gold md:text-4xl">{system.name}</h3>
                 <div className="mb-6 mt-5 h-px w-10 bg-white/25" />
                 <p className="mb-3 text-lg font-light leading-[1.7] text-zinc-200">{system.pitch}</p>
                 <p className="mb-8 text-sm font-light leading-relaxed text-zinc-500">{system.forWho}</p>
@@ -83,6 +53,12 @@ export default function BusinessServicesPage() {
               </ul>
             </div>
           </article>
+          <h3 className={`${sectionLabel} mb-6 mt-14`}>Smaller ways to start</h3>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            {starters.map((offer) => (
+              <OfferCard key={offer.id} offer={offer} />
+            ))}
+          </div>
         </section>
 
         {/* Cohort */}
@@ -98,7 +74,7 @@ export default function BusinessServicesPage() {
               </span>
               <p className="font-spaced text-[10px] uppercase tracking-[0.28em] text-[#d8c3a4]">{COHORT.timeline}</p>
             </div>
-            <h3 className="relative mb-3 font-display text-3xl font-normal uppercase tracking-normal text-[#f3ede3] md:text-4xl">
+            <h3 className="relative mb-3 font-display text-3xl font-normal uppercase tracking-normal text-[#f3ede3] md:text-3xl">
               The {COHORT.name}
             </h3>
             <p className="relative mb-8 max-w-2xl text-base font-light leading-[1.8] text-[#d5c8b8]/85">{COHORT.pitch}</p>
@@ -138,7 +114,6 @@ export default function BusinessServicesPage() {
         <TermsBlock kind="business" />
 
         <TeardownCta />
-      </Container>
-    </>
+    </Container>
   )
 }

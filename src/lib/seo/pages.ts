@@ -1,12 +1,12 @@
 import type { PageMetadataInput } from '@/lib/seo/metadata'
-import { ISIATA_LOGO_URL } from '@/lib/constants'
+import { ISIATA_LOGO_URL, SITE_CONFIG } from '@/lib/constants'
 
 /** SEO-optimized meta copy per route (not visible on page). */
 export const SEO_PAGES = {
   home: {
     title: 'Music, Plugins, Garments & Systems',
     description:
-      'Isiata is a creative universe. Original music, Tsukuyomi drum plugins and effects, producer tools, limited garments, and business systems for artists.',
+      SITE_CONFIG.description,
     path: '/',
     keywords: [
       'ISIATA',
@@ -92,7 +92,7 @@ export const SEO_PAGES = {
   drumEngine: {
     title: 'Tsukuyomi Drum Engine | 16 Pad Drum Instrument',
     description:
-      'Sixteen pads, a human sequencer, mix, character, and finish in one window. Load a sound, build a groove, leave with a drum track. VST3, AAX and Standalone for Windows.',
+      'In beta. Sixteen pads, a human sequencer, mix, character, and finish in one window. Load a sound, build a groove, leave with a drum track. VST3, AAX and Standalone for Windows.',
     path: '/tools/tsukuyomi-drum-engine',
     keywords: [
       'Tsukuyomi Drum Engine',
@@ -106,9 +106,9 @@ export const SEO_PAGES = {
   },
 
   services: {
-    title: 'World Building — Sound, Design and Business for Artists',
+    title: 'Work With Me — Sound, Design and Business for Artists',
     description:
-      'We build your artist world: production, mixing and mastering, font and brand design, websites and stores. Tailored to you.',
+      'I help artists build their worlds: production, mixing and mastering, fonts and brand design, websites, stores and full artist business builds.',
     path: '/services',
     keywords: [
       'mixing and mastering',
@@ -122,7 +122,7 @@ export const SEO_PAGES = {
   servicesBusiness: {
     title: 'Business Services — Brand, Store and Artist Business Builds',
     description:
-      'Paid Teardown, Brand and Lookbook Starter, Business Starter, the Artist Business System and a January cohort. Brand, store, email and products built for independent artists.',
+      'Paid Teardown, Brand and Lookbook Starter, Business Starter, the Artist Business System and a group cohort. Brand, store, email and products built for independent artists.',
     path: '/services/business',
     keywords: ['artist brand identity', 'music artist website and store', 'artist lookbook', 'artist business system', 'ISIATA'],
   },
@@ -156,7 +156,7 @@ export const SEO_PAGES = {
   contact: {
     title: 'Contact — Book Sessions, Mixing & Creative Direction',
     description:
-      'Book creative direction, mixing, session work, coaching, live performance, or explore business systems. Collaborative services for artists.',
+      'Book creative direction, mixing, session work, coaching, live performance, or a full artist business build.',
     path: '/contact',
     keywords: [
       'book music producer',
@@ -176,7 +176,7 @@ export const SEO_PAGES = {
   contactInquiry: {
     title: 'General Inquiry — Questions & Collaborations',
     description:
-      'Send a general inquiry about ISIATA sound, garments, tools, systems, or collaborations. We respond to all serious inquiries.',
+      'Send a general inquiry about ISIATA sound, garments, tools, systems, or collaborations. I read every one.',
     path: '/contact/inquiry',
     keywords: ['contact ISIATA', 'music collaboration inquiry', 'general inquiry'],
   },
@@ -195,9 +195,9 @@ export const SEO_PAGES = {
     keywords: ['ISIATA newsletter', 'music community', 'drop notifications'],
   },
   about: {
-    title: 'About — The Universe',
+    title: 'Story — Who Isiata Is',
     description:
-      'Isiata searches beyond the surface of reality and transforms what he discovers into music, art, technology, and experience.',
+      'Artist and producer. I look past the surface of things and turn what I find into music, instruments and artist worlds.',
     path: '/about',
     keywords: ['about ISIATA', 'creative universe', 'music and fashion'],
   },
@@ -215,7 +215,7 @@ export const SEO_PAGES = {
   },
   legalPrivacy: {
     title: 'Privacy Policy',
-    description: 'Privacy policy for ISIATA. How we collect, use, and protect your information.',
+    description: 'Privacy policy for ISIATA. How I collect, use, and protect your information.',
     path: '/legal/privacy',
   },
   legalLicensing: {

@@ -22,7 +22,7 @@ const RAP_TEE_DIR = 'ISIATA 90s rap TEE'
 const JACKET_DIR = 'samples/They might be mad champion jacket'
 
 function publicAsset(...parts: string[]) {
-  return `/${parts.map((part) => encodeURIComponent(part)).join('/')}`
+  return `/${parts.join('/').split('/').map(encodeURIComponent).join('/')}`
 }
 
 function teeImage(filename: string, alt: string) {

@@ -32,7 +32,7 @@ function SitePreview({ site }: { site: ClientSite }) {
           <h3 className="font-display text-2xl uppercase tracking-normal text-gold">{site.name}</h3>
           <p className="mt-1 text-xs text-zinc-500">{site.url.replace(/^https:\/\/(www\.)?|\/$/g, '')}</p>
         </div>
-        <ul className="flex flex-wrap gap-2" aria-label={`What we made for ${site.name}`}>
+        <ul className="flex flex-wrap gap-2" aria-label={`What I made for ${site.name}`}>
           {site.work.map((item) => (
             <li key={item} className="rounded-full border border-[#d8aa67]/40 bg-[#d8aa67]/10 px-3 py-1 text-[10px] uppercase tracking-widest text-[#f0dfc8]">
               {item}

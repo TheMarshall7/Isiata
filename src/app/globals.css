@@ -394,7 +394,7 @@
   .page-hero-title {
     width: 100%;
     max-width: 100%;
-    font-size: clamp(1.65rem, 8.4cqi, 4.5rem);
+    font-size: clamp(1.65rem, 8.4cqi, 3.25rem);
     line-height: 0.95;
     white-space: normal;
     overflow-wrap: normal;
@@ -614,7 +614,7 @@
     );
   }
 
-  /* Reveal Animation — visible by default; hidden only when JS is active */
+  /* Reveal Animation — content is always visible; only its position moves */
   .aura-reveal {
     opacity: 1;
     transform: translateY(0);
@@ -622,9 +622,7 @@
   }
 
   html.js .aura-reveal {
-    opacity: 0;
     transform: translateY(16px);
-    filter: blur(2px);
     animation: reveal var(--dur-lux) var(--ease-lux) both;
     animation-play-state: paused;
   }
@@ -635,14 +633,10 @@
 
   @keyframes reveal {
     0% {
-      opacity: 0;
       transform: translateY(16px);
-      filter: blur(2px);
     }
     100% {
-      opacity: 1;
       transform: translateY(0);
-      filter: blur(0);
     }
   }
 
@@ -659,13 +653,17 @@
   }
 
   html.js .aura-reveal [data-reveal] {
-    opacity: 0;
     transform: translateY(14px);
   }
 
   html.js .aura-reveal.is-visible [data-reveal] {
-    animation: lux-rise var(--dur-lux) var(--ease-lux) both;
+    animation: lux-shift var(--dur-lux) var(--ease-lux) both;
     animation-delay: calc(var(--d, 0) * 90ms);
+  }
+
+  @keyframes lux-shift {
+    from { transform: translateY(14px); }
+    to { transform: translateY(0); }
   }
 
   /* Gold eyebrow rails draw in from their inner edge */
@@ -763,13 +761,13 @@
   .hero-rise {
     opacity: 0;
     animation: lux-rise var(--dur-lux) var(--ease-lux) both;
-    animation-delay: 480ms;
+    animation-delay: 60ms;
   }
 
   .hero-rise-late {
     opacity: 0;
     animation: lux-rise var(--dur-lux) var(--ease-lux) both;
-    animation-delay: 720ms;
+    animation-delay: 160ms;
   }
 
   /* Slow scroll cue — teardrop tip floats gently */
@@ -790,24 +788,14 @@
   /* Soft gold shine-fade for a single word */
   @keyframes text-shine-in {
     0% {
-      opacity: 0;
-      filter: blur(3px);
       text-shadow: 0 0 0 transparent;
     }
     55% {
-      opacity: 0.65;
-      filter: blur(0.5px);
       text-shadow: 0 0 18px rgba(240, 198, 129, 0.35);
     }
     100% {
-      opacity: 1;
-      filter: blur(0);
       text-shadow: 0 0 12px rgba(216, 170, 103, 0.28);
     }
-  }
-
-  html.js .text-shine-in {
-    opacity: 0;
   }
 
   html.js .aura-reveal.is-visible .text-shine-in,
@@ -3398,8 +3386,8 @@
 
 /* Home hero: name behind the head */
 @keyframes hero-zoom-in {
-  from { transform: scale(1.07); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
+  from { transform: scale(1.07); }
+  to { transform: scale(1); }
 }
 @keyframes hero-name-rise {
   from { transform: translateY(0.45em); opacity: 0; filter: blur(8px); }
@@ -3421,7 +3409,7 @@
   -webkit-background-clip: text;
   background-clip: text;
   animation:
-    hero-name-rise 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.5s backwards,
+    hero-name-rise 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards,
     hero-name-shine 9s ease-in-out 2.6s infinite;
 }
 @media (prefers-reduced-motion: reduce) {

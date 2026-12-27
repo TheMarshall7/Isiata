@@ -2,10 +2,10 @@ import Image from 'next/image'
 import { cn } from '@/lib/utils'
 
 const OVERLAYS = {
-  1: '/brand/overlays/overlay-1.jpg',
-  2: '/brand/overlays/overlay-2.png',
-  3: '/brand/overlays/overlay-3.png',
-  4: '/brand/overlays/overlay-4.png',
+  1: '/brand/overlays/overlay-1.webp',
+  2: '/brand/overlays/overlay-2.webp',
+  3: '/brand/overlays/overlay-3.webp',
+  4: '/brand/overlays/overlay-4.webp',
 } as const
 
 type BrandOverlayProps = {

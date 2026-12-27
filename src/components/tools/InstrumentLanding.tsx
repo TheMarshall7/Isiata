@@ -66,7 +66,7 @@ function SectionHeading({
       </div>
       <h2
         className={`font-sans font-normal uppercase leading-[1.05] tracking-normal text-gold ${
-          compact ? 'text-3xl md:text-4xl' : 'text-3xl md:text-5xl'
+          compact ? 'text-3xl md:text-3xl' : 'text-3xl md:text-4xl'
         }`}
       >
         {title}
@@ -236,11 +236,11 @@ export function InstrumentLanding({ plugin, content }: { plugin: PluginSpec; con
               {content.hideKind ? null : (
                 <div className="mb-5 flex flex-wrap items-center gap-3">
                   <span className="rounded-full border border-white/10 px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-zinc-600">
-                    {plugin.kind}
+                    {plugin.kind} · In the lab
                   </span>
                 </div>
               )}
-              <h1 className="mb-5 font-sans text-[2.4rem] font-normal uppercase leading-[1.02] tracking-normal text-gold sm:text-[3.25rem] lg:text-[3.75rem]">
+              <h1 className="mb-5 font-sans text-[2rem] font-normal uppercase leading-[1.02] tracking-normal text-gold sm:text-[2.5rem] lg:text-[3rem]">
                 {plugin.name}
               </h1>
               <div className="mb-5 space-y-1">
@@ -256,6 +256,7 @@ export function InstrumentLanding({ plugin, content }: { plugin: PluginSpec; con
                   <Price value={plugin.price} />
                 </span>
                 <PluginNotifyButton productName={plugin.name} source={source} />
+                {content.videoUrl ? (
                 <a
                   href="#demo-video"
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-zinc-200 transition-colors hover:border-white/35 hover:text-white"
@@ -263,6 +264,7 @@ export function InstrumentLanding({ plugin, content }: { plugin: PluginSpec; con
                   Hear it in action
                   <iconify-icon icon="solar:play-circle-linear" width="18" height="18" />
                 </a>
+                ) : null}
               </div>
               {content.platformNote ? (
                 <p className="text-xs tracking-wide text-zinc-600">{content.platformNote}</p>
@@ -279,11 +281,13 @@ export function InstrumentLanding({ plugin, content }: { plugin: PluginSpec; con
         </section>
       </div>
 
+      {content.videoUrl ? (
       <section aria-label={`${plugin.name} demo video`} className="mx-auto w-full max-w-5xl text-center">
         <h2 className="mb-5 font-sans text-2xl font-normal uppercase tracking-normal text-gold sm:text-3xl">{content.videoTitle}</h2>
         <VideoSlot url={content.videoUrl} blurb={content.videoBlurb} />
         <p className="mt-5 text-sm leading-relaxed text-zinc-500">{content.videoCaption}</p>
       </section>
+      ) : null}
 
       <Section reveal>
         {content.problem.shot ? (
@@ -353,7 +357,7 @@ export function InstrumentLanding({ plugin, content }: { plugin: PluginSpec; con
         <div className="relative overflow-hidden rounded-lg gradient-border-tsukuyomi bg-gradient-to-br from-white/[0.06] via-surface-raised/80 to-transparent p-8 depth-shadow-lg sm:p-12 lg:p-16">
           <div className="glow-orb left-1/2 top-0 h-96 w-96 -translate-x-1/2 bg-orange-500/10" aria-hidden />
           <div className="relative mx-auto max-w-3xl text-center">
-            <h2 className="mb-7 font-sans text-4xl font-normal uppercase leading-[0.95] tracking-normal text-gold md:text-6xl">
+            <h2 className="mb-7 font-sans text-3xl font-normal uppercase leading-[0.95] tracking-normal text-gold md:text-5xl">
               {content.closing[0]}
               <br />
               <span className="text-orange-200/90">{content.closing[1]}</span>
