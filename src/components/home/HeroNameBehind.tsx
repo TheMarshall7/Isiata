@@ -1,8 +1,6 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import Link from 'next/link'
-import { SITE_CONFIG } from '@/lib/constants'
 import { TWO_TALES } from '@/lib/sound/releases'
 
 /** Repeatable scatter, so the server and browser draw the same specks. */
@@ -140,6 +138,11 @@ export function HeroNameBehind() {
             >
               Isiata
             </h1>
+            {/* One title to each side of the head, tucked behind it like the name. */}
+            <p className="hero-rise-late flex items-start justify-between px-[2.5cqw] font-spaced text-[6px] uppercase leading-loose tracking-[0.02em] text-[#f0dfc8]/40 [text-shadow:0_0_3px_rgba(0,0,0,0.95),0_0_7px_rgba(0,0,0,0.9)] md:text-[#f0dfc8]/60 md:[text-shadow:0_0_6px_rgba(0,0,0,0.95),0_0_14px_rgba(0,0,0,0.8)] md:mt-[0.6cqw] md:px-[5cqw] md:text-[max(10px,0.85cqw)] md:tracking-[0.42em]">
+              <span className="w-min text-left md:w-auto">Creative Technologist</span>
+              <span className="w-min text-right md:w-auto">Artist and Engineer</span>
+            </p>
           </div>
 
           {/* Dust between the name and the person: it passes behind the head. */}
@@ -164,7 +167,7 @@ export function HeroNameBehind() {
 
       {/* Fades that keep the navigation and the bottom row readable. */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/55 via-black/25 to-transparent md:h-44" />
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-background via-background/75 to-transparent" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-background via-background/70 to-transparent" />
 
       {/* A handful of softer, nearer motes at the sides only. */}
       <div
@@ -178,33 +181,34 @@ export function HeroNameBehind() {
         </div>
       </div>
 
-      {/* Who this is, one button, the current single. */}
-      <div className="absolute inset-x-5 bottom-6 z-10 flex items-end justify-between gap-6 md:inset-x-10 md:bottom-12">
-        <div className="min-w-0 max-w-xl">
-          <p className="hero-rise text-lg leading-snug text-[#f7f2ea] [text-shadow:0_1px_12px_rgba(0,0,0,0.9)] md:text-2xl">
-            {SITE_CONFIG.intro}
-          </p>
-          <div className="hero-rise-late mt-5 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Link href="/sound" className="btn-primary">
-              Listen
-              <iconify-icon icon="solar:play-bold" width="16" height="16" />
-            </Link>
-            <a
-              href={TWO_TALES.spotify}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-3"
-              aria-label={`Listen to ${TWO_TALES.title} on Spotify`}
-            >
-              <img src={TWO_TALES.cover} alt="" className="h-12 w-12 border border-[#d8aa67]/25 bg-black object-contain" />
-              <span>
-                <span className="block text-xs text-[#d5c8b8]">Single</span>
-                <span className="block font-display text-sm uppercase text-gold transition-colors group-hover:text-[#f0c681]">{TWO_TALES.title}</span>
-              </span>
-            </a>
-          </div>
+      {/* The original single and scroll cue. */}
+      <div className="absolute inset-0 z-10 pointer-events-none [&_a]:pointer-events-auto">
+      <div className="absolute inset-x-4 bottom-6 flex items-center gap-3 md:contents">
+      <a
+        href={TWO_TALES.spotify}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="hero-rise flex min-w-0 flex-1 items-center gap-3 group md:absolute md:inset-x-auto md:bottom-24 md:left-10 md:max-w-[28rem] md:flex-none md:gap-8 md:pr-4"
+      >
+        <div className="relative aspect-square w-16 h-16 md:w-20 md:h-20 shrink-0 overflow-hidden border border-[#d8aa67]/25 bg-black depth-shadow">
+          <img
+            src={TWO_TALES.cover}
+            alt={TWO_TALES.title}
+            className="w-full h-full object-contain"
+          />
         </div>
-        <div className="hero-rise-late hidden shrink-0 md:block">
+        <div className="min-w-0">
+          <p className="text-[10px] font-spaced uppercase tracking-wide text-[#d5c8b8] mb-0.5">Single</p>
+          <p className="font-display uppercase tracking-normal text-gold text-sm sm:text-lg md:text-xl truncate">
+            {TWO_TALES.title}
+          </p>
+        </div>
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#d8aa67]/75 bg-black/20 transition-all duration-300 group-hover:border-[#f0c681] group-hover:bg-[#b7792a]/10 group-hover:shadow-[0_0_28px_rgba(211,157,83,0.18)]">
+          <iconify-icon icon="mdi:spotify" width="18" height="18" className="text-gold" />
+        </span>
+      </a>
+
+      <div className="hero-rise-late shrink-0 md:absolute md:bottom-12 md:right-10">
         <div className="flex flex-col items-center gap-2">
           <span className="text-xs font-spaced text-gold uppercase tracking-wide">Scroll</span>
           <span className="scroll-float inline-flex" aria-hidden>
@@ -225,7 +229,8 @@ export function HeroNameBehind() {
             </svg>
           </span>
         </div>
-        </div>
+      </div>
+      </div>
       </div>
     </section>
   )
