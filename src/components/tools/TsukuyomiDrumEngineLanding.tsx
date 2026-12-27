@@ -595,7 +595,7 @@ export function TsukuyomiDrumEngineLanding() {
               <p className="mt-4 text-sm text-zinc-500">
                 Prefer raw samples? Explore the{' '}
                 <Link href={DRUM_BUNDLE_HREF} className="font-medium text-orange-200/90 underline decoration-orange-300/30 underline-offset-4 transition-colors hover:text-orange-100">
-                  Tsukuyomi Drum Bundle
+                  Tsukuyomi Drums
                 </Link>
                 .
               </p>

@@ -611,32 +611,6 @@ export function InvestmentCard({ ctaLabel }: { ctaLabel: string }) {
               )}
             </div>
 
-            <div className="mt-8 grid grid-cols-3 gap-2 text-center">
-              {[
-                { v: '10', l: 'Components' },
-                { v: '3', l: 'Bonuses' },
-                { v: '60', l: 'Days with me' },
-              ].map((s) => (
-                <div key={s.l} className="rounded-lg border border-white/10 bg-black/30 py-3">
-                  <p className="text-2xl font-light text-white">{s.v}</p>
-                  <p className="text-[9px] uppercase tracking-widest text-zinc-500">{s.l}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-8">
-              <p className="text-[10px] uppercase tracking-widest text-zinc-500 mb-3">Capacity</p>
-              <div className="flex items-center gap-3">
-                {[1, 2, 3].map((slot) => (
-                  <span key={slot} className="flex h-8 w-8 rotate-45 items-center justify-center border border-[#d8aa67]/60">
-                    <span className="-rotate-45 font-mono text-[10px] text-[#f0c681]">{slot}</span>
-                  </span>
-                ))}
-                <span className="ml-2 text-sm text-zinc-400">builds per quarter</span>
-              </div>
-              <p className="mt-3 text-xs text-zinc-500 leading-relaxed">{inv.capacity}</p>
-            </div>
-
             <div className="mt-8">
               <Link href={ARTISTS_BOOKING_HREF} className="btn-primary cta-sheen w-full">
                 {ctaLabel}

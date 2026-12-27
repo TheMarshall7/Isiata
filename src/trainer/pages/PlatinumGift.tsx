@@ -173,7 +173,7 @@ export const PlatinumGift: React.FC = () => {
                             </div>
                         </div>
                         <p className="text-white text-lg mb-6">
-                            Claim your discount on the drum bundle at ISIATA
+                            Claim your discount on Tsukuyomi Drums at ISIATA
                         </p>
                         <button
                             type="button"

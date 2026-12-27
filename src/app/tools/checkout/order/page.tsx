@@ -27,7 +27,7 @@ export default function OrderPage() {
           >
             <iconify-icon icon="solar:arrow-left-linear" width="16" height="16" />
             <span>
-              Back<span className="hidden md:inline"> to Tsukuyomi Drum Bundle</span>
+              Back<span className="hidden md:inline"> to Tsukuyomi Drums</span>
             </span>
           </Link>
 

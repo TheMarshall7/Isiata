@@ -61,15 +61,12 @@ const isiataMono = localFont({
   display: 'swap',
 })
 
-const homeSeo = buildPageMetadata({
-  ...SEO_PAGES.home,
-  title: 'ISIATA — Music, Plugins, Garments & Systems',
-})
+const homeSeo = buildPageMetadata(SEO_PAGES.home)
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: 'ISIATA — Music, Plugins, Garments & Systems',
+    default: SEO_PAGES.home.title,
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description: homeSeo.description,

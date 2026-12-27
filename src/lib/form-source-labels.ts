@@ -3,6 +3,7 @@ const NEWSLETTER_SOURCE_LABELS: Record<string, string> = {
   about: 'Story — Mailing List',
   beats: 'Beats — First Collection Notify',
   footer: 'Footer — Mailing List',
+  links: 'Links page — Mailing List',
   community: 'Community — Waitlist',
   garments: 'Objects / Garments — Notify',
   ear_trainer_gate: 'Ear Mastery — Access Gate',

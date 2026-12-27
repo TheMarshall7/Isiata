@@ -16,7 +16,7 @@ export const DRUM_BUNDLE_HREF = '/tools/sample-packs/tsukuyomi-drum-bundle'
 export const DRUM_BUNDLE_CHECKOUT_HREF = '/tools/checkout/order'
 
 export const DRUM_BUNDLE = {
-  title: 'Tsukuyomi Drum Bundle',
+  title: 'Tsukuyomi Drums',
   /** The whole bundle, bonus kits included. Use this everywhere a total is shown. */
   totalSounds: '1,000+',
   subtitle: 'Premium Archive',

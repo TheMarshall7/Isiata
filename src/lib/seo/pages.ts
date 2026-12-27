@@ -4,7 +4,7 @@ import { ISIATA_LOGO_URL, SITE_CONFIG } from '@/lib/constants'
 /** SEO-optimized meta copy per route (not visible on page). */
 export const SEO_PAGES = {
   home: {
-    title: 'Music, Plugins, Garments & Systems',
+    title: 'ISIATA — Music, Tools and Artist Worlds',
     description:
       SITE_CONFIG.description,
     path: '/',
@@ -20,7 +20,7 @@ export const SEO_PAGES = {
     ],
   },
   sound: {
-    title: 'Sound — Music Releases, EPs & Discography',
+    title: 'Listen — Songs, EPs and Singles by Isiata',
     description:
       'Music from Isiata meant to change how you feel. Releases including the THEY MIGHT BE MAD EP, singles, and visual media.',
     path: '/sound',
@@ -34,14 +34,14 @@ export const SEO_PAGES = {
     keywords: ['beats for lease', 'buy beats online', 'exclusive beats', 'beat lease with stems', 'hip hop instrumentals', 'ISIATA'],
   },
   objects: {
-    title: 'Garments — Limited Fashion Drops & Archive',
+    title: 'Garments — Limited Drops and Archive',
     description:
       'Garments as artifacts of the Isiata universe. Limited runs worn as character, then archived.',
     path: '/objects',
     keywords: ['ISIATA garments', 'limited fashion drops', 'streetwear', 'Champion tee', 'archive'],
   },
   tools: {
-    title: 'Tools — Plugins, Sample Packs & Free Training',
+    title: 'Tools — Drums, Plugins and Free Training',
     description:
       'Plugins, sample packs, and free tools for producers: the Tsukuyomi Drum Engine, effects, analog EQ, compressors, Ear Mastery, and the Producer Toolbox.',
     path: '/tools',
@@ -76,7 +76,7 @@ export const SEO_PAGES = {
     ],
   },
   drumBundle: {
-    title: 'Tsukuyomi Drum Bundle — Premium Drum Sample Pack',
+    title: 'Tsukuyomi Drums — 1,000+ Sound Drum Kit',
     description:
       'Premium drum sample pack with kicks, 808s, snares, hats, and percussion. High-quality WAV files for FL Studio, Ableton, Logic Pro, and more.',
     path: '/tools/sample-packs/tsukuyomi-drum-bundle',
@@ -127,7 +127,7 @@ export const SEO_PAGES = {
     keywords: ['artist brand identity', 'music artist website and store', 'artist lookbook', 'artist business system', 'ISIATA'],
   },
   systems: {
-    title: 'The Artist Business System — Done-for-You Artist Business in 30 Days',
+    title: 'The Artist Business System — Your Music Business, Built in 30 Days',
     description:
       'A done-for-you business build for independent artists: brand, storefront, products, email capture and launch infrastructure, designed and launch-ready in 30 days.',
     path: '/services/business/artist-business-system',
@@ -154,7 +154,7 @@ export const SEO_PAGES = {
     ],
   },
   contact: {
-    title: 'Contact — Book Sessions, Mixing & Creative Direction',
+    title: 'Contact — Send a Message or Book a Call',
     description:
       'Book creative direction, mixing, session work, coaching, live performance, or a full artist business build.',
     path: '/contact',
@@ -167,16 +167,16 @@ export const SEO_PAGES = {
     ],
   },
   contactBooking: {
-    title: 'Book a Call — Sessions, Mixing & Creative Services',
+    title: 'Book a Call With Isiata',
     description:
-      'Schedule a call for creative direction, mixing, session work, coaching, or live performance. ISIATA collaborative and delivered services.',
+      'Pick a time to talk about your song, your look or your business. Tell me what you are making and I will tell you how I can help.',
     path: '/contact/booking',
     keywords: ['book producer session', 'schedule mixing', 'artist booking calendar'],
   },
   contactInquiry: {
     title: 'General Inquiry — Questions & Collaborations',
     description:
-      'Send a general inquiry about ISIATA sound, garments, tools, systems, or collaborations. I read every one.',
+      'Send me a message about music, tools, garments or working together. I read every one.',
     path: '/contact/inquiry',
     keywords: ['contact ISIATA', 'music collaboration inquiry', 'general inquiry'],
   },
@@ -207,6 +207,11 @@ export const SEO_PAGES = {
       'Archive of past ISIATA sound releases, garment drops, and tools. Documented history of limited runs and sold-out objects.',
     path: '/archive',
     keywords: ['ISIATA archive', 'sold out drops', 'past releases'],
+  },
+  links: {
+    title: 'Links — Music, Beats, Tools and Booking',
+    description: 'Everything from Isiata in one place: music, beats, Tsukuyomi Drums, free producer tools and booking.',
+    path: '/links',
   },
   legalTerms: {
     title: 'Terms of Service',

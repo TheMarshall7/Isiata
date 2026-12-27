@@ -4,19 +4,9 @@ import { Container } from '@/components/ui/Container'
 import { Section } from '@/components/ui/Section'
 import { BrandOverlay } from '@/components/ui/BrandOverlay'
 import { ApplicationForm } from '@/components/artist-business/ApplicationForm'
-import { ComponentExplorer } from '@/components/artist-business/ComponentExplorer'
-import { RevenueCalculator } from '@/components/artist-business/RevenueCalculator'
-import { SolutionMerge } from '@/components/artist-business/SolutionMerge'
+import { InvestmentCard, StickyAuditBar } from '@/components/artist-business/OfferInteractives'
+import { RevenueCalculatorFold } from '@/components/artist-business/RevenueCalculator'
 import { Testimonials } from '@/components/artist-business/Testimonials'
-import {
-  AssetSelector,
-  FitCheck,
-  IncomeModes,
-  InvestmentCard,
-  LaunchTimeline,
-  PlatformRisk,
-  StickyAuditBar,
-} from '@/components/artist-business/OfferInteractives'
 import { buildPageMetadata } from '@/lib/seo/metadata'
 import { SEO_PAGES } from '@/lib/seo/pages'
 import {
@@ -28,16 +18,9 @@ import {
 
 export const metadata: Metadata = buildPageMetadata(SEO_PAGES.systems)
 
-const sectionBorder = 'py-16 md:py-24 border-t border-[#d8aa67]/15'
-const eyebrow = 'text-xs font-semibold uppercase tracking-widest text-[#d8aa67]/80 mb-4'
-const h2 = 'text-2xl md:text-3xl font-display uppercase tracking-normal text-gold mb-6 max-w-4xl leading-[1.15]'
-const bodyText = 'text-base font-light text-zinc-400 leading-[1.8] max-w-2xl'
-
-const ADDITIONAL_ICONS: Record<string, string> = {
-  support: 'solar:shield-check-linear',
-  'lead-magnet': 'solar:magnet-linear',
-  'social-audit': 'solar:magnifer-zoom-in-linear',
-}
+const sectionBorder = 'py-14 md:py-20 border-t border-[#d8aa67]/15'
+const h2 = 'text-2xl md:text-3xl font-display uppercase tracking-normal text-gold mb-5 max-w-4xl leading-[1.15]'
+const bodyText = 'text-base text-[#d5c8b8] leading-[1.8] max-w-2xl'
 
 function CtaButton({ label, variant = 'primary' }: { label: string; variant?: 'primary' | 'secondary' }) {
   return (
@@ -65,263 +48,88 @@ export default function SystemsPage() {
             <h1 className="page-hero-title mb-8 font-display uppercase tracking-normal text-gold max-w-5xl">
               {c.hero.title}
             </h1>
-            <div className="max-w-2xl space-y-5 text-base md:text-lg font-light text-[#d5c8b8] leading-[1.8]">
-              {c.hero.lede.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-            <p className="mt-8 text-white font-medium max-w-2xl">{c.hero.tagline}</p>
+            <p className="max-w-2xl text-lg leading-[1.8] text-[#d5c8b8]">{c.hero.lede}</p>
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <CtaButton label={ARTISTS_HERO_CTA_LABEL} />
-              <a href="#roi" className="btn-secondary">
-                Calculate your return
-                <iconify-icon icon="solar:calculator-linear" width="16" height="16" />
+              <a href="#included" className="btn-secondary">
+                See what you get
+                <iconify-icon icon="solar:arrow-down-linear" width="16" height="16" />
               </a>
             </div>
           </Section>
         </Container>
       </div>
 
-      {/* 01 Problem */}
-      <div className="abs-section-ember">
+      {/* What I do */}
       <Container bordered className={sectionBorder}>
         <Section reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+          <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
             <div>
-              <p className={eyebrow}>{c.problem.eyebrow}</p>
-              <h2 className={h2}>{c.problem.title}</h2>
-              <p className={`${bodyText} mb-4`}>{c.problem.intro}</p>
-              <p className="text-xl text-white font-light mb-6">{c.problem.question}</p>
-              <div className={`${bodyText} space-y-4 mb-10`}>
-                {c.problem.body.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
-              <PlatformRisk />
+              <h2 className={h2}>{c.solution.title}</h2>
+              <p className={bodyText}>{c.solution.body}</p>
             </div>
-            <div className="lg:pt-12 lg:sticky lg:top-24">
-              <IncomeModes />
-              <div className="mt-6 border-l-2 border-[#A44429] pl-5">
-                <p className="text-xs uppercase tracking-widest text-zinc-500 mb-1">{c.problem.resultLabel}</p>
-                <p className="text-[#d5c8b8] mb-3">{c.problem.result}</p>
-                <p className="text-gold font-medium">{c.problem.punch}</p>
-              </div>
-            </div>
-          </div>
-        </Section>
-      </Container>
-      </div>
-
-      {/* 02 Opportunity */}
-      <div id="opportunity" className="abs-section-indigo scroll-mt-24">
-        <Container bordered className={sectionBorder}>
-          <Section reveal>
-            <p className={eyebrow}>{c.opportunity.eyebrow}</p>
-            <h2 className={h2}>{c.opportunity.title}</h2>
-            <p className={`${bodyText} mb-10`}>{c.opportunity.lead} Select what applies to you.</p>
-            <AssetSelector />
-            <div className="mt-12 max-w-3xl">
-              <p className="text-lg text-zinc-400">{c.opportunity.punch[0]}</p>
-              <p className="text-2xl md:text-3xl text-white font-light leading-snug mt-2">{c.opportunity.punch[1]}</p>
-            </div>
-          </Section>
-        </Container>
-      </div>
-
-      {/* 03 Solution */}
-      <Container bordered className={sectionBorder}>
-        <Section reveal>
-          <p className={eyebrow}>{c.solution.eyebrow}</p>
-          <h2 className={h2}>{c.solution.title}</h2>
-          <div className={`${bodyText} space-y-4 mb-12`}>
-            {c.solution.body.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-
-          <SolutionMerge />
-
-          <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-            {c.solution.split.map((line, i) => (
-              <div key={line} className="flex items-center gap-4 rounded-lg border border-white/10 bg-surface-raised/30 p-5">
-                <span className="font-mono text-xs text-[#d8aa67]">{String(i + 1).padStart(2, '0')}</span>
-                <p className="text-sm text-zinc-200">{line}</p>
-              </div>
-            ))}
-          </div>
-        </Section>
-      </Container>
-
-      {/* 04 What I build */}
-      <div className="abs-section-indigo">
-        <Container bordered className={sectionBorder}>
-          <Section reveal>
-            <p className={eyebrow}>{c.build.eyebrow}</p>
-            <h2 className={`${h2} mb-4`}>{c.build.title}</h2>
-            <p className={`${bodyText} mb-12`}>Explore each component. Every piece connects back to the same business.</p>
-            <ComponentExplorer />
-          </Section>
-        </Container>
-      </div>
-
-      {/* Testimonials */}
-      <Container bordered className={sectionBorder}>
-        <Section reveal>
-          <p className={eyebrow}>In their words</p>
-          <h2 className={`${h2} mb-12`}>Artists I have worked with.</h2>
-          <Testimonials />
-        </Section>
-      </Container>
-
-      {/* 05 Additional value */}
-      <div className="abs-section-ember">
-      <Container bordered className={sectionBorder}>
-        <Section reveal>
-          <p className={eyebrow}>{c.additional.eyebrow}</p>
-          <h2 className={`${h2} mb-12`}>{c.additional.title}</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {c.additional.items.map((item, i) => (
-              <div key={item.id} className={`abs-panel ${['abs-panel-gold', 'abs-panel-indigo', 'abs-panel-ember'][i]} hover-lift p-6 md:p-8`}>
-                <span
-                  className={`mb-6 flex h-12 w-12 items-center justify-center rounded-full border ${
-                    ['border-[#d8aa67]/40 bg-[#d8aa67]/10 text-[#f0c681]', 'border-[#4F86AE]/60 bg-[#2D516C]/20 text-[#9cc3df]', 'border-[#D0663F]/50 bg-[#A44429]/15 text-[#f0a184]'][i]
-                  }`}
-                >
-                  <iconify-icon icon={ADDITIONAL_ICONS[item.id]} width="22" height="22" />
-                </span>
-                <h3 className="text-xl font-display uppercase tracking-normal text-gold mb-3">{item.title}</h3>
-                <p className="text-sm text-zinc-400 leading-relaxed">{item.body}</p>
-              </div>
-            ))}
-          </div>
-        </Section>
-      </Container>
-      </div>
-
-      {/* 06 Implementation */}
-      <div className="abs-section-indigo">
-        <Container bordered className={sectionBorder}>
-          <Section reveal>
-            <p className={eyebrow}>{c.implementation.eyebrow}</p>
-            <h2 className={`${h2} mb-4`}>{c.implementation.title}</h2>
-            <p className={`${bodyText} mb-12`}>{c.implementation.subtitle}</p>
-            <LaunchTimeline />
-            <p className="mt-8 text-sm text-zinc-500 max-w-2xl">{c.implementation.note}</p>
-          </Section>
-        </Container>
-      </div>
-
-      {/* 07 Bonuses */}
-      <div className="abs-section-gold">
-      <Container bordered className={sectionBorder}>
-        <Section reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-            <div>
-              <p className={eyebrow}>{c.bonuses.eyebrow}</p>
-              <h2 className={h2}>{c.bonuses.title}</h2>
-              <p className={bodyText}>{c.bonuses.note}</p>
-            </div>
-            <ul className="space-y-3">
-              {c.bonuses.items.map((item, i) => {
-                const tone = [
-                  { panel: 'abs-panel-gold', num: 'border-[#f0c681]/60 bg-[#f0c681]/10 text-[#f0c681]', icon: 'solar:shield-check-linear' },
-                  { panel: 'abs-panel-bronze', num: 'border-[#c98a45]/60 bg-[#b0783c]/15 text-[#e0a869]', icon: 'solar:magnet-linear' },
-                  { panel: 'abs-panel-ember', num: 'border-[#D0663F]/60 bg-[#A44429]/20 text-[#f0a184]', icon: 'solar:magnifer-zoom-in-linear' },
-                ][i % 3]
-                return (
-                  <li
-                    key={item}
-                    className={`abs-panel ${tone.panel} abs-bonus flex items-center gap-5 p-5`}
-                    style={{ ['--i' as string]: i }}
-                  >
-                    <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border ${tone.num}`}>
-                      <iconify-icon icon={tone.icon} width="20" height="20" />
-                    </span>
-                    <span className="flex-1 text-[#f0dfc8]">{item}</span>
-                    <span className="font-mono text-xs text-[#d8aa67]/70">+{String(i + 1).padStart(2, '0')}</span>
-                  </li>
-                )
-              })}
+            <ul className="divide-y divide-[#d8aa67]/15 border-y border-[#d8aa67]/25">
+              {c.solution.split.map((line) => (
+                <li key={line} className="py-4 text-base text-[#f0dfc8]">
+                  {line}
+                </li>
+              ))}
             </ul>
           </div>
         </Section>
       </Container>
-      </div>
 
-      {/* 08 Fit */}
-      <div id="fit" className="scroll-mt-24">
+      {/* Proof */}
+      <div className="abs-section-indigo">
         <Container bordered className={sectionBorder}>
           <Section reveal>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-              <div>
-                <p className={eyebrow}>{c.fit.eyebrow}</p>
-                <h2 className={h2}>{c.fit.title}</h2>
-                <p className={`${bodyText} mb-5`}>{c.fit.lead}</p>
-                <ul className="mb-8 space-y-2.5">
-                  {c.fit.for.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-sm text-zinc-300">
-                      <iconify-icon icon="solar:check-circle-linear" width="16" height="16" className="mt-0.5 shrink-0 text-[#d8aa67]" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <div className={`${bodyText} space-y-4`}>
-                  <p>{c.fit.requirements}</p>
-                  <p className="text-white font-medium">{c.fit.notFor}</p>
-                </div>
-              </div>
-              <div className="lg:pt-12">
-                <FitCheck ctaLabel={ARTISTS_APPLY_LABEL} />
-              </div>
-            </div>
+            <h2 className={`${h2} mb-8`}>Artists I have worked with</h2>
+            <Testimonials />
           </Section>
         </Container>
       </div>
 
-      {/* ROI calculator */}
-      <div id="roi" className="abs-section-indigo scroll-mt-24">
+      {/* What you get, and the price */}
+      <div id="included" className="scroll-mt-20">
         <Container bordered className={sectionBorder}>
           <Section reveal>
-            <p className={eyebrow}>Run the numbers</p>
-            <h2 className={h2}>See what your connected music business could return.</h2>
-            <p className={`${bodyText} mb-12`}>
-              Move the sliders to match your audience and what you sell. Watch traffic become subscribers,
-              subscribers become customers, and see when the investment pays for itself.
-            </p>
-            <RevenueCalculator />
+            <h2 className={h2}>{c.investment.title}</h2>
+            <p className={`${bodyText} mb-8`}>{c.investment.lead}</p>
+            <InvestmentCard ctaLabel={ARTISTS_HERO_CTA_LABEL} />
+            <RevenueCalculatorFold label="See what it could return with your own numbers" />
           </Section>
         </Container>
       </div>
 
-      {/* 09 Investment */}
-      <Container bordered className={sectionBorder}>
-        <Section reveal>
-          <p className={eyebrow}>{c.investment.eyebrow}</p>
-          <h2 className={`${h2} mb-12`}>{c.investment.title}</h2>
-          <InvestmentCard ctaLabel={ARTISTS_HERO_CTA_LABEL} />
-        </Section>
-      </Container>
+      {/* How the build runs */}
+      <div className="abs-section-indigo">
+        <Container bordered className={sectionBorder}>
+          <Section reveal>
+            <h2 className={h2}>{c.implementation.title}</h2>
+            <ol className="mt-8 divide-y divide-[#d8aa67]/15 border-y border-[#d8aa67]/25">
+              {c.implementation.weeks.map((week) => (
+                <li key={week.id} className="grid gap-1 py-5 md:grid-cols-[9rem_16rem_1fr] md:gap-6">
+                  <span className="text-sm text-[#d8aa67]">{week.label}</span>
+                  <span className="text-base font-medium text-[#f3ede3]">{week.title}</span>
+                  <span className="text-base leading-relaxed text-[#cdbfa9]">{week.body}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-5 max-w-2xl text-sm text-zinc-500">{c.implementation.note}</p>
+          </Section>
+        </Container>
+      </div>
 
-      {/* Closing + application */}
+      {/* Who it is for, then the application */}
       <div id="abs-closing" className="relative overflow-hidden">
-        <div aria-hidden className="pointer-events-none absolute inset-0">
-          <img
-            src="/brand/overlays/molten-gold-marble-frame.webp"
-            alt=""
-            className="h-full w-full object-cover opacity-60 mix-blend-screen"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-background via-background/60 to-background" />
-        </div>
         <BrandOverlay variant={3} opacity={0.25} />
         <Container bordered className={`relative z-10 ${sectionBorder}`}>
           <Section reveal>
-            <div id="apply" className="mx-auto max-w-3xl scroll-mt-24 text-center">
-              <p className={eyebrow}>{c.closing.eyebrow}</p>
-              <h2 className="text-2xl md:text-3xl font-display uppercase tracking-normal gradient-text-gold mb-4 leading-[1.15]">
-                {c.closing.title}
-              </h2>
-              <p className="text-xl md:text-2xl text-[#d5c8b8] font-light mb-12">{c.closing.subtitle}</p>
-
+            <div className="mx-auto max-w-3xl">
+              <h2 className={h2}>{c.fit.title}</h2>
+              <p className={bodyText}>{c.fit.body}</p>
+              <p className="mb-10 mt-4 max-w-2xl text-base text-[#f3ede3]">{c.fit.notFor}</p>
+              <div id="apply" className="scroll-mt-24">
               <div className="abs-panel abs-frame relative overflow-hidden p-6 md:p-10 text-left shadow-[0_0_80px_-20px_rgba(216,170,103,0.35)] backdrop-blur-md">
                 <div className="mb-8 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
                   <div>
@@ -337,13 +145,14 @@ export default function SystemsPage() {
                 </div>
                 <ApplicationForm ctaLabel={ARTISTS_APPLY_LABEL} />
               </div>
-              <p className="mt-12 text-xs text-zinc-600 leading-relaxed">{c.closing.disclaimer}</p>
+              </div>
+              <p className="mt-10 text-xs leading-relaxed text-zinc-500">{c.closing.disclaimer}</p>
             </div>
           </Section>
         </Container>
       </div>
 
-      <StickyAuditBar label="Book your audit" />
+      <StickyAuditBar label="Apply" />
     </>
   )
 }

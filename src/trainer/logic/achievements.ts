@@ -116,7 +116,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     { id: 'special_jazz_master', name: 'Jazz Master', description: 'Identify 50 hard jazz chords correctly', icon: '🎷', category: 'special', threshold: 50, unlocked: false },
     
     // ============ MYSTERY ACHIEVEMENT ============
-    { id: 'mystery_platinum_gift', name: 'Mystery Platinum Gift', description: 'Unlock all other achievements to claim 25% off the Tsukuyomi Drum Bundle!', icon: '💎', category: 'special', threshold: 0, unlocked: false },
+    { id: 'mystery_platinum_gift', name: 'Mystery Platinum Gift', description: 'Unlock all other achievements to claim 25% off Tsukuyomi Drums!', icon: '💎', category: 'special', threshold: 0, unlocked: false },
 ];
 
 export function loadAchievements(): Record<string, Achievement> {

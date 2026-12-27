@@ -819,11 +819,11 @@ export function TsukuyomiDrumBundleFunnel() {
         </div>
       </div>
 
-      {/* Bonus Kits - included with Tsukuyomi Drum Bundle */}
+      {/* Bonus Kits - included with Tsukuyomi Drums */}
       <div>
         <h4 className="text-xs font-semibold uppercase tracking-widest text-zinc-600 mb-2">Bonus Kits Included With Purchase</h4>
         <p className="text-sm text-zinc-500 mb-6">
-          Additional kits paired with the Tsukuyomi Drum Bundle, included at no extra cost when you purchase — plus extra uncut kits.
+          Additional kits paired with Tsukuyomi Drums, included at no extra cost when you purchase — plus extra uncut kits.
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
           {DRUM_BUNDLE.bonusKits.map((kit) => (

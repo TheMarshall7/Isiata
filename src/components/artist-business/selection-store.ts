@@ -24,7 +24,8 @@ export type SelectionState = {
 }
 
 const KEY = 'isiata-artist-business-selection'
-const DEFAULT_ASSETS = ['music', 'merch', 'audience']
+// Nothing is assumed: only what someone picks is sent with their application.
+const DEFAULT_ASSETS: string[] = []
 
 let state: SelectionState = { assets: DEFAULT_ASSETS, calculator: null, fit: {} }
 let hydrated = false

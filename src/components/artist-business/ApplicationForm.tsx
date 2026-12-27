@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
-import { ARTISTS_EMAIL_HREF, ASSET_STREAMS, FIT_QUESTIONS } from '@/lib/artists/page-content'
+import { ARTISTS_EMAIL_HREF } from '@/lib/artists/page-content'
 import { useSelection } from './selection-store'
 
 const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
@@ -38,9 +38,6 @@ export function ApplicationForm({ ctaLabel }: { ctaLabel: string }) {
   const [error, setError] = useState('')
   const [fallbackHref, setFallbackHref] = useState(ARTISTS_EMAIL_HREF)
 
-  const assets = ASSET_STREAMS.filter((a) => selection.assets.includes(a.id))
-  const fitYes = FIT_QUESTIONS.filter((q) => selection.fit[q.id] === true).length
-  const fitAnswered = FIT_QUESTIONS.filter((q) => q.id in selection.fit).length
   const calc = selection.calculator
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -80,8 +77,6 @@ export function ApplicationForm({ ctaLabel }: { ctaLabel: string }) {
         `Link: ${data.link ?? ''}`,
         `Monthly income: ${data.monthlyIncome ?? ''}`,
         `Audience: ${data.audienceSize ?? ''}`,
-        `Assets: ${assets.map((a) => a.asset).join(', ')}`,
-        `Fit check: ${fitYes}/${FIT_QUESTIONS.length}`,
         '',
         String(data.message ?? ''),
       ].join('\n')
@@ -100,7 +95,7 @@ export function ApplicationForm({ ctaLabel }: { ctaLabel: string }) {
         </span>
         <h3 className="text-2xl font-display uppercase tracking-normal text-gold mb-3">Application received</h3>
         <p className="max-w-md text-sm text-zinc-400 leading-relaxed">
-          I&apos;ll review your brand, audience and the assets you selected, then reach out about your Artist
+          I&apos;ll review your brand, audience and products, then reach out about your Artist
           Business Audit.
         </p>
       </div>
@@ -109,29 +104,11 @@ export function ApplicationForm({ ctaLabel }: { ctaLabel: string }) {
 
   return (
     <form onSubmit={onSubmit} className="text-left" noValidate={false}>
-      {/* What travels with the application */}
-      <div className="mb-8 rounded-xl border border-[#2D516C]/60 bg-[#1B2232]/40 p-4 md:p-5">
-        <p className="mb-3 flex items-center gap-2 text-[10px] uppercase tracking-widest text-[#9cc3df]">
-          <iconify-icon icon="solar:paperclip-linear" width="14" height="14" />
-          Included from this page
+      {calc && (
+        <p className="mb-6 border-l-2 border-[#d8aa67] pl-4 text-sm text-[#d5c8b8]">
+          Your calculator numbers ({usd.format(calc.monthlyRevenue)} a month) come with this application.
         </p>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-          <a href="#opportunity" className="rounded-lg bg-black/30 p-3 hover:bg-black/50 transition-colors">
-            <p className="text-zinc-500 mb-1">Assets</p>
-            <p className="text-white">{assets.length ? `${assets.length} selected` : 'None yet'}</p>
-          </a>
-          <a href="#roi" className="rounded-lg bg-black/30 p-3 hover:bg-black/50 transition-colors">
-            <p className="text-zinc-500 mb-1">Your numbers</p>
-            <p className="text-white">{calc ? `${usd.format(calc.monthlyRevenue)} / month` : 'Not run yet'}</p>
-          </a>
-          <a href="#fit" className="rounded-lg bg-black/30 p-3 hover:bg-black/50 transition-colors">
-            <p className="text-zinc-500 mb-1">Fit check</p>
-            <p className="text-white">
-              {fitAnswered ? `${fitYes} / ${FIT_QUESTIONS.length} yes` : 'Not taken yet'}
-            </p>
-          </a>
-        </div>
-      </div>
+      )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <label className="block">
@@ -160,7 +137,7 @@ export function ApplicationForm({ ctaLabel }: { ctaLabel: string }) {
           <Select name="monthlyIncome" label="Current monthly income (music or otherwise)" options={INCOME} />
         </div>
         <label className="block sm:col-span-2">
-          <span className={labelCls}>Anything I should know?</span>
+          <span className={labelCls}>What do you have, and what do you want to build?</span>
           <textarea name="message" rows={3} className={`${field} resize-y`} />
         </label>
       </div>

@@ -268,9 +268,9 @@ function Journey({ journey }: { journey: SongJourney }) {
     } else void start(el)
   }
 
-  /** Change stage. Matched clips carry on from the same spot; others start from the top. */
+  /** Tapping a stage plays it. Matched clips carry on from the same spot; others start from the top. */
   const switchTo = (next: number) => {
-    if (next === index) return
+    if (next === index) return toggle()
     const from = players.current[index]
     const to = players.current[next]
     if (!to) return
@@ -279,7 +279,7 @@ function Journey({ journey }: { journey: SongJourney }) {
     setPosition(to.currentTime)
     setIndex(next)
     setFailed(false)
-    if (playing) void start(to)
+    void start(to)
   }
 
   const seek = (fraction: number) => {
@@ -297,7 +297,7 @@ function Journey({ journey }: { journey: SongJourney }) {
       <p className="mb-5 text-sm text-[#f0dfc8]">{journey.title}</p>
 
       <div
-        className={cn('grid grid-cols-1 gap-2', journey.stages.length > 2 ? 'sm:grid-cols-3' : 'sm:grid-cols-2')}
+        className={cn('grid gap-2', journey.stages.length > 2 ? 'grid-cols-3' : 'grid-cols-2')}
         role="group"
         aria-label="Choose a stage of the song"
       >
@@ -308,13 +308,13 @@ function Journey({ journey }: { journey: SongJourney }) {
             aria-pressed={i === index}
             onClick={() => switchTo(i)}
             className={cn(
-              'flex flex-col items-center gap-2 border p-5 transition-all duration-300',
+              'flex min-w-0 flex-col items-center gap-2 border px-1.5 py-4 transition-all duration-300 sm:p-5',
               i === index ? 'border-[#f0c681] bg-[#b7792a]/15 text-[#f0dfc8]' : 'border-white/10 text-zinc-500 hover:border-[#d8aa67]/50 hover:text-zinc-300'
             )}
           >
             <span className="text-[10px] tracking-widest">{String(i + 1).padStart(2, '0')}</span>
-            <iconify-icon icon={s.icon} width="26" height="26" className={i === index ? 'text-[#f0c681]' : undefined} />
-            <span className="font-display text-base uppercase tracking-normal">{s.label}</span>
+            <iconify-icon icon={i === index && playing ? 'solar:pause-bold' : s.icon} width="26" height="26" className={i === index ? 'text-[#f0c681]' : undefined} />
+            <span className="text-sm leading-tight sm:font-display sm:text-base sm:uppercase sm:tracking-normal">{s.label}</span>
           </button>
         ))}
       </div>
@@ -358,7 +358,7 @@ function Journey({ journey }: { journey: SongJourney }) {
           </div>
         </div>
       </div>
-      {journey.synced && <p className={cn(slotText, 'mt-4')}>Switch while it plays: the song keeps its place</p>}
+      {journey.synced && <p className={cn(slotText, 'mt-4')}>Switch any time: the song keeps its place</p>}
 
       {journey.stages.map((s, i) => (
         <audio

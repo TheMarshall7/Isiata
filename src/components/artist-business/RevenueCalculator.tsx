@@ -68,7 +68,21 @@ const priceToSlider = (p: number) => Math.round((Math.log(p / PRICE_MIN) / Math.
 /** Visitors per month on a log-ish scale so the slider is usable from 250 to 100k. */
 const VISITOR_STEPS = [250, 500, 1000, 2000, 3500, 5000, 7500, 10000, 15000, 25000, 40000, 60000, 100000]
 
-export function RevenueCalculator() {
+/** Folded away until asked for. The calculator only mounts, and only shares its numbers, once opened. */
+export function RevenueCalculatorFold({ label }: { label: string }) {
+  const [opened, setOpened] = useState(false)
+  return (
+    <details className="group mt-6 border border-[#d8aa67]/25" onToggle={(e) => e.currentTarget.open && setOpened(true)}>
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-base text-[#f0dfc8] [&::-webkit-details-marker]:hidden">
+        {label}
+        <iconify-icon icon="solar:alt-arrow-down-linear" width="18" height="18" className="shrink-0 text-[#d8aa67] transition-transform group-open:rotate-180" />
+      </summary>
+      <div className="border-t border-[#d8aa67]/15 p-4 md:p-8">{opened && <RevenueCalculator />}</div>
+    </details>
+  )
+}
+
+function RevenueCalculator() {
   const [visitorIndex, setVisitorIndex] = useState(3)
   const [optIn, setOptIn] = useState(8)
   const [conversion, setConversion] = useState(2)

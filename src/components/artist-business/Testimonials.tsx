@@ -39,7 +39,7 @@ function TestimonialCard({ t }: { t: Testimonial }) {
           <iconify-icon icon="solar:quote-up-square-bold" width="28" height="28" className="text-[#d8aa67]/70 mb-5" />
           <p className="text-2xl md:text-3xl font-light text-white leading-snug mb-6">“{t.highlight}”</p>
           <blockquote className="space-y-3 text-sm text-zinc-400 leading-relaxed">
-            {t.quote.map((paragraph) => (
+            {t.quote.slice(0, 1).map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </blockquote>
@@ -81,7 +81,7 @@ function TestimonialCard({ t }: { t: Testimonial }) {
             width="14"
             height="14"
           />
-          {showOriginal ? 'Back to quote' : 'View original'}
+          {showOriginal ? 'Back to quote' : 'Full message'}
         </button>
       </figcaption>
     </figure>

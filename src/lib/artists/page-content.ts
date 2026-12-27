@@ -3,18 +3,14 @@ import { CONTACT_INQUIRY_HREF } from '@/lib/contact/offerings'
 /** CTAs scroll to the on-page application form; email stays as the fallback. */
 export const ARTISTS_BOOKING_HREF = '#apply'
 export const ARTISTS_EMAIL_HREF = CONTACT_INQUIRY_HREF
-export const ARTISTS_HERO_CTA_LABEL = 'Book your Artist Business Audit'
-export const ARTISTS_APPLY_LABEL = 'Apply for an Artist Business Audit'
+export const ARTISTS_HERO_CTA_LABEL = 'Apply for your audit'
+export const ARTISTS_APPLY_LABEL = 'Send my application'
 
 export const ARTISTS_COPY = {
   hero: {
     eyebrow: 'The Artist Business System',
     title: 'Your music career deserves a business behind it.',
-    lede: [
-      'Turn your music, audience, skills and creative assets into a connected business with products, automated customer journeys and multiple revenue streams.',
-      'I build the brand, website, store, products and launch behind your music, so you can earn beyond performing, producing and teaching.',
-    ],
-    tagline: 'Your artist business. Designed, built and launch-ready in 30 days, then optimized for 30 more.',
+    lede: 'I build the brand, website, store, products and launch behind your music, so it can earn when you are not on stage. Live in 30 days, then I tune it for 30 more.',
   },
   problem: {
     eyebrow: '01. The problem',
@@ -55,17 +51,12 @@ export const ARTISTS_COPY = {
     ],
   },
   solution: {
-    eyebrow: '03. The solution',
-    title: 'Introducing The Artist Business System.',
-    body: [
-      'A done-for-you business infrastructure built for independent artists, producers and music creatives.',
-      'I bring your brand, products, storefront, audience capture and marketing infrastructure into one connected ecosystem.',
-      'Instead of hiring a designer, web developer, copywriter, automation specialist and marketing consultant separately, you get one integrated implementation.',
-    ],
+    title: 'You make the art. I build the business around it.',
+    body: 'Instead of hiring a designer, a developer, a copywriter and a marketer separately, you work with one person who also makes music. Everything connects: a fan hears a song, finds your site, joins your list and has something to buy.',
     split: [
-      'I build it remotely.',
-      'You provide your creative assets, direction and approvals.',
-      'I handle the implementation.',
+      'You bring the music, the direction and the final say.',
+      'I design, write, build and test everything.',
+      'It all belongs to one world, and it all works together.',
     ],
   },
   build: {
@@ -165,7 +156,7 @@ export const ARTISTS_COPY = {
   },
   implementation: {
     eyebrow: '06. Implementation',
-    title: 'From scattered creative assets to a functioning business in 30 days.',
+    title: 'How the 30 days run',
     subtitle: 'Then 30 more days of optimization while it runs. Sixty days from kickoff to fully tuned.',
     weeks: [
       {
@@ -213,7 +204,8 @@ export const ARTISTS_COPY = {
   },
   investment: {
     eyebrow: '09. The investment',
-    title: 'Stop building disconnected pieces. Build the business behind your music.',
+    title: 'What you get',
+    lead: 'Ten connected parts and three extras. Tap any line to see what is in it.',
     name: 'The Artist Business System',
     price: '$13,982 USD',
     optionsLabel: 'Payment options:',
@@ -223,28 +215,17 @@ export const ARTISTS_COPY = {
     secured: 'Your implementation slot is secured once the initial payment is received.',
   },
   fit: {
-    eyebrow: '08. Who this is for',
-    title: 'This is for artists who are ready to operate differently.',
-    lead: 'The Artist Business System is designed for:',
-    for: [
-      'Independent recording artists.',
-      'Music producers and beatmakers.',
-      'Musicians with existing audiences.',
-      'Music educators and creative entrepreneurs.',
-      'Artists already earning from their creative work.',
-      'Labels with artists who want their system built for them.',
-    ],
-    requirements:
-      'You should also have the creative assets, willingness to participate in onboarding and budget available to begin.',
-    notFor: 'This is not designed for someone starting their music career from zero.',
+    title: 'Who this is for',
+    body: 'Artists, producers, music teachers and labels who already have an audience or earn from their work, have material to build with, and can invest without strain.',
+    notFor: 'If you are starting from zero, this is too early. Start with a smaller build and what you pay counts toward the next.',
   },
   closing: {
     eyebrow: 'Your next move',
     title: 'Your music career has already created the raw material.',
     subtitle: "Let’s build the business that brings it together.",
-    heading: 'Book an Artist Business Audit.',
-    body: "I'll review your current brand, audience, products and revenue opportunities, then determine whether The Artist Business System is the right implementation for you.",
-    capacity: 'Three implementation slots available per quarter.',
+    heading: 'Apply for your audit',
+    body: 'Tell me where you are. I will look at your brand, audience and products, then tell you honestly if this is the right build.',
+    capacity: '3 builds per quarter',
     disclaimer:
       'The Artist Business System provides business infrastructure, product development and launch implementation. Revenue, customer acquisition and audience growth depend on market conditions and client participation and are not guaranteed.',
   },

@@ -108,7 +108,7 @@ export const AchievementToast: React.FC<AchievementToastProps> = ({ achievement,
                         </div>
                         <div className="et-gold-text mt-0.5 truncate font-display text-base uppercase tracking-[0.08em]">{achievement.name}</div>
                         <div className="mt-0.5 text-xs text-zinc-400">{achievement.description}</div>
-                        {isPlatinumGift && <div className="mt-1 text-[11px] text-[#f0c681]">Tap to claim 25% off the drum bundle</div>}
+                        {isPlatinumGift && <div className="mt-1 text-[11px] text-[#f0c681]">Tap to claim 25% off Tsukuyomi Drums</div>}
                     </div>
                 </div>
             </div>

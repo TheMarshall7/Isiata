@@ -48,48 +48,12 @@ export default function HomePage() {
     <>
       <HeroNameBehind />
 
-      <Section reveal>
-        <Container bordered className="relative overflow-hidden border-t border-[#d8aa67]/15 px-0">
-          <div aria-hidden className="pointer-events-none absolute inset-0">
-            <img
-              src="/brand/overlays/molten-gold-marble-frame.webp"
-              alt=""
-              className="h-full w-full object-fill opacity-80 mix-blend-screen"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
-          </div>
-          <div className="relative flex flex-col items-center px-4 py-16 text-center sm:px-8 sm:py-20 md:py-20">
-
-            <div className="relative z-10 flex w-full flex-col items-center">
-              <p
-                className="text-shine-in max-w-full font-display text-2xl font-normal uppercase leading-[1.15] tracking-[0.08em] text-[#ece3d7] gradient-text-gold sm:text-3xl sm:tracking-[0.18em] md:text-4xl md:tracking-[0.22em]"
-                style={{ '--shine-delay': '0.25s' } as CSSProperties}
-              >
-                Transforming
-              </p>
-              <div className="mt-8 flex w-full max-w-3xl items-center gap-3 sm:gap-4">
-                <span className="h-px min-w-4 flex-1 bg-gradient-to-r from-transparent to-[#d8aa67]/40" />
-                <p className="min-w-0 text-center text-xs uppercase leading-relaxed tracking-[0.14em] text-[#d5c8b8] sm:shrink-0 sm:tracking-[0.32em]">
-                  <span
-                    className="text-shine-in"
-                    style={{ '--shine-delay': '1.05s' } as CSSProperties}
-                  >
-                    The unseen into experiences you can feel
-                  </span>
-                </p>
-                <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#d8aa67]/40" />
-              </div>
-            </div>
-          </div>
-        </Container>
-      </Section>
-
       {/* Hear it happen */}
-      <Container bordered className="pb-20 md:pb-20">
+      <Container bordered className="border-t border-[#d8aa67]/15 py-16 md:py-20">
         <div className="mx-auto max-w-3xl">
           <h2 className="mb-3 text-center font-display text-2xl uppercase text-[#f3ede3] md:text-3xl">Hear a song transform</h2>
           <p className="mx-auto mb-8 max-w-xl text-center text-base leading-relaxed text-[#d5c8b8]">
-            It starts as a voice. Press play, then switch stages to hear what I build around it.
+            It starts as a voice. Tap each stage to hear what I build around it.
           </p>
           <JourneyShowcase journeys={SONG_JOURNEYS.slice(0, 1)} />
         </div>
@@ -128,6 +92,42 @@ export default function HomePage() {
       </Section>
 
       <TheyMightBeMadSection />
+
+      <Section reveal>
+        <Container bordered className="relative overflow-hidden border-t border-[#d8aa67]/15 px-0">
+          <div aria-hidden className="pointer-events-none absolute inset-0">
+            <img
+              src="/brand/overlays/molten-gold-marble-frame.webp"
+              alt=""
+              className="h-full w-full object-fill opacity-80 mix-blend-screen"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
+          </div>
+          <div className="relative flex flex-col items-center px-4 py-16 text-center sm:px-8 sm:py-20 md:py-20">
+
+            <div className="relative z-10 flex w-full flex-col items-center">
+              <p
+                className="text-shine-in max-w-full font-display text-2xl font-normal uppercase leading-[1.15] tracking-[0.08em] text-[#ece3d7] gradient-text-gold sm:text-3xl sm:tracking-[0.18em] md:text-4xl md:tracking-[0.22em]"
+                style={{ '--shine-delay': '0.25s' } as CSSProperties}
+              >
+                Transforming
+              </p>
+              <div className="mt-8 flex w-full max-w-3xl items-center gap-3 sm:gap-4">
+                <span className="h-px min-w-4 flex-1 bg-gradient-to-r from-transparent to-[#d8aa67]/40" />
+                <p className="min-w-0 text-center text-xs uppercase leading-relaxed tracking-[0.14em] text-[#d5c8b8] sm:shrink-0 sm:tracking-[0.32em]">
+                  <span
+                    className="text-shine-in"
+                    style={{ '--shine-delay': '1.05s' } as CSSProperties}
+                  >
+                    The unseen into experiences you can feel
+                  </span>
+                </p>
+                <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#d8aa67]/40" />
+              </div>
+            </div>
+          </div>
+        </Container>
+      </Section>
 
       {/* Featured Items */}
       <Section reveal>

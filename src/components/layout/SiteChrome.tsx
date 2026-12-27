@@ -30,6 +30,16 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     return <>{children}</>
   }
 
+  // The page social bios point to: just the links, no menu or footer.
+  if (pathname === '/links') {
+    return (
+      <>
+        <BackgroundEffects />
+        <main className="relative z-10">{children}</main>
+      </>
+    )
+  }
+
   return (
     <>
       <ScrollbarVisibility />

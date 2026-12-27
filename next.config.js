@@ -21,6 +21,7 @@ const nextConfig = {
       { source: '/systems/:path+', destination: system, permanent: true },
       { source: '/mix-master', destination: '/services', permanent: true },
       { source: '/services/music', destination: '/services', permanent: true },
+      { source: '/link', destination: '/links', permanent: false },
       // Folded into Work with me.
       { source: '/services/business', destination: '/services#offers', permanent: false },
       // Retired pages. Temporary redirects, so any of them can come back.
