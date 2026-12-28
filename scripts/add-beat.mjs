@@ -6,6 +6,8 @@
  * --genre   the category it is filed under. Reuse the same spelling each time.
  * --tags    comma separated moods, instruments or styles people can filter by
  * --start   where the 50 second preview begins, in seconds (default 0). Pick the best part.
+ * --sections   the parts of the preview and the second each begins on, shown around the ring:
+ *              "Verse 0, Chorus 6.61". Left out, the old ones stay, so give them again if --start changes.
  * --form    orb | ring | gem | twist | knot    the gold sculpture (default: next in rotation)
  * --no-stems   this beat has no stems, so that license is switched off (--has-stems turns it back on)
  * --metal   gold | rose | platinum | bronze | onyx
@@ -44,6 +46,7 @@ const { values, positionals } = parseArgs({
     genre: { type: 'string' },
     tags: { type: 'string' },
     start: { type: 'string', default: '0' },
+    sections: { type: 'string' },
     form: { type: 'string' },
     metal: { type: 'string' },
     sample: { type: 'boolean', default: false },
@@ -77,6 +80,16 @@ const capital = (t) => t[0].toUpperCase() + t.slice(1)
 const tags = values.tags
   ? [...new Set(values.tags.split(',').map((t) => t.trim()).filter(Boolean).map(capital))]
   : (old?.tags ?? [])
+
+const sections = values.sections
+  ? values.sections.split(',').map((part) => {
+      const [, name, second] = part.trim().match(/^(.+?)\s+(\d+(?:\.\d+)?)$/) ?? fail(`Could not read the section "${part.trim()}". Write it like "Chorus 6.61"`)
+      return { name: capital(name), at: Number(second) }
+    })
+  : old?.sections
+if (values.sections && (sections[0].at !== 0 || sections.some((s, i) => s.at >= PREVIEW_SECONDS || (i > 0 && s.at <= sections[i - 1].at)))) {
+  fail(`--sections must start at 0, go up in order and end before ${PREVIEW_SECONDS}`)
+}
 
 function ffmpeg(args) {
   const run = spawnSync('ffmpeg', ['-v', 'error', ...args], { maxBuffer: 1 << 28 })
@@ -139,6 +152,7 @@ const beat = {
   ...(noStems ? { noStems: true } : {}),
   ...(old?.cover ? { cover: true } : {}),
   ...(old?.palette ? { palette: old.palette } : {}),
+  ...(sections?.length ? { sections } : {}),
   ...(values.sample ? { sample: true } : {}),
   peaks,
 }

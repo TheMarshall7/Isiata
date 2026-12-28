@@ -28,6 +28,9 @@ export type BeatPalette = {
   specks: [string, string, string]
 }
 
+/** A part of the song, e.g. Verse, and the second of the preview it begins on */
+export type BeatSection = { name: string; at: number }
+
 export type Beat = {
   slug: string
   title: string
@@ -49,6 +52,8 @@ export type Beat = {
   cover?: boolean
   /** Tints the hero to match the cover. Without it the hero stays black and gold. */
   palette?: BeatPalette
+  /** Named around the ring, in order, the first at 0 */
+  sections?: BeatSection[]
   /** Loudness across the preview, 0 to 1 */
   peaks: number[]
 }
@@ -57,6 +62,11 @@ export const BEATS = (catalog as Beat[]).filter((beat) => !beat.sample || proces
 
 export function getBeat(slug: unknown): Beat | undefined {
   return BEATS.find((beat) => beat.slug === slug)
+}
+
+/** Which section a second falls in, or -1 when the beat has none. */
+export function sectionAt(beat: Beat, second: number) {
+  return (beat.sections ?? []).reduce((found, section, i) => (section.at <= second + 0.02 ? i : found), -1)
 }
 
 export const beatCoverSrc = (beat: Beat) => (beat.cover ? `/beats/covers/${beat.slug}.webp` : null)

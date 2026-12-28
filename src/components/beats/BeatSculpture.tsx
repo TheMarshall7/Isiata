@@ -2,13 +2,16 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
-import { beatCoverSrc, type Beat } from '@/lib/beats/beats'
+import { beatCoverSrc, sectionAt, type Beat } from '@/lib/beats/beats'
 import { cn } from '@/lib/utils'
+import { BeatSections } from './BeatSections'
 import { METALS, createSculpture, shapeOf } from './sculpture-gl'
 import type { BeatPlayer } from './useBeatPlayer'
 
 const MORPH_MS = 1100
 const RING_INNER = 0.8
+/** The cover's edge. The section names sit between here and the ring. */
+const COVER_EDGE = 0.7
 
 /** The waveform of the preview, wrapped around the sculpture. Starts at 12 o'clock. */
 function drawRing(canvas: HTMLCanvasElement, beat: Beat, progress: number, bass: number) {
@@ -22,12 +25,16 @@ function drawRing(canvas: HTMLCanvasElement, beat: Beat, progress: number, bass:
   g.lineWidth = Math.max(1, size * 0.0032)
   const count = beat.peaks.length
   const head = progress * count
+  // The part that is playing stands out a little from the rest.
+  const section = progress > 0 ? sectionAt(beat, progress * beat.seconds) : -1
+  const start = section < 0 ? 0 : ((beat.sections?.[section].at ?? 0) / beat.seconds) * count
+  const end = section < 0 ? 0 : ((beat.sections?.[section + 1]?.at ?? beat.seconds) / beat.seconds) * count
   for (let i = 0; i < count; i++) {
     const a = (i / count) * Math.PI * 2 - Math.PI / 2
     const near = Math.max(0, 1 - Math.abs(i - head) / 5) * (progress > 0 ? 1 : 0)
     const r0 = c * RING_INNER
     const r1 = r0 + c * (0.012 + 0.115 * beat.peaks[i] + near * (0.02 + 0.05 * bass))
-    g.strokeStyle = i < head ? `rgba(${rgb}, 1)` : `rgba(${rgb}, 0.3)`
+    g.strokeStyle = i < head ? `rgba(${rgb}, 1)` : `rgba(${rgb}, ${i >= start && i < end ? 0.5 : 0.3})`
     g.beginPath()
     g.moveTo(c + r0 * Math.cos(a), c + r0 * Math.sin(a))
     g.lineTo(c + r1 * Math.cos(a), c + r1 * Math.sin(a))
@@ -56,6 +63,7 @@ export function BeatNeighbour({ beat, side }: { beat: Beat; side: -1 | 1 }) {
     <div aria-hidden className="pointer-events-none absolute inset-0" style={{ transform: `translateX(${side * 100}vw)` }}>
       {cover && <img src={cover} alt="" decoding="sync" className="absolute inset-[15%] h-[70%] w-[70%] rounded-full object-cover" />}
       <canvas ref={ringRef} className="absolute inset-0 h-full w-full" />
+      <BeatSections beat={beat} progress={0} />
     </div>
   )
 }
@@ -193,10 +201,16 @@ export function BeatSculpture({ player, arrived }: Props) {
     const rect = wrapRef.current!.getBoundingClientRect()
     const x = e.clientX - rect.left - rect.width / 2
     const y = e.clientY - rect.top - rect.height / 2
-    seek((Math.atan2(y, x) / (Math.PI * 2) + 1.25) % 1)
+    const to = (Math.atan2(y, x) / (Math.PI * 2) + 1.25) % 1
+    const named = beat.sections?.[sectionAt(beat, to * beat.seconds)]
+    // Pressing a section's name goes to where it begins. The waveform goes exactly where you press.
+    const onName = !dragging.current && !!named && Math.hypot(x, y) < (rect.width / 2) * (RING_INNER - 0.01)
+    seek(onName ? named.at / beat.seconds : to)
+    return onName
   }
 
   const seconds = Math.round(progress * beat.seconds)
+  const part = beat.sections?.[sectionAt(beat, progress * beat.seconds)]
   const playing = status === 'playing' || status === 'loading'
 
   return (
@@ -222,6 +236,7 @@ export function BeatSculpture({ player, arrived }: Props) {
       )}
       <canvas ref={glRef} aria-hidden className={cn('absolute inset-0 h-full w-full transition-opacity duration-700', cover && 'opacity-0')} />
       <canvas ref={ringRef} aria-hidden className="absolute inset-0 h-full w-full" />
+      <BeatSections beat={beat} progress={progress} />
 
       {/* The ring jumps to a position (drag it with a mouse), the middle plays. */}
       <div
@@ -231,15 +246,15 @@ export function BeatSculpture({ player, arrived }: Props) {
         aria-valuemin={0}
         aria-valuemax={Math.round(beat.seconds)}
         aria-valuenow={seconds}
-        aria-valuetext={`${seconds} seconds`}
-        className="absolute inset-0 touch-pan-y rounded-full focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[#f0c681]"
+        aria-valuetext={part ? `${seconds} seconds, ${part.name}` : `${seconds} seconds`}
+        className="absolute inset-0 cursor-pointer touch-pan-y rounded-full focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[#f0c681]"
         onPointerDown={(e) => {
           // A finger dragging here swipes to the next beat. A tap still jumps, see onClick.
           touched.current = e.pointerType === 'touch'
           if (touched.current) return
+          if (seekFromPointer(e)) return
           dragging.current = true
           e.currentTarget.setPointerCapture(e.pointerId)
-          seekFromPointer(e)
         }}
         onPointerMove={(e) => dragging.current && seekFromPointer(e)}
         onPointerUp={() => (dragging.current = false)}
@@ -256,7 +271,8 @@ export function BeatSculpture({ player, arrived }: Props) {
         type="button"
         onClick={toggle}
         aria-label={playing ? `Pause ${beat.title}` : `Play ${beat.title}`}
-        className="group absolute inset-[13%] flex items-center justify-center rounded-full focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#f0c681]"
+        style={{ inset: `${(1 - COVER_EDGE) * 50}%` }}
+        className="group absolute flex items-center justify-center rounded-full focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#f0c681]"
       >
         <span
           className={cn(
