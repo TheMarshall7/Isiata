@@ -26,7 +26,7 @@ const GROUPS: { title: string; links: { href: string; label: string; note: strin
   {
     title: 'Make music',
     links: [
-      { href: DRUM_BUNDLE_HREF, label: DRUM_BUNDLE.title, note: `${DRUM_BUNDLE.totalSounds} sounds · ${DRUM_BUNDLE_PRICE.display}`, image: '/links/tsukuyomi-drums.webp' },
+      { href: DRUM_BUNDLE_HREF, label: DRUM_BUNDLE.title, note: `${DRUM_BUNDLE.totalSounds} drum samples · ${DRUM_BUNDLE_PRICE.display}`, image: '/links/tsukuyomi-drums.webp' },
       { href: '/tools/plugins/isi-bass', label: 'ISI Bass', note: 'Bass plugin · Coming soon', image: '/links/isi-bass.webp' },
       { href: '/tools/plugins/isynth-7', label: 'Isynth 7', note: 'FM synth plugin · Coming soon', image: '/links/isynth-7.webp' },
       { href: '/tools/training/ear-trainer', label: 'Ear Mastery', note: 'Free ear training', icon: 'solar:headphones-round-sound-linear' },
