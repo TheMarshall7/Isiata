@@ -95,6 +95,8 @@ export const CLIENT_SITES: ClientSite[] = [
   { name: 'Jeremy Fox', url: 'https://jeremyfoxmusic.com/', work: ['Website', 'Mailing list'] },
 ]
 
+export type StepGroup = { title: string; steps: { icon: string; title: string; body: string }[] }
+
 export type WorldOffer = {
   id: string
   /** Kept here but left off the page, until its examples are ready. */
@@ -104,8 +106,10 @@ export type WorldOffer = {
   line: string
   includes: string[]
   examples: WorldExample[]
+  /** What the offer is made of, shown above the list of what is included. */
+  parts?: StepGroup
   /** An ordered walk-through shown under the list of what is included. */
-  flow?: { title: string; steps: { icon: string; title: string; body: string }[] }
+  flow?: StepGroup
   /** A purpose-built example area in place of the standard grid. */
   showcase?: 'journey' | 'mix' | 'master' | 'fonts' | 'sites' | 'gallery'
 }
@@ -157,9 +161,32 @@ const ALL_WORLDS: World[] = [
   {
     id: 'design',
     name: 'Design',
-    line: 'The look of your world, made so people recognise you before they press play.',
+    line: 'More than a logo. The character, story, look, sound and entry that make up your world.',
     overlay: '/brand/overlays/world-design.webp',
     offers: [
+      {
+        id: 'brand-identity',
+        name: 'World & Identity',
+        icon: 'solar:planet-linear',
+        line: 'A whole world built around you, with a visual identity that holds it together.',
+        parts: {
+          title: 'The five parts of your world',
+          steps: [
+            { icon: 'solar:user-linear', title: 'Character', body: 'Who you are in this world, and how you carry yourself.' },
+            { icon: 'solar:book-2-linear', title: 'Story', body: 'Where you come from, what you believe and where it is going.' },
+            { icon: 'solar:palette-linear', title: 'Look', body: 'Logo, lettering, colour and imagery that all belong together.' },
+            { icon: 'solar:soundwave-linear', title: 'Sound', body: 'The sonic direction that makes the music and the visuals feel like one thing.' },
+            { icon: 'solar:login-2-linear', title: 'Entry', body: 'The way in: what a new person sees and hears first, and where it leads them.' },
+          ],
+        },
+        includes: ['Character and artist story', 'Logo', 'Colour palette', 'Visual direction', 'Sonic direction'],
+        examples: [
+          { kind: 'image', src: '/worlds/brand-identity/visual-universe.webp', title: 'Visual universe', caption: 'ISIATA' },
+          { kind: 'image', src: '/worlds/brand-identity/colour-palette.webp', title: 'Colour palette', caption: 'ISIATA' },
+          { kind: 'image', src: '/worlds/brand-identity/logo.webp', title: 'Logo', caption: 'ISIATA' },
+        ],
+        showcase: 'gallery',
+      },
       {
         id: 'font-creation',
         name: 'Font Creation',
@@ -168,19 +195,6 @@ const ALL_WORLDS: World[] = [
         includes: ['Lettering drawn for your identity', 'Uppercase letters, numbers and basic punctuation', 'Font files ready to use'],
         examples: [],
         showcase: 'fonts',
-      },
-      {
-        id: 'brand-identity',
-        name: 'Brand Identity',
-        icon: 'solar:palette-linear',
-        line: 'Your story turned into a visual language.',
-        includes: ['Artist story', 'Logo', 'Colour palette', 'Visual direction'],
-        examples: [
-          { kind: 'image', src: '/worlds/brand-identity/visual-universe.webp', title: 'Visual universe', caption: 'ISIATA' },
-          { kind: 'image', src: '/worlds/brand-identity/colour-palette.webp', title: 'Colour palette', caption: 'ISIATA' },
-          { kind: 'image', src: '/worlds/brand-identity/logo.webp', title: 'Logo', caption: 'ISIATA' },
-        ],
-        showcase: 'gallery',
       },
       {
         id: 'booklets',
@@ -196,28 +210,24 @@ const ALL_WORLDS: World[] = [
   {
     id: 'business',
     name: 'Business',
-    line: 'The home your world lives in, and the system that keeps people close to it.',
+    line: 'Your websites, automations, lead magnets and full artist systems.',
     overlay: '/brand/overlays/world-business.webp',
     offers: [
       {
         id: 'business',
         name: 'Business',
         icon: 'solar:home-smile-linear',
-        line: 'A custom artist website, with everything around it that turns listeners into a following and gets your products to them online.',
-        includes: [
-          'Custom website',
-          'Booking enquiries',
-          'Email signup',
-          'Automatic follow-up',
-          'Store and checkout',
-          'Online product delivery',
-          'Order and download emails',
-          'Product and offer planning',
-          'Your first product built and launched',
-          'Release setup',
-          'Offer and page copy',
-          'Launch and content system',
-        ],
+        line: 'The home your world lives in, and the system that keeps people close to it.',
+        parts: {
+          title: 'What I build',
+          steps: [
+            { icon: 'solar:home-smile-linear', title: 'Websites', body: 'A custom home for your world, with your store and booking enquiries built in.' },
+            { icon: 'solar:settings-linear', title: 'Automations', body: 'Welcome emails, follow-ups, orders and downloads that run without you.' },
+            { icon: 'solar:magnet-linear', title: 'Lead magnets', body: 'Something free worth signing up for, so listeners become people you can reach.' },
+            { icon: 'solar:layers-minimalistic-linear', title: 'Full artist systems', body: 'Brand, website, store, emails and your first product, built to work as one.' },
+          ],
+        },
+        includes: ['Store and checkout', 'Product and offer planning', 'Offer and page copy', 'Release setup', 'Launch and content system'],
         examples: [],
         showcase: 'sites',
         flow: {

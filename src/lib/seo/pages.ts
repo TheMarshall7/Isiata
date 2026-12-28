@@ -108,7 +108,7 @@ export const SEO_PAGES = {
   services: {
     title: 'Work With Me — Sound, Design and Business for Artists',
     description:
-      'I help artists build their worlds: production, mixing and mastering, fonts and brand design, websites, stores and full artist business builds.',
+      'I help artists build their worlds: production, mixing and mastering, world building and visual identity, websites, automations, lead magnets and full artist systems.',
     path: '/services',
     keywords: [
       'mixing and mastering',

@@ -5,7 +5,7 @@ const DEFAULT_SITE_URL = 'https://isiata.com'
 export const SITE_CONFIG = {
   name: 'ISIATA',
   /** One line about who I am. The home page and About both use it. */
-  intro: 'I’m Isiata. I make music, build the tools behind it, and help artists build their worlds.',
+  intro: 'I’m ISIATA. I make music, build the tools behind it, and help artists build their worlds.',
   /** The one bio, for search results, link previews and social profiles. */
   description:
     'Artist and producer. I make music, instruments and artist worlds. Create and transform.',

@@ -15,8 +15,8 @@ import { TWO_TALES_COVER } from '@/lib/sound/releases'
 
 const WORK_LINES = [
   { href: '/services#sound', name: 'Sound', line: 'I produce, mix and master your record.' },
-  { href: '/services#design', name: 'Design', line: 'I draw your font, your logo and the look around them.' },
-  { href: '/services#offers', name: 'Business', line: 'I build your website, your store and the full Artist Business System.' },
+  { href: '/services#design', name: 'Design', line: 'I build your world: character, story, look, sound and entry.' },
+  { href: '/services#offers', name: 'Business', line: 'I build your website, your automations, your lead magnets and full artist systems.' },
 ]
 
 const FEATURED_CARDS = [
@@ -190,8 +190,8 @@ export default function HomePage() {
             <div>
               <h2 className="mb-6 font-display text-3xl uppercase text-[#f3ede3] md:text-4xl">My story</h2>
               <div className="max-w-xl space-y-5 text-lg leading-relaxed text-[#d5c8b8]">
-                <p>I was taught what reality was supposed to be. I never accepted that the surface was the whole story.</p>
-                <p>So I search, through music, consciousness, technology and the unseen, and turn what I find into something you can feel.</p>
+                <p>I was taught what reality was supposed to be. I refused to believe the surface was the whole story.</p>
+                <p>So I went looking. Through music, consciousness, technology, and the unseen, I discovered a world far larger than I had imagined.</p>
               </div>
               <Link href="/about" className="btn-secondary mt-8">
                 Read the story

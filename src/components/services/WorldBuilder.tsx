@@ -7,7 +7,7 @@ import { SiteShowcase } from '@/components/services/SiteShowcase'
 import { WorldWheel } from '@/components/services/WorldWheel'
 import { CONTACT_INQUIRY_EMAIL } from '@/lib/contact/offerings'
 import { MASTERING_EXAMPLES, MIX_MASTER_EXAMPLES } from '@/lib/mix-master/page-content'
-import { CLIENT_SITES, FONT_EXAMPLES, SONG_JOURNEYS, WORLDS, type World, type WorldExample, type WorldId, type WorldOffer } from '@/lib/services/worlds'
+import { CLIENT_SITES, FONT_EXAMPLES, SONG_JOURNEYS, WORLDS, type World, type StepGroup, type WorldExample, type WorldId, type WorldOffer } from '@/lib/services/worlds'
 import { cn } from '@/lib/utils'
 
 function Examples({ offer }: { offer: WorldOffer }) {
@@ -78,6 +78,32 @@ function hasExamples(offer: WorldOffer) {
   return Boolean(offer.showcase) || offer.examples.length > 0
 }
 
+/** Compact rows on a phone, cards side by side on a wide screen. */
+function Steps({ group, numbered = false }: { group: StepGroup; numbered?: boolean }) {
+  return (
+    <div className="mt-10">
+      <p className="mb-4 text-center font-spaced text-[10px] uppercase tracking-[0.28em] text-[#d8c3a4]">{group.title}</p>
+      <ol className={cn('grid grid-cols-1 gap-3', group.steps.length === 5 ? 'lg:grid-cols-5' : 'sm:grid-cols-2 lg:grid-cols-4')}>
+        {group.steps.map((step, i) => (
+          <li
+            key={step.title}
+            className="flex items-start gap-4 border border-[#d8aa67]/25 bg-black/70 p-5 lg:flex-col lg:items-center lg:gap-3 lg:text-center"
+          >
+            <iconify-icon icon={step.icon} width="26" height="26" className="shrink-0 text-[#f0c681]" />
+            <span>
+              <span className="block font-display text-base uppercase tracking-normal text-[#f0dfc8]">
+                {numbered && <span className="mr-2 text-[#d8aa67]/65">{i + 1}</span>}
+                {step.title}
+              </span>
+              <span className="mt-2 block text-sm font-light leading-relaxed text-zinc-300">{step.body}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}
+
 function WorldPanel({ world }: { world: World }) {
   const [offerId, setOfferId] = useState(world.offers[0].id)
   const offer = world.offers.find((o) => o.id === offerId) ?? world.offers[0]
@@ -129,6 +155,7 @@ function WorldPanel({ world }: { world: World }) {
 
         <div key={offer.id} role={world.offers.length > 1 ? 'tabpanel' : undefined} className="animate-world-in mt-10">
           <p className="mx-auto max-w-2xl text-center text-lg font-light leading-relaxed text-[#f0dfc8] md:text-xl">{offer.line}</p>
+          {offer.parts && <Steps group={offer.parts} />}
           <ul className="mt-6 flex flex-wrap justify-center gap-2">
             {offer.includes.map((item) => (
               <li key={item} className="border border-white/10 bg-black/60 px-4 py-2 text-xs font-light text-zinc-300">
@@ -137,21 +164,7 @@ function WorldPanel({ world }: { world: World }) {
             ))}
           </ul>
 
-          {offer.flow && (
-            <div className="mt-10">
-              <p className="mb-4 text-center font-spaced text-[10px] uppercase tracking-[0.28em] text-[#d8c3a4]">{offer.flow.title}</p>
-              <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                {offer.flow.steps.map((step, i) => (
-                  <li key={step.title} className="flex flex-col items-center border border-[#d8aa67]/25 bg-black/70 p-6 text-center">
-                    <span className="text-[10px] tracking-widest text-[#d8aa67]/65">{String(i + 1).padStart(2, '0')}</span>
-                    <iconify-icon icon={step.icon} width="26" height="26" className="my-3 text-[#f0c681]" />
-                    <span className="font-display text-base uppercase tracking-normal text-[#f0dfc8]">{step.title}</span>
-                    <span className="mt-2 text-xs font-light leading-relaxed text-zinc-400">{step.body}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          )}
+          {offer.flow && <Steps group={offer.flow} numbered />}
 
           {hasExamples(offer) && <div className="mt-10">
             <p className="mb-4 text-center font-spaced text-[10px] uppercase tracking-[0.28em] text-[#d8c3a4]">

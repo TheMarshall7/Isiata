@@ -28,18 +28,19 @@ export default function AboutPage() {
             <h1 className="mb-8 font-display text-3xl uppercase text-gold md:text-5xl">Story</h1>
             <div className="max-w-2xl space-y-7 text-lg leading-[1.75] text-gold/90 sm:text-xl">
               <p>{SITE_CONFIG.intro}</p>
+              <p>I was taught what reality was supposed to be. I refused to believe the surface was the whole story.</p>
               <p>
-                I was taught what reality was supposed to be, and I refused to accept that the surface was the whole
-                story.
+                So I went looking. Through music, consciousness, technology, and the unseen, I discovered a world far
+                larger than I had imagined.
               </p>
               <p>
-                So I went looking, through music, consciousness, technology and the unseen, and found a world far larger
-                than I imagined. The deeper I go, the more I have to face the danger of being controlled by the very
+                But the deeper I go, the more I confront a contradiction: the danger of being controlled by the very
                 forces I set out to escape.
               </p>
               <p>
-                I am not trying to become all knowing. I am trying to become more conscious, to turn what I find into art,
-                and to help other people question what they believe is possible.
+                I&apos;m not trying to become all-knowing. I&apos;m trying to become more conscious. To turn what I
+                discover into art, build things that expand what&apos;s possible, and help others question what
+                they&apos;ve been taught to believe.
               </p>
               <p className="text-[#f0c681]">Create and transform.</p>
             </div>
