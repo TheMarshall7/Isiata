@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { EmailCapture } from '@/components/forms/EmailCapture'
+import { EarMasterySignup } from './EarMasterySignup'
 import { LiquidGold } from '@/components/layout/LiquidGold'
 import { InlineIcon, type InlineIconName } from '@/components/ui/InlineIcon'
 import { BEATS_HREF } from '@/lib/beats/beats'
@@ -117,11 +117,7 @@ export default function LinksPage() {
           ))}
         </nav>
 
-        <section className="mt-12 text-center">
-          <h2 className="mb-2 text-lg text-[#f3ede3]">Stay close</h2>
-          <p className="mb-5 text-sm leading-relaxed text-[#d5c8b8]">{SITE_CONFIG.signupPromise}</p>
-          <EmailCapture source="links" buttonLabel="Enter" className="items-center" />
-        </section>
+        <EarMasterySignup />
 
         <Link
           href="/"

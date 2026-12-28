@@ -11,6 +11,8 @@ interface EmailCaptureProps {
   className?: string
   /** Extra classes on the fused input/button shell */
   shellClassName?: string
+  /** Called with the email once the signup has gone through */
+  onJoined?: (email: string) => void
 }
 
 const fieldClass =
@@ -31,6 +33,7 @@ export function EmailCapture({
   buttonLabel = 'Subscribe',
   className,
   shellClassName,
+  onJoined,
 }: EmailCaptureProps) {
   const [email, setEmail] = useState('')
   const [name, setName] = useState('')
@@ -70,6 +73,7 @@ export function EmailCapture({
 
       analytics.joinList(source)
       setSuccess(true)
+      onJoined?.(email.trim().toLowerCase())
       setEmail('')
       setName('')
       setShowNameField(false)
