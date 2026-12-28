@@ -42,7 +42,6 @@ export default function AboutPage() {
                 discover into art, build things that expand what&apos;s possible, and help others question what
                 they&apos;ve been taught to believe.
               </p>
-              <p className="text-[#f0c681]">Create and transform.</p>
             </div>
           </div>
         </div>
