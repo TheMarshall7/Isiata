@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
+import { InlineIcon } from '@/components/ui/InlineIcon'
 import { analytics } from '@/lib/analytics'
 
 interface EmailCaptureProps {
@@ -119,12 +120,7 @@ export function EmailCapture({
         <button type="submit" disabled={loading} className={fusedButtonClass}>
           {loading ? '...' : buttonLabel}
           {!loading && (
-            <iconify-icon
-              icon="solar:arrow-right-linear"
-              width="14"
-              height="14"
-              className="transition-transform duration-300 group-hover:translate-x-0.5"
-            />
+            <InlineIcon icon="solar:arrow-right-linear" size={14} color="var(--isiata-ivory)" />
           )}
         </button>
       </div>

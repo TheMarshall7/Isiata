@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { EmailCapture } from '@/components/forms/EmailCapture'
 import { LiquidGold } from '@/components/layout/LiquidGold'
+import { InlineIcon, type InlineIconName } from '@/components/ui/InlineIcon'
 import { BEATS_HREF } from '@/lib/beats/beats'
 import { SITE_CONFIG } from '@/lib/constants'
 import { CONTACT_BOOKING_HREF } from '@/lib/contact/offerings'
@@ -13,11 +14,11 @@ import { DRUM_BUNDLE, DRUM_BUNDLE_HREF, DRUM_BUNDLE_PRICE } from '@/lib/tools/dr
 export const metadata: Metadata = buildPageMetadata(SEO_PAGES.links)
 
 /** The page every social bio points to. Edit, reorder or add links here. */
-const GROUPS: { title: string; links: { href: string; label: string; note: string; image?: string; icon?: string }[] }[] = [
+const GROUPS: { title: string; links: { href: string; label: string; note: string; image?: string; icon?: InlineIconName }[] }[] = [
   {
     title: 'Listen',
     links: [
-      { href: TWO_TALES.spotify, label: TWO_TALES.title, note: 'Play it on Spotify', image: TWO_TALES.cover },
+      { href: TWO_TALES.spotify, label: TWO_TALES.title, note: 'Play it on Spotify', image: '/links/two-tales.webp' },
       { href: '/sound', label: 'All music', note: 'Songs, the EP and visuals', icon: 'solar:music-notes-linear' },
       { href: BEATS_HREF, label: 'Beats', note: 'Listen to my beats', icon: 'solar:soundwave-linear' },
     ],
@@ -25,7 +26,7 @@ const GROUPS: { title: string; links: { href: string; label: string; note: strin
   {
     title: 'Make music',
     links: [
-      { href: DRUM_BUNDLE_HREF, label: DRUM_BUNDLE.title, note: `${DRUM_BUNDLE.totalSounds} sounds · ${DRUM_BUNDLE_PRICE.display}`, image: DRUM_BUNDLE.image },
+      { href: DRUM_BUNDLE_HREF, label: DRUM_BUNDLE.title, note: `${DRUM_BUNDLE.totalSounds} sounds · ${DRUM_BUNDLE_PRICE.display}`, image: '/links/tsukuyomi-drums.webp' },
       { href: '/tools/plugins/isi-bass', label: 'ISI Bass', note: 'Bass plugin · Coming soon', image: '/links/isi-bass.webp' },
       { href: '/tools/plugins/isynth-7', label: 'Isynth 7', note: 'FM synth plugin · Coming soon', image: '/links/isynth-7.webp' },
       { href: '/tools/training/ear-trainer', label: 'Ear Mastery', note: 'Free ear training', icon: 'solar:headphones-round-sound-linear' },
@@ -42,7 +43,7 @@ const GROUPS: { title: string; links: { href: string; label: string; note: strin
   },
 ]
 
-const SOCIALS = [
+const SOCIALS: { href: string; label: string; icon: InlineIconName }[] = [
   { href: SITE_CONFIG.links.instagram, label: 'Instagram', icon: 'mdi:instagram' },
   { href: SITE_CONFIG.links.tiktok, label: 'TikTok', icon: 'ic:baseline-tiktok' },
   { href: SITE_CONFIG.links.youtube, label: 'YouTube', icon: 'mdi:youtube' },
@@ -65,7 +66,7 @@ export default function LinksPage() {
             {SOCIALS.map((s) => (
               <li key={s.label}>
                 <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="flex h-11 w-11 items-center justify-center text-[#f0dfc8] transition-colors hover:text-[#f0c681]">
-                  <iconify-icon icon={s.icon} width="22" height="22" />
+                  <InlineIcon icon={s.icon} size={22} />
                 </a>
               </li>
             ))}
@@ -84,7 +85,7 @@ export default function LinksPage() {
                         {link.image ? (
                           <img src={link.image} alt="" className="h-full w-full object-contain" />
                         ) : (
-                          <iconify-icon icon={link.icon!} width="24" height="24" style={{ color: '#f0c681' }} />
+                          <InlineIcon icon={link.icon!} size={24} color="#f0c681" />
                         )}
                       </span>
                       <span className="min-w-0 flex-1">
@@ -92,7 +93,7 @@ export default function LinksPage() {
                         <span className="block text-balance text-sm text-[#d5c8b8]">{link.note}</span>
                       </span>
                       <span className="flex shrink-0 transition-transform group-hover:translate-x-1">
-                        <iconify-icon icon="solar:arrow-right-linear" width="18" height="18" style={{ color: '#d8aa67' }} />
+                        <InlineIcon icon="solar:arrow-right-linear" size={18} color="#d8aa67" />
                       </span>
                     </>
                   )
@@ -128,7 +129,7 @@ export default function LinksPage() {
         >
           Visit my website
           <span className="flex shrink-0 transition-transform group-hover:translate-x-1">
-            <iconify-icon icon="solar:arrow-right-linear" width="20" height="20" style={{ color: '#f0c681' }} />
+            <InlineIcon icon="solar:arrow-right-linear" size={20} color="#f0c681" />
           </span>
         </Link>
       </div>
