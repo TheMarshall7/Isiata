@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
   intro: 'I’m ISIATA. I make music, build the tools behind it, and help artists build their worlds.',
   /** The one bio, for search results, link previews and social profiles. */
   description:
-    'Artist and producer. I make music, instruments and artist worlds. Create and transform.',
+    'Artist and producer. I make music, plugins, artist worlds and systems. Create and transform.',
   /** What every email signup promises. There is one list, tagged by where someone joined. */
   signupPromise: 'One list for everything: new music, new tools and garment drops, before anyone else.',
   url: (process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || DEFAULT_SITE_URL).replace(

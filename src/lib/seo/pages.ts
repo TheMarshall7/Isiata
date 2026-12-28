@@ -197,7 +197,7 @@ export const SEO_PAGES = {
   about: {
     title: 'Story — Who Isiata Is',
     description:
-      'Artist and producer. I look past the surface of things and turn what I find into music, instruments and artist worlds.',
+      'Artist and producer. I look past the surface of things and turn what I find into music, plugins and artist worlds.',
     path: '/about',
     keywords: ['about ISIATA', 'creative universe', 'music and fashion'],
   },
