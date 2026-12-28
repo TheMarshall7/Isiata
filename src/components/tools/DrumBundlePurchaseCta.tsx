@@ -26,13 +26,11 @@ export function DrumBundlePurchaseCta({ variant = 'hero' }: DrumBundlePurchaseCt
 
         <div className="relative grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-10 lg:gap-14 items-center">
           <div className="mx-auto w-full max-w-xs lg:max-w-none">
-            <div className="aspect-square overflow-hidden rounded-lg border border-white/10 bg-black/20">
-              <img
-                src={DRUM_BUNDLE.image}
-                alt={DRUM_BUNDLE.title}
-                className="h-full w-full object-cover"
-              />
-            </div>
+            <img
+              src={DRUM_BUNDLE.image}
+              alt={DRUM_BUNDLE.title}
+              className="mx-auto h-auto w-full max-w-[16rem] object-contain lg:max-w-[22rem]"
+            />
           </div>
 
           <div className="text-center lg:text-left">
@@ -78,10 +76,10 @@ export function DrumBundlePurchaseCta({ variant = 'hero' }: DrumBundlePurchaseCt
   }
 
   return (
-    <div className="rounded-lg bg-surface-raised depth-shadow hover-glow overflow-hidden transition-all duration-500 gradient-border-tsukuyomi">
+    <div className="rounded-lg depth-shadow hover-glow overflow-hidden transition-all duration-500 gradient-border-tsukuyomi">
       <div className="grid grid-cols-1 lg:grid-cols-2">
-        <div className="aspect-square lg:aspect-auto overflow-hidden">
-          <img src={DRUM_BUNDLE.image} alt={DRUM_BUNDLE.title} className="w-full h-full object-cover" />
+        <div className="flex items-center justify-center px-6 pt-8 lg:p-10">
+          <img src={DRUM_BUNDLE.image} alt={DRUM_BUNDLE.title} className="h-auto w-full max-w-[18rem] object-contain lg:max-w-[26rem]" />
         </div>
 
         <div className="p-8 md:p-12 flex flex-col justify-center">
