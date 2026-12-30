@@ -6,6 +6,7 @@ import {
   PLUGIN_BILLING_CANCEL_HREF,
   PLUGIN_BILLING_SUCCESS_HREF,
   getBillingPriceId,
+  getLicenceProductId,
   resolveBillableProduct,
   type BillingKind,
 } from '@/lib/tools/plugin-checkout'
@@ -37,8 +38,9 @@ export async function POST(request: NextRequest) {
   const kind = body.kind as BillingKind
   const priceKey = product.priceKey
   const priceId = getBillingPriceId(kind, priceKey)
+  const licenceId = getLicenceProductId(kind, priceKey)
 
-  if (!priceId) {
+  if (!priceId || !licenceId) {
     return NextResponse.json(
       { error: `${product.name} is not on sale yet. Leave your email on the page and I will let you know.` },
       { status: 403 }
@@ -55,7 +57,9 @@ export async function POST(request: NextRequest) {
   const validEmail = EMAIL_PATTERN.test(email) ? email : ''
 
   const metadata: Record<string, string> = {
-    product: 'isiata-plugins',
+    // The licence server reads this to decide which serial to issue.
+    product: licenceId,
+    catalog: 'isiata-plugins',
     kind,
     key: priceKey,
     name: product.name,

@@ -1295,7 +1295,7 @@ export const PLUGIN_SHARED_FACTS = [
   },
   {
     label: 'Install',
-    body: 'Every plugin ships as its own folder and zip, plus a bundle with Install All and Uninstall All.',
+    body: 'Download the Windows installer and run it. Paid plugins unlock with the serial I email you.',
   },
   { label: 'Made by', body: 'Isiata. Created by Brian Marshall.' },
 ] as const

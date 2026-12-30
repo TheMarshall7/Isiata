@@ -62,7 +62,7 @@ export function getBillingPriceId(kind: BillingKind, key: string): string | unde
 
 /** True when the product has a Stripe Price and can be bought. */
 export function isBillingAvailable(kind: BillingKind, key: string): boolean {
-  return Boolean(getBillingPriceId(kind, key))
+  return Boolean(getBillingPriceId(kind, key) && getLicenceProductId(kind, key))
 }
 
 export type BillableProduct = {
@@ -70,6 +70,25 @@ export type BillableProduct = {
   mode: 'payment' | 'subscription'
   /** Key used to find the Stripe Price: product slug, or the plan for subscriptions */
   priceKey: string
+}
+
+/**
+ * The id the licence server issues a serial for. It must match a key of SKUS in the Drum Engine
+ * repo's licensing/worker/src/catalog.js: an unknown id is refused after the buyer has paid.
+ * Most products use their site slug. These are the exceptions.
+ */
+const LICENCE_IDS: Record<string, string> = {
+  'plugin:isynth-7': 'isynth7',
+  'subscription:monthly': 'isi-access',
+  'subscription:annual': 'isi-access-annual',
+}
+
+/** Plugins the licence server cannot issue a serial for yet, so they must not take payment. */
+const NO_LICENCE_YET = new Set(['isi-vox'])
+
+export function getLicenceProductId(kind: BillingKind, key: string): string | undefined {
+  if (kind === 'plugin' && NO_LICENCE_YET.has(key)) return undefined
+  return LICENCE_IDS[`${kind}:${key}`] ?? key
 }
 
 /** Validates a checkout request against the catalogue. Returns undefined for anything not sellable. */
