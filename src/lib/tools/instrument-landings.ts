@@ -37,6 +37,8 @@ export type InstrumentLanding = {
   heroShot: LandingShot
   /** Leave empty until the walkthrough video is uploaded */
   videoUrl: string
+  /** Still shown before the video plays */
+  videoPoster?: string
   videoTitle: string
   videoCaption: string
   videoBlurb: string
@@ -72,8 +74,9 @@ export const INSTRUMENT_LANDINGS: Record<string, InstrumentLanding> = {
       cssWidth: 1180,
       alt: 'ISI Bass main interface with keyboard, tone, character, amp, cabinet and player styles',
     },
-    videoUrl: '',
-    videoTitle: 'Hear the whole low end.',
+    videoUrl: '/videos/isi-bass-product-video.mp4',
+    videoPoster: '/videos/isi-bass-product-video.jpg',
+    videoTitle: 'See it in action.',
     videoCaption: 'Key bass, synth bass and 808. One instrument, from the first note.',
     videoBlurb: 'Key bass, bass synth, and 808. One take through the whole instrument.',
     problem: {
@@ -224,8 +227,9 @@ export const INSTRUMENT_LANDINGS: Record<string, InstrumentLanding> = {
       cssWidth: 1536,
       alt: 'Isynth 7 main page with preset browser, macros, algorithm, envelope, operator levels and filter',
     },
-    videoUrl: '',
-    videoTitle: 'Hear it play.',
+    videoUrl: '/videos/isynth-7-product-video.mp4',
+    videoPoster: '/videos/isynth-7-product-video.jpg',
+    videoTitle: 'See it in action.',
     videoCaption: 'Electric pianos, bells, basses and glassy leads, from real FM.',
     videoBlurb: 'Pick a preset, turn a macro, then open FM Edit. One take through the instrument.',
     problem: {

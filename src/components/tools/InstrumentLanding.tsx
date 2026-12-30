@@ -76,11 +76,11 @@ function SectionHeading({
   )
 }
 
-function VideoSlot({ url, blurb }: { url: string; blurb: string }) {
+function VideoSlot({ url, poster, blurb }: { url: string; poster?: string; blurb: string }) {
   return (
     <div id="demo-video" className="relative aspect-video overflow-hidden rounded-lg border border-white/10 bg-black/60 depth-shadow">
       {url ? (
-        <video className="h-full w-full object-cover" controls playsInline preload="metadata" src={url}>
+        <video className="h-full w-full object-cover" controls playsInline preload="metadata" poster={poster} src={url}>
           Your browser does not support embedded video.
         </video>
       ) : (
@@ -284,7 +284,7 @@ export function InstrumentLanding({ plugin, content }: { plugin: PluginSpec; con
       {content.videoUrl ? (
       <section aria-label={`${plugin.name} demo video`} className="mx-auto w-full max-w-5xl text-center">
         <h2 className="mb-5 font-sans text-2xl font-normal uppercase tracking-normal text-gold sm:text-3xl">{content.videoTitle}</h2>
-        <VideoSlot url={content.videoUrl} blurb={content.videoBlurb} />
+        <VideoSlot url={content.videoUrl} poster={content.videoPoster} blurb={content.videoBlurb} />
         <p className="mt-5 text-sm leading-relaxed text-zinc-500">{content.videoCaption}</p>
       </section>
       ) : null}
