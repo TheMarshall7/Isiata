@@ -3,8 +3,8 @@ import Stripe from 'stripe'
 import { absoluteUrl } from '@/lib/seo/site'
 import { getStripeSecretKey } from '@/lib/tools/tsukuyomi-checkout'
 import {
-  PLUGIN_BILLING_CANCEL_HREF,
   PLUGIN_BILLING_SUCCESS_HREF,
+  billingCheckoutHref,
   getBillingPriceId,
   getLicenceProductId,
   resolveBillableProduct,
@@ -68,7 +68,7 @@ export async function POST(request: NextRequest) {
   try {
     const stripe = new Stripe(secretKey)
     const successUrl = `${absoluteUrl(PLUGIN_BILLING_SUCCESS_HREF)}?session_id={CHECKOUT_SESSION_ID}`
-    const cancelUrl = absoluteUrl(PLUGIN_BILLING_CANCEL_HREF)
+    const cancelUrl = absoluteUrl(billingCheckoutHref(kind, priceKey))
 
     const session = await stripe.checkout.sessions.create({
       mode: product.mode,

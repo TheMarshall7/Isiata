@@ -143,7 +143,7 @@ const FUNNEL_CONTENT: Record<string, FunnelContent> = {
       role: 'Artist',
       quote: 'Working with ISIATA has truly taken my career to the next level...',
       avatar:
-        'https://storage.googleapis.com/msgsndr/F1J2yvd2AUT4owDs9EPl/media/67dcfc124bc20a014e0890b9.png',
+        '/media/67dcfc124bc20a014e0890b9.png',
     },
     ctaLabel: SYSTEMS_CTA_LABEL,
     accountHeadline: 'Your backend runs from one creator account',
@@ -315,7 +315,7 @@ const FUNNEL_CONTENT: Record<string, FunnelContent> = {
       role: 'Artist',
       quote: 'Working with you has been the best investment I could have made...',
       avatar:
-        'https://storage.googleapis.com/msgsndr/F1J2yvd2AUT4owDs9EPl/media/67dcfc120a7728534876c64b.png',
+        '/media/67dcfc120a7728534876c64b.png',
     },
     ctaLabel: SYSTEMS_CTA_LABEL,
     accountHeadline: 'Your account converts traffic and revives dead leads',
@@ -482,7 +482,7 @@ const FUNNEL_CONTENT: Record<string, FunnelContent> = {
       role: 'Artist',
       quote: 'Working with ISIATA has truly taken my career to the next level...',
       avatar:
-        'https://storage.googleapis.com/msgsndr/F1J2yvd2AUT4owDs9EPl/media/67dcfc124bc20a014e0890b9.png',
+        '/media/67dcfc124bc20a014e0890b9.png',
     },
     ctaLabel: SYSTEMS_CTA_LABEL,
     accountHeadline: 'Your account runs the full client journey on autopilot',
@@ -649,7 +649,7 @@ const FUNNEL_CONTENT: Record<string, FunnelContent> = {
       role: 'Artist',
       quote: 'Working with you has been the best investment I could have made...',
       avatar:
-        'https://storage.googleapis.com/msgsndr/F1J2yvd2AUT4owDs9EPl/media/67dcfc120a7728534876c64b.png',
+        '/media/67dcfc120a7728534876c64b.png',
     },
     ctaLabel: SYSTEMS_CTA_LABEL,
     accountHeadline: 'Your account connects every income stream you have',
@@ -816,7 +816,7 @@ const FUNNEL_CONTENT: Record<string, FunnelContent> = {
       role: 'Artist',
       quote: 'Working with ISIATA has truly taken my career to the next level...',
       avatar:
-        'https://storage.googleapis.com/msgsndr/F1J2yvd2AUT4owDs9EPl/media/67dcfc124bc20a014e0890b9.png',
+        '/media/67dcfc124bc20a014e0890b9.png',
     },
     ctaLabel: SYSTEMS_CTA_LABEL,
     accountHeadline: 'Your system, architected around your business',
@@ -977,16 +977,16 @@ export const FUNNEL_TESTIMONIALS = [
   {
     name: 'Moqemae',
     avatar:
-      'https://storage.googleapis.com/msgsndr/F1J2yvd2AUT4owDs9EPl/media/67dcfc124bc20a014e0890b9.png',
+      '/media/67dcfc124bc20a014e0890b9.png',
     screenshot:
-      'https://storage.googleapis.com/msgsndr/F1J2yvd2AUT4owDs9EPl/media/67dcfc124bc20a323c0890ba.png',
+      '/media/67dcfc124bc20a323c0890ba.png',
   },
   {
     name: 'Jozy',
     avatar:
-      'https://storage.googleapis.com/msgsndr/F1J2yvd2AUT4owDs9EPl/media/67dcfc120a7728534876c64b.png',
+      '/media/67dcfc120a7728534876c64b.png',
     screenshot:
-      'https://storage.googleapis.com/msgsndr/F1J2yvd2AUT4owDs9EPl/media/67dcfc1276f60c1083fd0333.png',
+      '/media/67dcfc1276f60c1083fd0333.png',
   },
 ]
 

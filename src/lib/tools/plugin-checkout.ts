@@ -125,3 +125,10 @@ export function bundleCheckoutHref(bundle: PluginBundle): string {
 export function pluginCheckoutHref(plugin: PluginSpec): string {
   return `${PLUGINS_HREF}/${plugin.slug}/checkout`
 }
+
+/** Where Stripe sends a buyer who backs out: the same checkout, with a note that nothing was charged. */
+export function billingCheckoutHref(kind: BillingKind, key: string): string {
+  if (kind === 'subscription') return `${SUBSCRIPTION_CHECKOUT_HREF}?plan=${key}&cancelled=1`
+  const folder = kind === 'bundle' ? `${PLUGINS_HREF}/bundles` : PLUGINS_HREF
+  return `${folder}/${key}/checkout?cancelled=1`
+}

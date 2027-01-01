@@ -4,7 +4,6 @@ import { PluginCheckout, type CheckoutSummary } from '@/components/tools/PluginC
 import { buildPageMetadata } from '@/lib/seo/metadata'
 import {
   ISI_CREATE_SUBSCRIPTION,
-  PLUGIN_SHARED_FACTS,
   SUBSCRIPTION_HREF,
   getSubscriptionPlugins,
 } from '@/lib/tools/plugins'
@@ -71,8 +70,6 @@ export default function SubscriptionCheckoutPage({
     priceNote: option.note,
     included: plugins.map((p) => p.name),
     includedLabel: `Every plugin · ${plugins.length}`,
-    formats: PLUGIN_SHARED_FACTS[0].body,
-    install: PLUGIN_SHARED_FACTS[1].body,
     notifySource: `checkout_subscription_${plan}`,
     notifyLabel: 'Notify me on launch',
     backHref: SUBSCRIPTION_HREF,

@@ -88,8 +88,8 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: 'https://storage.googleapis.com/msgsndr/F1J2yvd2AUT4owDs9EPl/media/67e216041870f43c643a7e9a.png',
-    apple: 'https://storage.googleapis.com/msgsndr/F1J2yvd2AUT4owDs9EPl/media/67e216041870f43c643a7e9a.png',
+    icon: '/media/67e216041870f43c643a7e9a.png',
+    apple: '/media/67e216041870f43c643a7e9a.png',
   },
   ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
     ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }

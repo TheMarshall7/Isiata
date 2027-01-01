@@ -348,9 +348,9 @@ export const ARTIST_TESTIMONIALS = [
     name: 'Jozy',
     role: 'Artist',
     avatar:
-      'https://storage.googleapis.com/msgsndr/F1J2yvd2AUT4owDs9EPl/media/67dcfc120a7728534876c64b.png',
+      '/media/67dcfc120a7728534876c64b.png',
     screenshot:
-      'https://storage.googleapis.com/msgsndr/F1J2yvd2AUT4owDs9EPl/media/67dcfc1276f60c1083fd0333.png',
+      '/media/67dcfc1276f60c1083fd0333.png',
     highlight: 'The best investment I could have made for my music.',
     quote: [
       'Working with you has been the best investment I could have made for my music. Your knowledge and understanding of how to bring creative ideas to life has not only been a huge pleasure to witness, but also an undeniable asset to every song.',
@@ -362,9 +362,9 @@ export const ARTIST_TESTIMONIALS = [
     name: 'Moqemae',
     role: 'Artist',
     avatar:
-      'https://storage.googleapis.com/msgsndr/F1J2yvd2AUT4owDs9EPl/media/67dcfc124bc20a014e0890b9.png',
+      '/media/67dcfc124bc20a014e0890b9.png',
     screenshot:
-      'https://storage.googleapis.com/msgsndr/F1J2yvd2AUT4owDs9EPl/media/67dcfc124bc20a323c0890ba.png',
+      '/media/67dcfc124bc20a323c0890ba.png',
     highlight: 'Truly taken my career to the next level.',
     quote: [
       'Working with Isiata has truly taken my career to the next level. His mixing and mastering services have elevated my tracks to a professional standard, and his production quality is top-tier.',

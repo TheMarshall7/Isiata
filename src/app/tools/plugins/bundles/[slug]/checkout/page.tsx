@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { PluginCheckout, type CheckoutSummary } from '@/components/tools/PluginCheckout'
 import { buildPageMetadata } from '@/lib/seo/metadata'
-import { PLUGIN_SHARED_FACTS, bundleHref, getBundle, getBundlePlugins } from '@/lib/tools/plugins'
+import { bundleHref, getBundle, getBundlePlugins } from '@/lib/tools/plugins'
 import { bundleCheckoutHref, isBillingAvailable } from '@/lib/tools/plugin-checkout'
 
 // Reads the Stripe price environment at request time, so a price can go live without a rebuild.
@@ -43,8 +43,6 @@ export default function BundleCheckoutPage({ params }: { params: Params }) {
     priceNote: 'Launch price. One purchase covers every plugin in the bundle.',
     included: plugins.map((p) => p.name),
     includedLabel: 'What you get',
-    formats: PLUGIN_SHARED_FACTS[0].body,
-    install: PLUGIN_SHARED_FACTS[1].body,
     notifySource: `checkout_bundle_${bundle.slug}`,
     backHref: bundleHref(bundle),
     backLabel: `Back to ${bundle.name}`,

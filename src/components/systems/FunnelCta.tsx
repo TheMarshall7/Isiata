@@ -12,8 +12,8 @@ type FunnelCtaProps = {
 }
 
 const AVATAR_URLS = [
-  'https://storage.googleapis.com/msgsndr/F1J2yvd2AUT4owDs9EPl/media/67dcfc124bc20a014e0890b9.png',
-  'https://storage.googleapis.com/msgsndr/F1J2yvd2AUT4owDs9EPl/media/67dcfc120a7728534876c64b.png',
+  '/media/67dcfc124bc20a014e0890b9.png',
+  '/media/67dcfc120a7728534876c64b.png',
 ]
 
 export function FunnelCta({

@@ -26,8 +26,9 @@ export default function PluginBillingSuccessPage() {
           Payment received
         </h1>
         <p className="mb-8 text-sm leading-relaxed text-zinc-400 md:text-base">
-          Thank you. Your serial is on its way to your email. Run the Windows installer, open the plugin,
-          choose Activate and paste the serial. Keep that email somewhere safe.
+          Thank you. Your serial and download link are on their way to your email. Install the plugin, open it,
+          press Activate and paste the serial. If nothing arrives in a few minutes, check your spam folder,
+          then contact me.
         </p>
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link

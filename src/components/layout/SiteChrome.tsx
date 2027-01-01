@@ -40,6 +40,16 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     )
   }
 
+  // Plugin, bundle and subscription checkouts bring their own slim bar, so nothing pulls the buyer away.
+  if (pathname && /^\/tools\/plugins\/.+\/checkout$/.test(pathname)) {
+    return (
+      <>
+        <BackgroundEffects />
+        <main className="relative z-10">{children}</main>
+      </>
+    )
+  }
+
   return (
     <>
       <ScrollbarVisibility />

@@ -19,13 +19,13 @@ const WHAT_TO_EXPECT = [
 const TESTIMONIALS = [
   {
     name: 'Moqemae',
-    avatar: 'https://storage.googleapis.com/msgsndr/F1J2yvd2AUT4owDs9EPl/media/67dcfc124bc20a014e0890b9.png',
-    screenshot: 'https://storage.googleapis.com/msgsndr/F1J2yvd2AUT4owDs9EPl/media/67dcfc124bc20a323c0890ba.png',
+    avatar: '/media/67dcfc124bc20a014e0890b9.png',
+    screenshot: '/media/67dcfc124bc20a323c0890ba.png',
   },
   {
     name: 'Jozy',
-    avatar: 'https://storage.googleapis.com/msgsndr/F1J2yvd2AUT4owDs9EPl/media/67dcfc120a7728534876c64b.png',
-    screenshot: 'https://storage.googleapis.com/msgsndr/F1J2yvd2AUT4owDs9EPl/media/67dcfc1276f60c1083fd0333.png',
+    avatar: '/media/67dcfc120a7728534876c64b.png',
+    screenshot: '/media/67dcfc1276f60c1083fd0333.png',
   },
 ]
 
