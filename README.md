@@ -165,3 +165,17 @@ Private - All rights reserved
 ## Contact
 
 For questions or support, visit [isiata.com/contact](https://isiata.com/contact)
+
+## Hosting
+
+isiata.com runs on Cloudflare (Worker `isiata-site`). Pushing to GitHub does not update it. To publish:
+
+```
+npm run deploy
+```
+
+- Audio, video and images over 200 KB are served from the R2 bucket `isiata-site-media`. The deploy
+  command sends new and changed ones and records them in `scripts/r2-files.json`: commit that file.
+- Secrets such as `STRIPE_SECRET_KEY` are set on the Worker: `npx wrangler secret put STRIPE_SECRET_KEY`.
+- Vercel still builds every push as a backup. To go back to it, delete the two `isiata.com` routes on the
+  Worker in the Cloudflare dashboard. DNS still points at Vercel, so it takes over straight away.

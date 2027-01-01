@@ -5,9 +5,11 @@ export { DOQueueHandler, DOShardedTagCache, BucketCachePurge } from '../.open-ne
 const AUDIO_VIDEO = /\.(mp3|wav|mp4)$/i
 const STORED = /\.(mp3|wav|mp4|png|jpe?g|webp|gif|svg)$/i
 
-/** A test copy stays locked unless the visitor came through the private link. isiata.com has no lock. */
+const LIVE_HOSTS = new Set(['www.isiata.com', 'isiata.com'])
+
+/** Any other address is a test copy: locked unless the visitor came through the private link. */
 function locked(request, env, url) {
-  if (env.PUBLIC_SITE === 'true') return null
+  if (LIVE_HOSTS.has(url.hostname)) return null
   const key = env.TRIAL_KEY
   if (key && url.searchParams.get('key') === key) {
     url.searchParams.delete('key')
@@ -66,6 +68,9 @@ export default {
   async fetch(incoming, env, ctx) {
     const request = original(incoming, new URL(incoming.url))
     const url = new URL(request.url)
+    if (url.hostname === 'isiata.com' || (url.hostname === 'www.isiata.com' && url.protocol === 'http:')) {
+      return Response.redirect(`https://www.isiata.com${url.pathname}${url.search}`, 308)
+    }
     const stop = locked(request, env, url)
     if (stop) return stop
 
@@ -79,9 +84,9 @@ export default {
       if (!response && STORED.test(url.pathname)) response = await media(request, env, url)
     }
     response ??= await site.fetch(request, env, ctx)
-    if (env.PUBLIC_SITE === 'true') return response
     response = new Response(response.body, response)
-    response.headers.set('X-Robots-Tag', 'noindex')
+    if (LIVE_HOSTS.has(url.hostname)) response.headers.set('Strict-Transport-Security', 'max-age=63072000')
+    else response.headers.set('X-Robots-Tag', 'noindex')
     return response
   },
 }

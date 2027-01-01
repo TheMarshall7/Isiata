@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "add-beat": "node scripts/add-beat.mjs"
+    "add-beat": "node scripts/add-beat.mjs",
+    "deploy": "opennextjs-cloudflare build && node scripts/media-to-r2.mjs upload && node scripts/media-to-r2.mjs strip && wrangler deploy"
   },
   "dependencies": {
     "@stripe/stripe-js": "^8.6.1",

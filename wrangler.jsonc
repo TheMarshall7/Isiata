@@ -1,15 +1,17 @@
 {
-  // The private test copy of isiata.com on Cloudflare.
-  "name": "isiata-trial",
+  // isiata.com on Cloudflare. wrangler.trial.jsonc is the private test copy.
+  "name": "isiata-site",
   "main": "cloudflare/worker.js",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  "assets": {
-    "directory": ".open-next/assets",
-    "binding": "ASSETS",
-    "run_worker_first": true,
-    "html_handling": "none"
-  },
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS", "html_handling": "none" },
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "isiata-site-media" }],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  "workers_dev": false,
+  // These routes sit in front of Vercel. Delete them in the Cloudflare dashboard and isiata.com
+  // is served by Vercel again straight away: the DNS records still point there.
+  "routes": [
+    { "pattern": "www.isiata.com/*", "zone_name": "isiata.com" },
+    { "pattern": "isiata.com/*", "zone_name": "isiata.com" }
+  ]
 }
