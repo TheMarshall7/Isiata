@@ -1,0 +1,11 @@
+{
+  // Puts isiata.com back on Vercel: npx wrangler deploy -c wrangler.vercel.jsonc
+  "name": "isiata-site",
+  "main": "cloudflare/to-vercel.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "www.isiata.com/*", "zone_name": "isiata.com" },
+    { "pattern": "isiata.com/*", "zone_name": "isiata.com" }
+  ]
+}

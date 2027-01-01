@@ -4,12 +4,10 @@
   "main": "cloudflare/worker.js",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  "assets": { "directory": ".open-next/assets", "binding": "ASSETS", "html_handling": "none" },
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "isiata-site-media" }],
   "observability": { "enabled": true },
   "workers_dev": false,
-  // These routes sit in front of Vercel. Delete them in the Cloudflare dashboard and isiata.com
-  // is served by Vercel again straight away: the DNS records still point there.
+  // These routes sit in front of Vercel, where DNS still points. wrangler.vercel.jsonc goes back to it.
   "routes": [
     { "pattern": "www.isiata.com/*", "zone_name": "isiata.com" },
     { "pattern": "isiata.com/*", "zone_name": "isiata.com" }

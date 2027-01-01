@@ -1,9 +1,9 @@
-// Entry point on Cloudflare: small files from the asset store, audio, video and large images from R2, pages from Next.js.
+// Entry point on Cloudflare: every file comes from R2 (see scripts/files-to-r2.mjs), pages from Next.js.
 import site from '../.open-next/worker.js'
+import { r2Key } from './r2-key.mjs'
 export { DOQueueHandler, DOShardedTagCache, BucketCachePurge } from '../.open-next/worker.js'
 
-const AUDIO_VIDEO = /\.(mp3|wav|mp4)$/i
-const STORED = /\.(mp3|wav|mp4|png|jpe?g|webp|gif|svg)$/i
+const FILE = /\.[a-z0-9]+$/i
 
 const LIVE_HOSTS = new Set(['www.isiata.com', 'isiata.com'])
 
@@ -31,8 +31,13 @@ function locked(request, env, url) {
 }
 
 /** Serves one R2 object, with byte ranges: iPhones need them to play and skip through a file. */
-async function media(request, env, url) {
-  const key = decodeURIComponent(url.pathname.slice(1))
+async function stored(request, env, url) {
+  let key
+  try {
+    key = r2Key(decodeURIComponent(url.pathname.slice(1)))
+  } catch {
+    return null
+  }
   const wantsRange = request.headers.has('Range')
   let object
   try {
@@ -58,6 +63,16 @@ async function media(request, env, url) {
   return new Response(request.method === 'HEAD' ? null : object.body, { status, headers })
 }
 
+/** Next.js reads its built pages through env.ASSETS. This answers from R2 instead of Cloudflare's asset store. */
+function filesFromR2(env) {
+  return {
+    async fetch(input, init) {
+      const request = new Request(input, init)
+      return (await stored(request, env, new URL(request.url))) ?? new Response(null, { status: 404 })
+    },
+  }
+}
+
 /** Resizing is not set up on Cloudflare, so /_next/image answers with the original file at full quality. */
 function original(request, url) {
   const source = url.pathname === '/_next/image' ? url.searchParams.get('url') : null
@@ -75,15 +90,9 @@ export default {
     if (stop) return stop
 
     let response
-    if (request.method === 'GET' || request.method === 'HEAD') {
-      // Small files, then R2, then the site. See scripts/media-to-r2.mjs for what lives where.
-      if (!AUDIO_VIDEO.test(url.pathname)) {
-        const file = await env.ASSETS.fetch(request)
-        if (file.status !== 404) response = file
-      }
-      if (!response && STORED.test(url.pathname)) response = await media(request, env, url)
-    }
-    response ??= await site.fetch(request, env, ctx)
+    const read = request.method === 'GET' || request.method === 'HEAD'
+    if (read && FILE.test(url.pathname) && !url.pathname.startsWith('/cdn-cgi/')) response = await stored(request, env, url)
+    response ??= await site.fetch(request, { ...env, ASSETS: filesFromR2(env) }, ctx)
     response = new Response(response.body, response)
     if (LIVE_HOSTS.has(url.hostname)) response.headers.set('Strict-Transport-Security', 'max-age=63072000')
     else response.headers.set('X-Robots-Tag', 'noindex')

@@ -171,11 +171,14 @@ For questions or support, visit [isiata.com/contact](https://isiata.com/contact)
 isiata.com runs on Cloudflare (Worker `isiata-site`). Pushing to GitHub does not update it. To publish:
 
 ```
-npm run deploy
+npm run cf:go-live
 ```
 
-- Audio, video and images over 200 KB are served from the R2 bucket `isiata-site-media`. The deploy
-  command sends new and changed ones and records them in `scripts/r2-files.json`: commit that file.
+`npm run cf:test-copy` publishes the private test copy instead.
+
+- Every file and every built page is served from the R2 bucket `isiata-site-media`, not Cloudflare's asset
+  store, which stalled for 5 to 20 seconds on files nobody had opened recently. `scripts/files-to-r2.mjs`
+  uploads what is new and records public files in `scripts/r2-files.json`: commit that file.
 - Secrets such as `STRIPE_SECRET_KEY` are set on the Worker: `npx wrangler secret put STRIPE_SECRET_KEY`.
-- Vercel still builds every push as a backup. To go back to it, delete the two `isiata.com` routes on the
-  Worker in the Cloudflare dashboard. DNS still points at Vercel, so it takes over straight away.
+- Vercel still builds every push as a backup. To go back to it: `npx wrangler deploy -c wrangler.vercel.jsonc`.
+  Both versions answer for up to a minute while it changes over.

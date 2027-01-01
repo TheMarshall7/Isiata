@@ -9,7 +9,9 @@
     "start": "next start",
     "lint": "next lint",
     "add-beat": "node scripts/add-beat.mjs",
-    "deploy": "opennextjs-cloudflare build && node scripts/media-to-r2.mjs upload && node scripts/media-to-r2.mjs strip && wrangler deploy"
+    "cf:build": "opennextjs-cloudflare build && node scripts/files-to-r2.mjs",
+    "cf:test-copy": "npm run cf:build && wrangler deploy -c wrangler.trial.jsonc",
+    "cf:go-live": "npm run cf:build && wrangler deploy"
   },
   "dependencies": {
     "@stripe/stripe-js": "^8.6.1",
