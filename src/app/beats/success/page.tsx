@@ -16,7 +16,8 @@ export const metadata: Metadata = buildPageMetadata({
   noIndex: true,
 })
 
-export default async function BeatSuccessPage({ searchParams }: { searchParams: { session_id?: string } }) {
+export default async function BeatSuccessPage(props: { searchParams: Promise<{ session_id?: string }> }) {
+  const searchParams = await props.searchParams;
   let order: BeatOrder | null = null
   let unreachable = false
   try {

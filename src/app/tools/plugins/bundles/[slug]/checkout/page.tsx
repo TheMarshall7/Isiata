@@ -10,7 +10,8 @@ export const dynamic = 'force-dynamic'
 
 type Params = { slug: string }
 
-export function generateMetadata({ params }: { params: Params }): Metadata {
+export async function generateMetadata(props: { params: Promise<Params> }): Promise<Metadata> {
+  const params = await props.params;
   const bundle = getBundle(params.slug)
   if (!bundle) return {}
   return {
@@ -24,7 +25,8 @@ export function generateMetadata({ params }: { params: Params }): Metadata {
   }
 }
 
-export default function BundleCheckoutPage({ params }: { params: Params }) {
+export default async function BundleCheckoutPage(props: { params: Promise<Params> }) {
+  const params = await props.params;
   const bundle = getBundle(params.slug)
   if (!bundle) notFound()
 

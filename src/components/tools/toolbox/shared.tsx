@@ -75,7 +75,7 @@ export function CopyValue({
   copyAs?: string
 }) {
   const [copied, setCopied] = useState(false)
-  const timer = useRef<ReturnType<typeof setTimeout>>()
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const numeric = typeof value === 'number'
   const animated = useAnimatedNumber(numeric ? value : 0)
   const text = numeric ? (Number.isFinite(animated) ? animated.toFixed(decimals) : '—') : value

@@ -1,6 +1,7 @@
 // Global type declarations for custom elements
 
-declare namespace JSX {
+declare module 'react' {
+ namespace JSX {
   interface IntrinsicElements {
     'iconify-icon': React.DetailedHTMLProps<
       React.HTMLAttributes<HTMLElement> & {
@@ -14,4 +15,7 @@ declare namespace JSX {
       HTMLElement
     >
   }
+ }
 }
+
+export {}

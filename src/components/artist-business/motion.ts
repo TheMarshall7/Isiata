@@ -16,7 +16,7 @@ export function usePrefersReducedMotion() {
 }
 
 /** Flips to true once, the first time the element is meaningfully on screen. */
-export function useInViewOnce<T extends Element>(threshold = 0.35): [RefObject<T>, boolean] {
+export function useInViewOnce<T extends Element>(threshold = 0.35): [RefObject<T | null>, boolean] {
   const ref = useRef<T>(null)
   const [seen, setSeen] = useState(false)
   useEffect(() => {
@@ -47,7 +47,7 @@ export function useCountUp(target: number, active = true, duration = 700) {
   const reduced = usePrefersReducedMotion()
   const [value, setValue] = useState(0)
   const current = useRef(0)
-  const frame = useRef<number>()
+  const frame = useRef<number | undefined>(undefined)
 
   useEffect(() => {
     if (!active) return

@@ -11,14 +11,15 @@ import { buildPageMetadata } from '@/lib/seo/metadata'
 import { garmentMeta } from '@/lib/seo/pages'
 
 type Props = {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }
 
 export function generateStaticParams() {
   return getAllGarmentSlugs().map((slug) => ({ slug }))
 }
 
-export function generateMetadata({ params }: Props): Metadata {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params;
   const product = getGarmentBySlug(params.slug)
   if (!product) return { title: 'Garment Not Found' }
 
@@ -26,7 +27,8 @@ export function generateMetadata({ params }: Props): Metadata {
   return buildPageMetadata(meta)
 }
 
-export default function GarmentProductPage({ params }: Props) {
+export default async function GarmentProductPage(props: Props) {
+  const params = await props.params;
   const product = getGarmentBySlug(params.slug)
   if (!product) notFound()
 

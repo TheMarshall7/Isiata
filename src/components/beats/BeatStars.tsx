@@ -61,7 +61,7 @@ export function BeatStars({ player, active }: { player: BeatPlayer; active: bool
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const beatRef = useRef(beat)
   beatRef.current = beat
-  const redrawRef = useRef<() => void>()
+  const redrawRef = useRef<(() => void) | undefined>(undefined)
 
   useEffect(() => {
     const canvas = canvasRef.current!

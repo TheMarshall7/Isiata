@@ -28,11 +28,12 @@ export const metadata: Metadata = {
   }),
 }
 
-export default function SubscriptionCheckoutPage({
-  searchParams,
-}: {
-  searchParams: { plan?: string }
-}) {
+export default async function SubscriptionCheckoutPage(
+  props: {
+    searchParams: Promise<{ plan?: string }>
+  }
+) {
+  const searchParams = await props.searchParams;
   const plan: SubscriptionPlan = isSubscriptionPlan(searchParams.plan) ? searchParams.plan : 'monthly'
   const option = ISI_ACCESS_PLANS[plan]
   const plugins = getSubscriptionPlugins()

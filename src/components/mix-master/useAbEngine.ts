@@ -173,7 +173,7 @@ export function useAbEngine({ beforeUrl, afterUrl, divider, matchVolume, focus }
   const [position, setPosition] = useState(0)
 
   const engineRef = useRef<Engine | null>(null)
-  const rafRef = useRef<number>()
+  const rafRef = useRef<number | undefined>(undefined)
   const live = useRef({ divider, matchVolume, focus, pair })
   live.current = { divider, matchVolume, focus, pair }
   const sideRef = useRef<'before' | 'after' | null>(null)

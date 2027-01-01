@@ -10,7 +10,8 @@ export const dynamic = 'force-dynamic'
 
 type Params = { slug: string }
 
-export function generateMetadata({ params }: { params: Params }): Metadata {
+export async function generateMetadata(props: { params: Promise<Params> }): Promise<Metadata> {
+  const params = await props.params;
   const plugin = getPlugin(params.slug)
   if (!plugin) return {}
   return {
@@ -24,7 +25,8 @@ export function generateMetadata({ params }: { params: Params }): Metadata {
   }
 }
 
-export default function PluginCheckoutPage({ params }: { params: Params }) {
+export default async function PluginCheckoutPage(props: { params: Promise<Params> }) {
+  const params = await props.params;
   const plugin = getPlugin(params.slug)
   if (!plugin || plugin.href) notFound()
   if (!isPaidStandalonePlugin(plugin)) redirect(pluginHref(plugin))

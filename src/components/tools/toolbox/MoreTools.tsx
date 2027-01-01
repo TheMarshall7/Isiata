@@ -68,7 +68,7 @@ export function Metronome({ bpm }: { bpm: number }) {
   beatsRef.current = Number(beats)
   accentRef.current = accent
 
-  const timerRef = useRef<number>()
+  const timerRef = useRef<number | undefined>(undefined)
   const nextTimeRef = useRef(0)
   const beatRef = useRef(0)
   const visualTimers = useRef<number[]>([])

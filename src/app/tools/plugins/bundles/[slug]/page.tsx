@@ -23,7 +23,8 @@ export function generateStaticParams(): Params[] {
   return PLUGIN_BUNDLES.map((b) => ({ slug: b.slug }))
 }
 
-export function generateMetadata({ params }: { params: Params }): Metadata {
+export async function generateMetadata(props: { params: Promise<Params> }): Promise<Metadata> {
+  const params = await props.params;
   const bundle = getBundle(params.slug)
   if (!bundle) return {}
   return buildPageMetadata({
@@ -36,7 +37,8 @@ export function generateMetadata({ params }: { params: Params }): Metadata {
   })
 }
 
-export default function BundlePage({ params }: { params: Params }) {
+export default async function BundlePage(props: { params: Promise<Params> }) {
+  const params = await props.params;
   const bundle = getBundle(params.slug)
   if (!bundle) notFound()
 

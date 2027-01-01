@@ -1,3 +1,5 @@
+'use client'
+
 import dynamic from 'next/dynamic'
 
 const EarTrainerApp = dynamic(() => import('@/trainer/EarTrainerApp'), {

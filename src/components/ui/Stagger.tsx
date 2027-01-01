@@ -33,7 +33,7 @@ export function Stagger({ children, className }: StaggerProps) {
   return (
     <div ref={ref} className={cn('reveal-stagger', isVisible && 'is-visible', className)}>
       {Children.map(children, (child, index) => {
-        if (!isValidElement(child)) return child
+        if (!isValidElement<{ style?: React.CSSProperties }>(child)) return child
         return cloneElement(child as React.ReactElement<{ style?: React.CSSProperties }>, {
           style: { ...(child.props.style ?? {}), ['--i' as string]: index },
         })

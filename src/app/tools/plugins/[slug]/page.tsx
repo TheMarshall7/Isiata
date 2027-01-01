@@ -29,7 +29,8 @@ export function generateStaticParams(): Params[] {
   return detailPlugins().map((p) => ({ slug: p.slug }))
 }
 
-export function generateMetadata({ params }: { params: Params }): Metadata {
+export async function generateMetadata(props: { params: Promise<Params> }): Promise<Metadata> {
+  const params = await props.params;
   const plugin = getPlugin(params.slug)
   if (!plugin || plugin.href) return {}
   return buildPageMetadata({
@@ -42,7 +43,8 @@ export function generateMetadata({ params }: { params: Params }): Metadata {
   })
 }
 
-export default function PluginPage({ params }: { params: Params }) {
+export default async function PluginPage(props: { params: Promise<Params> }) {
+  const params = await props.params;
   const plugin = getPlugin(params.slug)
   if (!plugin || plugin.href) notFound()
 

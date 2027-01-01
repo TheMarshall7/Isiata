@@ -9,7 +9,8 @@ export const runtime = 'nodejs'
  * through the Web Audio API. Nothing stops someone recording their own speakers, but the
  * full samples are never on the site, and these are 4 seconds of mono at 22 kHz.
  */
-export async function GET(request: NextRequest, { params }: { params: { n: string } }) {
+export async function GET(request: NextRequest, props: { params: Promise<{ n: string }> }) {
+  const params = await props.params;
   const index = Number(params.n) - 1
   const clip = Number.isInteger(index) ? ISI_BASS_PREVIEWS[index] : undefined
   if (!clip) return new NextResponse('Not found', { status: 404 })
