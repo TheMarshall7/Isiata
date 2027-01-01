@@ -1,2 +1,15 @@
-{ "name": "isiata-trial", "main": ".open-next/worker.js", "compatibility_date": "2026-12-01", "compatibility_flags": ["nodejs_compat","global_fetch_strictly_public"],
-  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" } }
+{
+  // The private test copy of isiata.com on Cloudflare.
+  "name": "isiata-trial",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none"
+  },
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "isiata-site-media" }],
+  "observability": { "enabled": true }
+}
