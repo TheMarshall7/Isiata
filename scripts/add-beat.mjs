@@ -5,17 +5,20 @@
  *
  * --genre   the category it is filed under. Reuse the same spelling each time.
  * --tags    comma separated moods, instruments or styles people can filter by
- * --start   where the 50 second preview begins, in seconds (default 0). Pick the best part.
+ * --start   where the preview begins, in seconds (default 0). Pick the best part.
+ * --length  seconds of preview (default 50)
+ * --fade    seconds of fade at the end (default 2.5). Use 0.3 to stop right before a drop.
  * --sections   the parts of the preview and the second each begins on, shown around the ring:
  *              "Verse 0, Chorus 6.61". Left out, the old ones stay, so give them again if --start changes.
  * --form    orb | ring | gem | twist | knot    the gold sculpture (default: next in rotation)
  * --no-stems   this beat has no stems, so that license is switched off (--has-stems turns it back on)
  * --metal   gold | rose | platinum | bronze | onyx
  *
- * Only the 50 second preview goes on the site. The full file is never copied into the project.
+ * Only the preview goes on the site. The full file is never copied into the project.
  * Needs ffmpeg on the PATH.
  */
 import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -23,7 +26,6 @@ import { parseArgs } from 'node:util'
 
 const FORMS = ['orb', 'ring', 'gem', 'twist', 'knot']
 const METALS = ['gold', 'platinum', 'rose', 'onyx', 'bronze']
-const PREVIEW_SECONDS = 50
 /** Every preview plays at this loudness. Low enough that a punchy mix gets there without a limiter. */
 const PREVIEW_LUFS = -17.5
 const BARS = 180
@@ -46,6 +48,8 @@ const { values, positionals } = parseArgs({
     genre: { type: 'string' },
     tags: { type: 'string' },
     start: { type: 'string', default: '0' },
+    length: { type: 'string', default: '50' },
+    fade: { type: 'string', default: '2.5' },
     sections: { type: 'string' },
     form: { type: 'string' },
     metal: { type: 'string' },
@@ -62,8 +66,12 @@ if (!source || !values.title || !values.bpm || !values.key) {
 if (!existsSync(source)) fail(`No file at ${source}`)
 const bpm = Number(values.bpm)
 const start = Number(values.start)
+const previewSeconds = Number(values.length)
+const fade = Number(values.fade)
 if (!Number.isFinite(bpm) || bpm <= 0) fail('--bpm must be a number')
 if (!Number.isFinite(start) || start < 0) fail('--start must be a number of seconds')
+if (!(previewSeconds >= 5)) fail('--length must be at least 5 seconds')
+if (!(fade > 0 && fade < previewSeconds)) fail('--fade must be a number of seconds, shorter than the preview')
 if (values.form && !FORMS.includes(values.form)) fail(`--form must be one of: ${FORMS.join(', ')}`)
 if (values.metal && !METALS.includes(values.metal)) fail(`--metal must be one of: ${METALS.join(', ')}`)
 
@@ -87,8 +95,8 @@ const sections = values.sections
       return { name: capital(name), at: Number(second) }
     })
   : old?.sections
-if (values.sections && (sections[0].at !== 0 || sections.some((s, i) => s.at >= PREVIEW_SECONDS || (i > 0 && s.at <= sections[i - 1].at)))) {
-  fail(`--sections must start at 0, go up in order and end before ${PREVIEW_SECONDS}`)
+if (values.sections && (sections[0].at !== 0 || sections.some((s, i) => s.at >= previewSeconds || (i > 0 && s.at <= sections[i - 1].at)))) {
+  fail(`--sections must start at 0, go up in order and end before ${previewSeconds}`)
 }
 
 function ffmpeg(args) {
@@ -99,7 +107,7 @@ function ffmpeg(args) {
 }
 
 // Decode the chosen section to measure it.
-const pcm = ffmpeg(['-ss', String(start), '-t', String(PREVIEW_SECONDS), '-i', source, '-ac', '1', '-ar', '22050', '-f', 's16le', '-'])
+const pcm = ffmpeg(['-ss', String(start), '-t', String(previewSeconds), '-i', source, '-ac', '1', '-ar', '22050', '-f', 's16le', '-'])
 const samples = new Int16Array(pcm.buffer, pcm.byteOffset, Math.floor(pcm.byteLength / 2))
 const seconds = samples.length / 22050
 if (seconds < 5) fail(`Only ${seconds.toFixed(1)}s of audio after ${start}s. Choose an earlier --start.`)
@@ -115,7 +123,7 @@ const peaks = rms.map((v) => Number((v / top).toFixed(2)))
 
 // One fixed volume change for the whole preview, so the mix keeps its dynamics and every beat plays
 // equally loud. Never lifts the peak past -1 dB. (loudnorm on its own rides the level like a compressor.)
-const scan = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-ss', String(start), '-t', String(PREVIEW_SECONDS), '-i', source, '-af', 'loudnorm=print_format=json', '-f', 'null', '-'])
+const scan = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-ss', String(start), '-t', String(previewSeconds), '-i', source, '-af', 'loudnorm=print_format=json', '-f', 'null', '-'])
 const loudness = JSON.parse(scan.stderr.toString().match(/\{[^{}]*"input_i"[^{}]*\}/)?.[0] ?? '{}')
 const wanted = PREVIEW_LUFS - Number(loudness.input_i)
 const gain = Math.min(wanted, -1 - Number(loudness.input_tp))
@@ -123,8 +131,8 @@ if (!Number.isFinite(gain)) fail('Could not measure the loudness of that section
 
 mkdirSync(previewDir, { recursive: true })
 ffmpeg([
-  '-y', '-ss', String(start), '-t', String(PREVIEW_SECONDS), '-i', source, '-vn', '-map_metadata', '-1',
-  '-af', `volume=${gain.toFixed(2)}dB,afade=t=in:d=0.4,afade=t=out:st=${Math.max(0, seconds - 2.5)}:d=2.5`,
+  '-y', '-ss', String(start), '-t', String(previewSeconds), '-i', source, '-vn', '-map_metadata', '-1',
+  '-af', `volume=${gain.toFixed(2)}dB,afade=t=in:d=0.4,afade=t=out:st=${Math.max(0, seconds - fade)}:d=${fade}`,
   '-ar', '44100', '-b:a', values.sample ? '96k' : '256k', join(previewDir, `${slug}.mp3`),
 ])
 
@@ -146,6 +154,8 @@ const beat = {
   genre,
   tags,
   seconds: Number(seconds.toFixed(2)),
+  // Part of the preview's address, so browsers fetch a new cut instead of playing the one they saved.
+  version: createHash('sha1').update(readFileSync(join(previewDir, `${slug}.mp3`))).digest('hex').slice(0, 8),
   form: values.form ?? old?.form ?? FORMS[n % FORMS.length],
   metal: values.metal ?? old?.metal ?? METALS[n % METALS.length],
   sold: old?.sold ?? false,
